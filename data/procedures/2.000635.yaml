@@ -1,0 +1,206 @@
+code: "2.000635"
+official_code: "2.000635"
+official_name: "Cấp bản sao Trích lục hộ tịch, bản sao Giấy khai sinh"
+folk_names:
+  - xin lại giấy khai sinh
+  - bản sao khai sinh
+  - trích lục khai sinh
+  - bản sao giấy khai sinh
+  - làm lại giấy khai sinh
+  - mất giấy khai sinh
+  - trích lục hộ tịch
+level: "Cấp xã"
+field: "Hộ tịch"
+agency: "UBND cấp xã nơi lưu sổ hộ tịch / cơ quan đăng ký hộ tịch có CSDL hộ tịch điện tử"
+source_url: "https://dichvucong.gov.vn/p/home/dvc-tthc-thu-tuc-hanh-chinh-chi-tiet.html?ma_thu_tuc=2.000635"
+qr_url: null
+online_mode: mot_phan
+needs_verification: true
+online_mode_observations:
+  - value: mot_phan
+    observed_at: "Trang chi tiết thủ tục trên Cổng DVCQG [CẦN XÁC MINH hình thức nộp]"
+    source: {type: cong_dvc, ref: "2.000635", checked_date: 2026-12-03, needs_verification: true}
+versions:
+  - version: "2026-12-03"
+    effective_date: 2025-07-01
+    checked_date: 2026-12-03
+    approved_by: null
+    changelog: "Nhập tay lần đầu từ trang chi tiết thủ tục trên Cổng."
+    legal_basis:
+      - ref: "Nghị quyết 66.7/2025/NQ-CP (căn cứ hiển thị trên Cổng)"
+      - ref: "Luật Hộ tịch 2014"
+        needs_verification: true
+      - ref: "Nghị định 123/2015/NĐ-CP (Điều 64 – cấp bản sao trích lục hộ tịch)"
+        needs_verification: true
+      - ref: "Thông tư 04/2020/TT-BTP (ủy quyền yêu cầu đăng ký hộ tịch)"
+        needs_verification: true
+      - ref: "Thông tư 281/2016/TT-BTC (lệ phí hộ tịch / phí cấp bản sao trích lục)"
+        needs_verification: true
+    processing_time: "Không có thông tin"
+    processing_time_note: "Nguyên văn trên Cổng 03.12.2026. Theo NĐ 123/2015 thường giải quyết ngay trong ngày [CẦN XÁC MINH]."
+    raw_components: []
+    raw_components_note: >-
+      Trang Cổng có 22 dòng 'thành phần hồ sơ', mọi cờ mandatory = false. Nhóm nhập NGUYÊN VĂN
+      22 dòng vào đây (line_no, text, originals, copies, mandatory_flag) để gán nhãn RQ3 –
+      không tự viết lại.
+    fees:
+      - id: F635_COPY
+        label_vi: "8.000đ/bản sao trích lục"
+        kind: per_copy
+        amount: 8000
+        source: {type: van_ban, ref: "Thông tư 281/2016/TT-BTC", checked_date: 2026-12-03, needs_verification: true, note: "Kiểm tra mức thu hiện hành và chính sách giảm phí khi nộp trực tuyến."}
+        needs_verification: true
+    documents:
+      - id: D635_TO_KHAI
+        name: "Tờ khai cấp bản sao trích lục hộ tịch (theo mẫu, lấy tại quầy hoặc điền trên Cổng)"
+        kind: nop
+        originals: 1
+        copies: 0
+        source: {type: tthc, ref: "2.000635 – Thành phần hồ sơ", checked_date: 2026-12-03}
+      - id: D635_GTTT
+        name: "Căn cước (hoặc giấy tờ tùy thân có ảnh) của người yêu cầu – để cán bộ đối chiếu"
+        kind: xuat_trinh
+        originals: 1
+        copies: 0
+        vneid_replaceable: true
+        note_vi: "Có thể chỉ cần đọc số định danh cá nhân để cán bộ tra trên CSDL dân cư, hoặc mở VNeID."
+        source: {type: tthc, ref: "2.000635 – Thành phần hồ sơ", checked_date: 2026-12-03, needs_verification: true}
+        needs_verification: true
+      - id: D635_UQ
+        name: "Văn bản ủy quyền (người thân: KHÔNG cần chứng thực)"
+        kind: nop
+        originals: 1
+        copies: 0
+        default_required: false
+        source: {type: van_ban, ref: "Thông tư 04/2020/TT-BTP – ủy quyền yêu cầu đăng ký hộ tịch", checked_date: 2026-12-03, needs_verification: true}
+        needs_verification: true
+      - id: D635_UQ_CT
+        name: "Văn bản ủy quyền ĐÃ chứng thực chữ ký người ủy quyền"
+        kind: nop
+        originals: 1
+        copies: 0
+        default_required: false
+        source: {type: van_ban, ref: "Thông tư 04/2020/TT-BTP – ủy quyền yêu cầu đăng ký hộ tịch", checked_date: 2026-12-03, needs_verification: true}
+        needs_verification: true
+      - id: D635_GTTT_NGUOI_DUOC_UQ
+        name: "Căn cước của người được nhờ đi làm thay"
+        kind: xuat_trinh
+        originals: 1
+        copies: 0
+        vneid_replaceable: true
+        default_required: false
+        source: {type: tthc, ref: "2.000635 – Thành phần hồ sơ", checked_date: 2026-12-03, needs_verification: true}
+        needs_verification: true
+      - id: D635_BAN_SAO_CT
+        name: "Bản sao CÓ CHỨNG THỰC các giấy tờ phải xuất trình (căn cước, văn bản ủy quyền nếu có) – gửi kèm qua bưu điện"
+        kind: nop
+        originals: 0
+        copies: 1
+        default_required: false
+        source: {type: tthc, ref: "2.000635 – Thành phần hồ sơ (trường hợp gửi qua hệ thống bưu chính)", checked_date: 2026-12-03}
+    rules:
+      - id: R635-HAS-ORIGINAL
+        priority: 5
+        when: {"and": [{"==": [{"var": "purpose"}, "xin_viec_nhap_hoc"]}, {"==": [{"var": "has_birth_cert_original"}, "yes"]}]}
+        effect: skip_procedure
+        reason_vi: "Ông/Bà còn bản chính giấy khai sinh: chỉ cần sao y bản chính (hoặc nộp bản photo kèm bản chính để đối chiếu), không cần xin bản sao trích lục."
+        source: {type: van_ban, ref: "Điều 18 NĐ 23/2015/NĐ-CP; Điều 64 NĐ 123/2015/NĐ-CP", checked_date: 2026-12-03, needs_verification: true}
+        needs_verification: true
+      - id: R635-SELF
+        priority: 20
+        when: {"in": [{"var": "requester"}, ["self", null]]}
+        effect: add_note
+        reason_vi: "Tự đi, có căn cước: điền tờ khai theo mẫu; có thể chỉ cần đọc số định danh để cán bộ tra cứu."
+        source: {type: tthc, ref: "2.000635 – Thành phần hồ sơ", checked_date: 2026-12-03, needs_verification: true}
+        needs_verification: true
+      - id: R635-AUTH-RELATIVE
+        priority: 21
+        when: {"==": [{"var": "requester"}, "relative"]}
+        effect: require_doc
+        target: D635_UQ
+        reason_vi: "Nhờ ông, bà, cha, mẹ, con, vợ, chồng, anh, chị, em ruột: cần văn bản ủy quyền nhưng KHÔNG cần chứng thực."
+        source: {type: van_ban, ref: "Thông tư 04/2020/TT-BTP – ủy quyền yêu cầu đăng ký hộ tịch", checked_date: 2026-12-03, needs_verification: true}
+        needs_verification: true
+      - id: R635-AUTH-OTHER
+        priority: 22
+        when: {"==": [{"var": "requester"}, "other"]}
+        effect: require_doc
+        target: D635_UQ_CT
+        reason_vi: "Nhờ người không phải người thân (bạn bè, đồng nghiệp…): văn bản ủy quyền phải được chứng thực chữ ký."
+        source: {type: van_ban, ref: "Thông tư 04/2020/TT-BTP – ủy quyền yêu cầu đăng ký hộ tịch", checked_date: 2026-12-03, needs_verification: true, note: "Xác minh cách diễn đạt trong văn bản gốc."}
+        needs_verification: true
+      - id: R635-AUTH-OTHER-PROC
+        priority: 23
+        when: {"==": [{"var": "requester"}, "other"]}
+        effect: require_procedure
+        target: "2.000884"
+        reason_vi: "Cần làm thêm thủ tục chứng thực chữ ký trên văn bản ủy quyền trước."
+        source: {type: van_ban, ref: "Thông tư 04/2020/TT-BTP – ủy quyền yêu cầu đăng ký hộ tịch", checked_date: 2026-12-03, needs_verification: true}
+        needs_verification: true
+      - id: R635-PROXY-ID
+        priority: 24
+        when: {"in": [{"var": "requester"}, ["relative", "other"]]}
+        effect: require_doc
+        target: D635_GTTT_NGUOI_DUOC_UQ
+        reason_vi: "Người được nhờ mang căn cước của chính họ."
+        source: {type: tthc, ref: "2.000635 – Thành phần hồ sơ", checked_date: 2026-12-03, needs_verification: true}
+        needs_verification: true
+      - id: R635-PROXY-OWNER-ID
+        priority: 25
+        when: {"in": [{"var": "requester"}, ["relative", "other"]]}
+        effect: skip_doc
+        target: D635_GTTT
+        reason_vi: "Người nhờ không có mặt: người được nhờ xuất trình căn cước của mình; ghi số định danh của người nhờ vào tờ khai."
+        source: {type: tthc, ref: "2.000635 – Thành phần hồ sơ", checked_date: 2026-12-03, needs_verification: true}
+        needs_verification: true
+      - id: R635-POST
+        priority: 30
+        when: {"==": [{"var": "channel"}, "buu_dien"]}
+        effect: require_doc
+        target: D635_BAN_SAO_CT
+        reason_vi: "Gửi hồ sơ qua bưu điện: không xuất trình trực tiếp được nên phải gửi kèm bản sao có chứng thực các giấy tờ phải xuất trình."
+        source: {type: tthc, ref: "2.000635 – Thành phần hồ sơ (trường hợp gửi qua hệ thống bưu chính)", checked_date: 2026-12-03}
+      - id: R635-POST-PROC
+        priority: 31
+        when: {"==": [{"var": "channel"}, "buu_dien"]}
+        effect: require_procedure
+        target: "2.000815"
+        reason_vi: "Để có bản sao có chứng thực căn cước gửi kèm, cần sao y (chứng thực bản sao) trước."
+        source: {type: tthc, ref: "2.000635 – Thành phần hồ sơ (trường hợp gửi qua hệ thống bưu chính)", checked_date: 2026-12-03}
+      - id: R635-POST-NO-ID
+        priority: 32
+        when: {"==": [{"var": "channel"}, "buu_dien"]}
+        effect: skip_doc
+        target: D635_GTTT
+        reason_vi: "Gửi bưu điện thì không xuất trình bản chính căn cước (đã thay bằng bản sao có chứng thực)."
+        source: {type: tthc, ref: "2.000635 – Thành phần hồ sơ (trường hợp gửi qua hệ thống bưu chính)", checked_date: 2026-12-03}
+    counter_steps:
+      - order: 1
+        text_vi: "Đến bộ phận một cửa UBND phường, nói 'xin bản sao trích lục khai sinh'."
+        when: {"!=": [{"var": "channel"}, "buu_dien"]}
+        source: {type: tthc, ref: "2.000635 – Trình tự thực hiện", checked_date: 2026-12-03, needs_verification: true}
+        needs_verification: true
+      - order: 2
+        text_vi: "Điền tờ khai (hoặc nộp trên Cổng nếu quầy hướng dẫn quét mã QR)."
+        when: {"!=": [{"var": "channel"}, "buu_dien"]}
+        source: {type: tthc, ref: "2.000635 – Trình tự thực hiện", checked_date: 2026-12-03, needs_verification: true}
+        needs_verification: true
+      - order: 3
+        text_vi: "Đưa căn cước (hoặc đọc số định danh) để cán bộ tra cứu; người được nhờ nộp thêm văn bản ủy quyền."
+        when: {"!=": [{"var": "channel"}, "buu_dien"]}
+        source: {type: tthc, ref: "2.000635 – Trình tự thực hiện", checked_date: 2026-12-03, needs_verification: true}
+        needs_verification: true
+      - order: 4
+        text_vi: "Đóng phí 8.000đ/bản và nhận bản sao trích lục."
+        when: {"!=": [{"var": "channel"}, "buu_dien"]}
+        source: {type: tthc, ref: "2.000635 – Phí, lệ phí", checked_date: 2026-12-03, needs_verification: true}
+        needs_verification: true
+      - order: 1
+        text_vi: "Gửi bưu điện: bỏ tờ khai + bản sao có chứng thực giấy tờ vào phong bì, gửi đến UBND nơi lưu sổ hộ tịch; ghi rõ địa chỉ nhận kết quả."
+        when: {"==": [{"var": "channel"}, "buu_dien"]}
+        source: {type: tthc, ref: "2.000635 – Cách thức thực hiện", checked_date: 2026-12-03, needs_verification: true}
+        needs_verification: true
+    notes:
+      - id: N635-DATA-QUALITY
+        text_vi: "Trang gốc trên Cổng ghi thời gian giải quyết 'Không có thông tin' – hãy hỏi cán bộ khi nộp."
+        source: {type: cong_dvc, ref: "2.000635", checked_date: 2026-12-03}

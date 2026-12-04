@@ -1,0 +1,34 @@
+tu_dan_gian,ma_thu_tuc,ten_chinh_thuc,jaccard
+xin lại giấy khai sinh,2.000635,"Cấp bản sao Trích lục hộ tịch, bản sao Giấy khai sinh",0.2500
+bản sao khai sinh,2.000635,"Cấp bản sao Trích lục hộ tịch, bản sao Giấy khai sinh",0.4000
+trích lục khai sinh,2.000635,"Cấp bản sao Trích lục hộ tịch, bản sao Giấy khai sinh",0.4000
+bản sao giấy khai sinh,2.000635,"Cấp bản sao Trích lục hộ tịch, bản sao Giấy khai sinh",0.5000
+làm lại giấy khai sinh,2.000635,"Cấp bản sao Trích lục hộ tịch, bản sao Giấy khai sinh",0.2500
+mất giấy khai sinh,2.000635,"Cấp bản sao Trích lục hộ tịch, bản sao Giấy khai sinh",0.2727
+trích lục hộ tịch,2.000635,"Cấp bản sao Trích lục hộ tịch, bản sao Giấy khai sinh",0.4000
+sao y,2.000815,"Chứng thực bản sao từ bản chính giấy tờ, văn bản do cơ quan tổ chức có thẩm quyền của Việt Nam cấp hoặc chứng nhận",0.0417
+sao y bản chính,2.000815,"Chứng thực bản sao từ bản chính giấy tờ, văn bản do cơ quan tổ chức có thẩm quyền của Việt Nam cấp hoặc chứng nhận",0.1250
+photo công chứng,2.000815,"Chứng thực bản sao từ bản chính giấy tờ, văn bản do cơ quan tổ chức có thẩm quyền của Việt Nam cấp hoặc chứng nhận",0.0400
+công chứng bằng,2.000815,"Chứng thực bản sao từ bản chính giấy tờ, văn bản do cơ quan tổ chức có thẩm quyền của Việt Nam cấp hoặc chứng nhận",0.0400
+công chứng giấy tờ,2.000815,"Chứng thực bản sao từ bản chính giấy tờ, văn bản do cơ quan tổ chức có thẩm quyền của Việt Nam cấp hoặc chứng nhận",0.1250
+công chứng bản sao,2.000815,"Chứng thực bản sao từ bản chính giấy tờ, văn bản do cơ quan tổ chức có thẩm quyền của Việt Nam cấp hoặc chứng nhận",0.1250
+chứng thực bản sao,2.000815,"Chứng thực bản sao từ bản chính giấy tờ, văn bản do cơ quan tổ chức có thẩm quyền của Việt Nam cấp hoặc chứng nhận",0.1739
+sao y bằng,2.000815,"Chứng thực bản sao từ bản chính giấy tờ, văn bản do cơ quan tổ chức có thẩm quyền của Việt Nam cấp hoặc chứng nhận",0.0400
+chứng thực chữ ký,2.000884,"Chứng thực chữ ký trong các giấy tờ, văn bản (áp dụng cho cả trường hợp chứng thực điểm chỉ và trường hợp người yêu cầu chứng thực không thể ký, không thể điểm chỉ được)",0.1600
+xác nhận chữ ký,2.000884,"Chứng thực chữ ký trong các giấy tờ, văn bản (áp dụng cho cả trường hợp chứng thực điểm chỉ và trường hợp người yêu cầu chứng thực không thể ký, không thể điểm chỉ được)",0.0741
+xác nhận sơ yếu lý lịch,2.000884,"Chứng thực chữ ký trong các giấy tờ, văn bản (áp dụng cho cả trường hợp chứng thực điểm chỉ và trường hợp người yêu cầu chứng thực không thể ký, không thể điểm chỉ được)",0.0000
+công chứng sơ yếu lý lịch,2.000884,"Chứng thực chữ ký trong các giấy tờ, văn bản (áp dụng cho cả trường hợp chứng thực điểm chỉ và trường hợp người yêu cầu chứng thực không thể ký, không thể điểm chỉ được)",0.0333
+chứng thực giấy ủy quyền,2.000884,"Chứng thực chữ ký trong các giấy tờ, văn bản (áp dụng cho cả trường hợp chứng thực điểm chỉ và trường hợp người yêu cầu chứng thực không thể ký, không thể điểm chỉ được)",0.1111
+ký xác nhận giấy ủy quyền,2.000884,"Chứng thực chữ ký trong các giấy tờ, văn bản (áp dụng cho cả trường hợp chứng thực điểm chỉ và trường hợp người yêu cầu chứng thực không thể ký, không thể điểm chỉ được)",0.0690
+xác nhận cư trú,CT07,Xác nhận thông tin về cư trú,0.5714
+giấy xác nhận cư trú,CT07,Xác nhận thông tin về cư trú,0.5000
+ct07,CT07,Xác nhận thông tin về cư trú,0.0000
+mẫu ct07,CT07,Xác nhận thông tin về cư trú,0.0000
+xác nhận thông tin cư trú,CT07,Xác nhận thông tin về cư trú,0.8571
+giấy xác nhận tạm trú,CT07,Xác nhận thông tin về cư trú,0.3333
+giấy xác nhận thường trú,CT07,Xác nhận thông tin về cư trú,0.3333
+lý lịch tư pháp,LLTP,Cấp Phiếu lý lịch tư pháp,0.6667
+phiếu lý lịch tư pháp,LLTP,Cấp Phiếu lý lịch tư pháp,0.8333
+xin lý lịch tư pháp,LLTP,Cấp Phiếu lý lịch tư pháp,0.5714
+giấy không tiền án tiền sự,LLTP,Cấp Phiếu lý lịch tư pháp,0.0000
+xác nhận không tiền án,LLTP,Cấp Phiếu lý lịch tư pháp,0.0000

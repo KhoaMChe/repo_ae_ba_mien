@@ -1,0 +1,48 @@
+id,text,intent_id,split,source,annotator,note
+Q01,nộp hồ sơ xin việc cần những giấy tờ gì,xin_viec_nhap_hoc,dev,tu_viet,AI_nhap,
+Q02,làm hồ sơ đi làm công ty,xin_viec_nhap_hoc,test,tu_viet,AI_nhap,
+Q03,chuẩn bị hồ sơ nhập học đại học,xin_viec_nhap_hoc,dev,tu_viet,AI_nhap,
+Q04,con tôi sắp nhập học cần giấy tờ gì,xin_viec_nhap_hoc,test,tu_viet,AI_nhap,
+Q05,hồ sơ tuyển dụng giáo viên cần chuẩn bị gì,xin_viec_nhap_hoc,test,tu_viet,AI_nhap,
+Q06,công ty bảo nộp hồ sơ ứng tuyển cần sao y gì không,xin_viec_nhap_hoc,test,tu_viet,AI_nhap,"'ứng tuyển' không có trong bảng đồng nghĩa"
+Q07,đi làm công nhân cần giấy tờ gì,xin_viec_nhap_hoc,test,tu_viet,AI_nhap,
+Q08,hồ sơ thi công chức gồm những gì,xin_viec_nhap_hoc,test,tu_viet,AI_nhap,
+Q09,làm hồ sơ xin việc có cần lý lịch tư pháp không,xin_viec_nhap_hoc,dev,tu_viet,AI_nhap,
+Q10,xin việc có cần giấy xác nhận cư trú không,xin_viec_nhap_hoc,dev,tu_viet,AI_nhap,
+Q11,sao y bằng đại học,sao_y_giay_to,dev,tu_viet,AI_nhap,
+Q12,photo công chứng bảng điểm,sao_y_giay_to,dev,tu_viet,AI_nhap,
+Q13,công chứng bằng tốt nghiệp ở đâu,sao_y_giay_to,test,tu_viet,AI_nhap,
+Q14,chứng thực bản sao học bạ,sao_y_giay_to,test,tu_viet,AI_nhap,
+Q15,đóng dấu bản photo bằng cấp,sao_y_giay_to,test,tu_viet,AI_nhap,
+Q16,làm bản sao có dấu đỏ của giấy tờ,sao_y_giay_to,test,tu_viet,AI_nhap,
+Q17,sao y căn cước,sao_y_giay_to,dev,tu_viet,AI_nhap,
+Q18,cong chung bang cap 3,sao_y_giay_to,test,tu_viet,AI_nhap,gõ không dấu
+Q19,xin dấu xác nhận bản photo giống bản gốc,sao_y_giay_to,test,tu_viet,AI_nhap,
+Q20,xin cấp lại khai sinh,trich_luc_khai_sinh,dev,tu_viet,AI_nhap,
+Q21,mất giấy khai sinh phải làm sao,trich_luc_khai_sinh,test,tu_viet,AI_nhap,
+Q22,làm lại bản sao khai sinh cho con,trich_luc_khai_sinh,test,tu_viet,AI_nhap,
+Q23,trích lục khai sinh ở đâu,trich_luc_khai_sinh,dev,tu_viet,AI_nhap,
+Q24,cần bản sao giấy khai sinh gấp,trich_luc_khai_sinh,test,tu_viet,AI_nhap,
+Q25,giấy khai sinh bị thất lạc,trich_luc_khai_sinh,test,tu_viet,AI_nhap,
+Q26,xin trich luc khai sinh,trich_luc_khai_sinh,test,tu_viet,AI_nhap,gõ không dấu
+Q27,chứng thực chữ ký giấy ủy quyền,chung_thuc_chu_ky,dev,tu_viet,AI_nhap,
+Q28,xác nhận sơ yếu lý lịch ở phường,chung_thuc_chu_ky,test,tu_viet,AI_nhap,
+Q29,ký xác nhận đơn ở ủy ban,chung_thuc_chu_ky,test,tu_viet,AI_nhap,
+Q30,làm giấy ủy quyền cho người khác đi làm giấy tờ,chung_thuc_chu_ky,test,tu_viet,AI_nhap,
+Q31,xin phiếu lý lịch tư pháp,ly_lich_tu_phap,dev,tu_viet,AI_nhap,
+Q32,làm giấy xác nhận không tiền án tiền sự,ly_lich_tu_phap,test,tu_viet,AI_nhap,
+Q33,lý lịch tư pháp số 1 làm ở đâu,ly_lich_tu_phap,test,tu_viet,AI_nhap,
+Q34,xin giấy xác nhận cư trú,xac_nhan_cu_tru,dev,tu_viet,AI_nhap,
+Q35,mẫu CT07 xin ở đâu,xac_nhan_cu_tru,test,tu_viet,AI_nhap,
+Q36,xác nhận tạm trú để nộp trường,xac_nhan_cu_tru,test,tu_viet,AI_nhap,"mơ hồ: có 'nộp trường'"
+Q37,giấy xác nhận nơi ở hiện tại,xac_nhan_cu_tru,test,tu_viet,AI_nhap,
+Q38,đăng ký kết hôn cần gì,,test,tu_viet,AI_nhap,ngoài phạm vi
+Q39,gia hạn bằng lái xe,,test,tu_viet,AI_nhap,ngoài phạm vi – dễ nhầm 'bằng'
+Q40,thời tiết hôm nay,,dev,tu_viet,AI_nhap,ngoài phạm vi
+Q41,sao y,sao_y_giay_to,test,nhat_ky_cong,nhom,từ khóa đã thử trên Cổng 03.12.2026
+Q42,photo công chứng,sao_y_giay_to,test,nhat_ky_cong,nhom,từ khóa đã thử trên Cổng 03.12.2026
+Q43,công chứng bằng,sao_y_giay_to,test,nhat_ky_cong,nhom,từ khóa đã thử trên Cổng 03.12.2026
+Q44,chứng thực điện tử,sao_y_giay_to,test,nhat_ky_cong,nhom,"gần nghĩa: chứng thực bản sao điện tử – nhãn cần duyệt"
+Q45,xin lại giấy khai sinh,trich_luc_khai_sinh,test,nhat_ky_cong,nhom,từ khóa đã thử trên Cổng 03.12.2026
+Q46,trích lục hộ tịch,trich_luc_khai_sinh,test,nhat_ky_cong,nhom,từ khóa đã thử trên Cổng 03.12.2026
+Q47,chứng thực bản sao từ bản chính,sao_y_giay_to,test,nhat_ky_cong,nhom,từ khóa đã thử trên Cổng 03.12.2026

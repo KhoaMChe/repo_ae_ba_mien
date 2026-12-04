@@ -1,0 +1,4 @@
+system,miss_rate,over_rate,proc_exact,source_coverage
+rules_full,0.0000,0.0000,1.0000,1.0000
+rules_no_clarify,0.2059,0.0000,0.8485,1.0000
+no_rules,0.4314,0.5000,0.3636,

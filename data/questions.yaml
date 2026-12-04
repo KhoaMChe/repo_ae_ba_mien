@@ -1,0 +1,116 @@
+# Câu hỏi làm rõ. Engine chỉ hỏi câu mà câu trả lời LÀM THAY ĐỔI kết quả (thử mọi nhánh),
+# theo thứ tự priority tăng dần, tối đa manifest.max_questions câu.
+# "Không biết" → dùng safe_default (nhánh an toàn: chuẩn bị nhiều hơn) + hiện unknown_note_vi.
+- id: Q_RECEIVER_PHOTO
+  slot: receiver_accepts_photo_compare
+  priority: 10
+  answer_type: yes_no
+  text_vi: "Nơi nhận hồ sơ có nhận bản photo, rồi xem bản gốc của Ông/Bà để đối chiếu không?"
+  help_vi: "Nếu có, Ông/Bà KHÔNG cần đi sao y. Chưa rõ thì gọi hỏi phòng nhân sự / phòng tuyển sinh."
+  options: [{value: "yes", label_vi: "Có"}, {value: "no", label_vi: "Không"}]
+  safe_default: "no"
+  unknown_note_vi: "Ông/Bà chưa rõ nơi nhận có nhận bản photo + đối chiếu bản gốc không, nên kế hoạch vẫn gồm bước sao y. Hãy hỏi trước – nếu họ nhận, Ông/Bà bỏ bước sao y."
+  source: {type: van_ban, ref: "Điều 6 NĐ 23/2015/NĐ-CP", checked_date: 2026-12-03, needs_verification: true}
+
+- id: Q_NEED_BIRTH
+  slot: need_birth_cert
+  priority: 20
+  asked_if: {"==": [{"var": "purpose"}, "xin_viec_nhap_hoc"]}
+  answer_type: yes_no
+  text_vi: "Hồ sơ có yêu cầu bản sao giấy khai sinh không?"
+  options: [{value: "yes", label_vi: "Có"}, {value: "no", label_vi: "Không"}]
+  safe_default: "yes"
+  unknown_note_vi: "Ông/Bà chưa rõ có cần giấy khai sinh không, nên kế hoạch có chuẩn bị sẵn. Hỏi lại nơi nhận để bỏ bớt nếu không cần."
+  source: {type: nhom_de_xuat, ref: "Tùy yêu cầu nơi nhận hồ sơ", checked_date: 2026-12-03}
+
+- id: Q_HAS_BIRTH_ORIG
+  slot: has_birth_cert_original
+  priority: 21
+  asked_if: {"==": [{"var": "need_birth_cert"}, "yes"]}
+  answer_type: yes_no
+  text_vi: "Ông/Bà còn giữ bản chính (bản gốc) giấy khai sinh không?"
+  help_vi: "Còn bản chính thì chỉ cần sao y, không phải xin bản sao trích lục."
+  options: [{value: "yes", label_vi: "Còn"}, {value: "no", label_vi: "Không còn / bị mất"}]
+  safe_default: "no"
+  unknown_note_vi: "Ông/Bà chưa chắc còn bản chính giấy khai sinh, nên kế hoạch gồm bước xin bản sao trích lục."
+  source: {type: van_ban, ref: "Điều 64 NĐ 123/2015/NĐ-CP", checked_date: 2026-12-03, needs_verification: true}
+
+- id: Q_CV_CERT
+  slot: need_cv_certified
+  priority: 25
+  asked_if: {"==": [{"var": "purpose"}, "xin_viec_nhap_hoc"]}
+  answer_type: yes_no
+  text_vi: "Nơi tuyển có yêu cầu sơ yếu lý lịch 'có xác nhận của địa phương' không?"
+  help_vi: "Việc này thực chất là chứng thực chữ ký của Ông/Bà tại UBND phường."
+  options: [{value: "yes", label_vi: "Có"}, {value: "no", label_vi: "Không"}]
+  safe_default: "yes"
+  unknown_note_vi: "Ông/Bà chưa rõ có cần xác nhận sơ yếu lý lịch không, nên kế hoạch có bước chứng thực chữ ký (10.000đ). Hỏi lại để bỏ nếu không cần."
+  source: {type: nhom_de_xuat, ref: "Tùy yêu cầu nơi tuyển", checked_date: 2026-12-03}
+
+- id: Q_LLTP
+  slot: employer_cites_law_for_lltp
+  priority: 30
+  answer_type: yes_no
+  text_vi: "Nơi tuyển có ghi rõ văn bản pháp luật bắt buộc nộp Phiếu lý lịch tư pháp không?"
+  help_vi: "Từ 01/7/2026, nơi tuyển chỉ được yêu cầu khi luật quy định (ví dụ một số ngành an ninh, quốc phòng, y tế…)."
+  options: [{value: "yes", label_vi: "Có ghi rõ"}, {value: "no", label_vi: "Không / không thấy"}]
+  safe_default: "no"
+  unknown_note_vi: "Ông/Bà chưa rõ về Phiếu lý lịch tư pháp: mặc định không cần. Nếu nơi tuyển vẫn đòi, hỏi họ căn cứ pháp luật; nếu đúng là cần thì xin trực tuyến qua VNeID (khoảng 5 ngày làm việc) – nên làm sớm."
+  source: {type: van_ban, ref: "Luật 107/2025/QH15", checked_date: 2026-12-03, needs_verification: true}
+
+- id: Q_REQUESTER
+  slot: requester
+  priority: 40
+  answer_type: choice
+  text_vi: "Ai sẽ đi xin bản sao giấy khai sinh?"
+  options:
+    - {value: "self", label_vi: "Tôi tự đi"}
+    - {value: "relative", label_vi: "Nhờ người thân (ông bà, cha mẹ, con, vợ/chồng, anh chị em ruột)"}
+    - {value: "other", label_vi: "Nhờ người khác (bạn bè, đồng nghiệp, hàng xóm…)"}
+  safe_default: "self"
+  unknown_note_vi: "Kế hoạch đang tính trường hợp Ông/Bà tự đi. Nếu nhờ người khác, hãy làm lại để biết cần giấy ủy quyền gì."
+  source: {type: van_ban, ref: "Thông tư 04/2020/TT-BTP", checked_date: 2026-12-03, needs_verification: true}
+
+- id: Q_CHANNEL
+  slot: channel
+  priority: 45
+  answer_type: choice
+  text_vi: "Ông/Bà nộp hồ sơ xin bản sao giấy khai sinh bằng cách nào?"
+  options:
+    - {value: "truc_tiep", label_vi: "Đến nộp trực tiếp"}
+    - {value: "buu_dien", label_vi: "Gửi qua bưu điện"}
+  safe_default: "truc_tiep"
+  unknown_note_vi: "Kế hoạch đang tính trường hợp đến nộp trực tiếp."
+  source: {type: tthc, ref: "2.000635 – Cách thức thực hiện", checked_date: 2026-12-03}
+
+- id: Q_HAS_VNEID
+  slot: has_vneid_level2
+  priority: 50
+  answer_type: yes_no
+  text_vi: "Ông/Bà đã có tài khoản VNeID mức 2 và đăng nhập được trên điện thoại chưa?"
+  help_vi: "Tại quầy, khi quét mã QR, Ông/Bà phải đăng nhập tài khoản này để nộp."
+  options: [{value: "yes", label_vi: "Có, đăng nhập được"}, {value: "no", label_vi: "Chưa có / không biết dùng"}]
+  safe_default: "yes"
+  unknown_note_vi: "Hãy mở thử ứng dụng VNeID ở nhà. Nếu không đăng nhập được, báo cán bộ tại quầy để được hướng dẫn nộp bằng giấy."
+  source: {type: thuc_dia, ref: "FN-2026-12-03-DONGHOA", checked_date: 2026-12-03}
+
+- id: Q_DOC_VNEID
+  slot: doc_on_vneid
+  priority: 55
+  answer_type: yes_no
+  text_vi: "Giấy tờ cần sao y đã hiện trong ứng dụng VNeID của Ông/Bà chưa?"
+  help_vi: "Ví dụ: giấy khai sinh, bằng lái xe… đã tích hợp thì không phải đưa bản gốc."
+  options: [{value: "yes", label_vi: "Đã có trên VNeID"}, {value: "no", label_vi: "Chưa có"}]
+  safe_default: "no"
+  unknown_note_vi: "Kế hoạch đang tính trường hợp phải mang bản gốc."
+  source: {type: van_ban, ref: "NĐ 280/2025/NĐ-CP", checked_date: 2026-12-03, needs_verification: true}
+
+- id: Q_CT07
+  slot: receiver_requires_ct07
+  priority: 60
+  answer_type: yes_no
+  text_vi: "Nơi nhận hồ sơ có ghi rõ bắt nộp giấy xác nhận cư trú (mẫu CT07) không?"
+  options: [{value: "yes", label_vi: "Có ghi rõ"}, {value: "no", label_vi: "Không"}]
+  safe_default: "no"
+  unknown_note_vi: "Mặc định không cần giấy xác nhận cư trú; nếu được hỏi, mở VNeID để xuất trình."
+  source: {type: van_ban, ref: "Thông tư 116/2026/TT-BCA", checked_date: 2026-12-03, needs_verification: true}

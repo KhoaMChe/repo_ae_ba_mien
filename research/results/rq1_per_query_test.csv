@@ -1,0 +1,161 @@
+id,text,gold,method,top1,correct,source
+Q02,làm hồ sơ đi làm công ty,xin_viec_nhap_hoc,bm25,xin_viec_nhap_hoc,True,tu_viet
+Q04,con tôi sắp nhập học cần giấy tờ gì,xin_viec_nhap_hoc,bm25,xin_viec_nhap_hoc,True,tu_viet
+Q05,hồ sơ tuyển dụng giáo viên cần chuẩn bị gì,xin_viec_nhap_hoc,bm25,xin_viec_nhap_hoc,True,tu_viet
+Q06,công ty bảo nộp hồ sơ ứng tuyển cần sao y gì không,xin_viec_nhap_hoc,bm25,xin_viec_nhap_hoc,True,tu_viet
+Q07,đi làm công nhân cần giấy tờ gì,xin_viec_nhap_hoc,bm25,sao_y_giay_to,False,tu_viet
+Q08,hồ sơ thi công chức gồm những gì,xin_viec_nhap_hoc,bm25,xin_viec_nhap_hoc,True,tu_viet
+Q13,công chứng bằng tốt nghiệp ở đâu,sao_y_giay_to,bm25,sao_y_giay_to,True,tu_viet
+Q14,chứng thực bản sao học bạ,sao_y_giay_to,bm25,sao_y_giay_to,True,tu_viet
+Q15,đóng dấu bản photo bằng cấp,sao_y_giay_to,bm25,sao_y_giay_to,True,tu_viet
+Q16,làm bản sao có dấu đỏ của giấy tờ,sao_y_giay_to,bm25,sao_y_giay_to,True,tu_viet
+Q18,cong chung bang cap 3,sao_y_giay_to,bm25,sao_y_giay_to,True,tu_viet
+Q19,xin dấu xác nhận bản photo giống bản gốc,sao_y_giay_to,bm25,sao_y_giay_to,True,tu_viet
+Q21,mất giấy khai sinh phải làm sao,trich_luc_khai_sinh,bm25,trich_luc_khai_sinh,True,tu_viet
+Q22,làm lại bản sao khai sinh cho con,trich_luc_khai_sinh,bm25,trich_luc_khai_sinh,True,tu_viet
+Q24,cần bản sao giấy khai sinh gấp,trich_luc_khai_sinh,bm25,trich_luc_khai_sinh,True,tu_viet
+Q25,giấy khai sinh bị thất lạc,trich_luc_khai_sinh,bm25,trich_luc_khai_sinh,True,tu_viet
+Q26,xin trich luc khai sinh,trich_luc_khai_sinh,bm25,trich_luc_khai_sinh,True,tu_viet
+Q28,xác nhận sơ yếu lý lịch ở phường,chung_thuc_chu_ky,bm25,chung_thuc_chu_ky,True,tu_viet
+Q29,ký xác nhận đơn ở ủy ban,chung_thuc_chu_ky,bm25,chung_thuc_chu_ky,True,tu_viet
+Q30,làm giấy ủy quyền cho người khác đi làm giấy tờ,chung_thuc_chu_ky,bm25,chung_thuc_chu_ky,True,tu_viet
+Q32,làm giấy xác nhận không tiền án tiền sự,ly_lich_tu_phap,bm25,ly_lich_tu_phap,True,tu_viet
+Q33,lý lịch tư pháp số 1 làm ở đâu,ly_lich_tu_phap,bm25,ly_lich_tu_phap,True,tu_viet
+Q35,mẫu CT07 xin ở đâu,xac_nhan_cu_tru,bm25,xac_nhan_cu_tru,True,tu_viet
+Q36,xác nhận tạm trú để nộp trường,xac_nhan_cu_tru,bm25,xac_nhan_cu_tru,True,tu_viet
+Q37,giấy xác nhận nơi ở hiện tại,xac_nhan_cu_tru,bm25,xac_nhan_cu_tru,True,tu_viet
+Q41,sao y,sao_y_giay_to,bm25,sao_y_giay_to,True,nhat_ky_cong
+Q42,photo công chứng,sao_y_giay_to,bm25,sao_y_giay_to,True,nhat_ky_cong
+Q43,công chứng bằng,sao_y_giay_to,bm25,sao_y_giay_to,True,nhat_ky_cong
+Q44,chứng thực điện tử,sao_y_giay_to,bm25,chung_thuc_chu_ky,False,nhat_ky_cong
+Q45,xin lại giấy khai sinh,trich_luc_khai_sinh,bm25,trich_luc_khai_sinh,True,nhat_ky_cong
+Q46,trích lục hộ tịch,trich_luc_khai_sinh,bm25,trich_luc_khai_sinh,True,nhat_ky_cong
+Q47,chứng thực bản sao từ bản chính,sao_y_giay_to,bm25,sao_y_giay_to,True,nhat_ky_cong
+Q02,làm hồ sơ đi làm công ty,xin_viec_nhap_hoc,tfidf_char,xin_viec_nhap_hoc,True,tu_viet
+Q04,con tôi sắp nhập học cần giấy tờ gì,xin_viec_nhap_hoc,tfidf_char,xin_viec_nhap_hoc,True,tu_viet
+Q05,hồ sơ tuyển dụng giáo viên cần chuẩn bị gì,xin_viec_nhap_hoc,tfidf_char,xin_viec_nhap_hoc,True,tu_viet
+Q06,công ty bảo nộp hồ sơ ứng tuyển cần sao y gì không,xin_viec_nhap_hoc,tfidf_char,xin_viec_nhap_hoc,True,tu_viet
+Q07,đi làm công nhân cần giấy tờ gì,xin_viec_nhap_hoc,tfidf_char,sao_y_giay_to,False,tu_viet
+Q08,hồ sơ thi công chức gồm những gì,xin_viec_nhap_hoc,tfidf_char,xin_viec_nhap_hoc,True,tu_viet
+Q13,công chứng bằng tốt nghiệp ở đâu,sao_y_giay_to,tfidf_char,sao_y_giay_to,True,tu_viet
+Q14,chứng thực bản sao học bạ,sao_y_giay_to,tfidf_char,sao_y_giay_to,True,tu_viet
+Q15,đóng dấu bản photo bằng cấp,sao_y_giay_to,tfidf_char,sao_y_giay_to,True,tu_viet
+Q16,làm bản sao có dấu đỏ của giấy tờ,sao_y_giay_to,tfidf_char,sao_y_giay_to,True,tu_viet
+Q18,cong chung bang cap 3,sao_y_giay_to,tfidf_char,sao_y_giay_to,True,tu_viet
+Q19,xin dấu xác nhận bản photo giống bản gốc,sao_y_giay_to,tfidf_char,sao_y_giay_to,True,tu_viet
+Q21,mất giấy khai sinh phải làm sao,trich_luc_khai_sinh,tfidf_char,trich_luc_khai_sinh,True,tu_viet
+Q22,làm lại bản sao khai sinh cho con,trich_luc_khai_sinh,tfidf_char,trich_luc_khai_sinh,True,tu_viet
+Q24,cần bản sao giấy khai sinh gấp,trich_luc_khai_sinh,tfidf_char,trich_luc_khai_sinh,True,tu_viet
+Q25,giấy khai sinh bị thất lạc,trich_luc_khai_sinh,tfidf_char,trich_luc_khai_sinh,True,tu_viet
+Q26,xin trich luc khai sinh,trich_luc_khai_sinh,tfidf_char,trich_luc_khai_sinh,True,tu_viet
+Q28,xác nhận sơ yếu lý lịch ở phường,chung_thuc_chu_ky,tfidf_char,chung_thuc_chu_ky,True,tu_viet
+Q29,ký xác nhận đơn ở ủy ban,chung_thuc_chu_ky,tfidf_char,chung_thuc_chu_ky,True,tu_viet
+Q30,làm giấy ủy quyền cho người khác đi làm giấy tờ,chung_thuc_chu_ky,tfidf_char,chung_thuc_chu_ky,True,tu_viet
+Q32,làm giấy xác nhận không tiền án tiền sự,ly_lich_tu_phap,tfidf_char,ly_lich_tu_phap,True,tu_viet
+Q33,lý lịch tư pháp số 1 làm ở đâu,ly_lich_tu_phap,tfidf_char,ly_lich_tu_phap,True,tu_viet
+Q35,mẫu CT07 xin ở đâu,xac_nhan_cu_tru,tfidf_char,xac_nhan_cu_tru,True,tu_viet
+Q36,xác nhận tạm trú để nộp trường,xac_nhan_cu_tru,tfidf_char,xac_nhan_cu_tru,True,tu_viet
+Q37,giấy xác nhận nơi ở hiện tại,xac_nhan_cu_tru,tfidf_char,xac_nhan_cu_tru,True,tu_viet
+Q41,sao y,sao_y_giay_to,tfidf_char,sao_y_giay_to,True,nhat_ky_cong
+Q42,photo công chứng,sao_y_giay_to,tfidf_char,sao_y_giay_to,True,nhat_ky_cong
+Q43,công chứng bằng,sao_y_giay_to,tfidf_char,sao_y_giay_to,True,nhat_ky_cong
+Q44,chứng thực điện tử,sao_y_giay_to,tfidf_char,chung_thuc_chu_ky,False,nhat_ky_cong
+Q45,xin lại giấy khai sinh,trich_luc_khai_sinh,tfidf_char,trich_luc_khai_sinh,True,nhat_ky_cong
+Q46,trích lục hộ tịch,trich_luc_khai_sinh,tfidf_char,trich_luc_khai_sinh,True,nhat_ky_cong
+Q47,chứng thực bản sao từ bản chính,sao_y_giay_to,tfidf_char,sao_y_giay_to,True,nhat_ky_cong
+Q02,làm hồ sơ đi làm công ty,xin_viec_nhap_hoc,e5,xin_viec_nhap_hoc,True,tu_viet
+Q04,con tôi sắp nhập học cần giấy tờ gì,xin_viec_nhap_hoc,e5,xin_viec_nhap_hoc,True,tu_viet
+Q05,hồ sơ tuyển dụng giáo viên cần chuẩn bị gì,xin_viec_nhap_hoc,e5,xin_viec_nhap_hoc,True,tu_viet
+Q06,công ty bảo nộp hồ sơ ứng tuyển cần sao y gì không,xin_viec_nhap_hoc,e5,sao_y_giay_to,False,tu_viet
+Q07,đi làm công nhân cần giấy tờ gì,xin_viec_nhap_hoc,e5,xin_viec_nhap_hoc,True,tu_viet
+Q08,hồ sơ thi công chức gồm những gì,xin_viec_nhap_hoc,e5,xin_viec_nhap_hoc,True,tu_viet
+Q13,công chứng bằng tốt nghiệp ở đâu,sao_y_giay_to,e5,sao_y_giay_to,True,tu_viet
+Q14,chứng thực bản sao học bạ,sao_y_giay_to,e5,sao_y_giay_to,True,tu_viet
+Q15,đóng dấu bản photo bằng cấp,sao_y_giay_to,e5,sao_y_giay_to,True,tu_viet
+Q16,làm bản sao có dấu đỏ của giấy tờ,sao_y_giay_to,e5,sao_y_giay_to,True,tu_viet
+Q18,cong chung bang cap 3,sao_y_giay_to,e5,xin_viec_nhap_hoc,False,tu_viet
+Q19,xin dấu xác nhận bản photo giống bản gốc,sao_y_giay_to,e5,sao_y_giay_to,True,tu_viet
+Q21,mất giấy khai sinh phải làm sao,trich_luc_khai_sinh,e5,trich_luc_khai_sinh,True,tu_viet
+Q22,làm lại bản sao khai sinh cho con,trich_luc_khai_sinh,e5,trich_luc_khai_sinh,True,tu_viet
+Q24,cần bản sao giấy khai sinh gấp,trich_luc_khai_sinh,e5,trich_luc_khai_sinh,True,tu_viet
+Q25,giấy khai sinh bị thất lạc,trich_luc_khai_sinh,e5,trich_luc_khai_sinh,True,tu_viet
+Q26,xin trich luc khai sinh,trich_luc_khai_sinh,e5,trich_luc_khai_sinh,True,tu_viet
+Q28,xác nhận sơ yếu lý lịch ở phường,chung_thuc_chu_ky,e5,ly_lich_tu_phap,False,tu_viet
+Q29,ký xác nhận đơn ở ủy ban,chung_thuc_chu_ky,e5,chung_thuc_chu_ky,True,tu_viet
+Q30,làm giấy ủy quyền cho người khác đi làm giấy tờ,chung_thuc_chu_ky,e5,chung_thuc_chu_ky,True,tu_viet
+Q32,làm giấy xác nhận không tiền án tiền sự,ly_lich_tu_phap,e5,ly_lich_tu_phap,True,tu_viet
+Q33,lý lịch tư pháp số 1 làm ở đâu,ly_lich_tu_phap,e5,ly_lich_tu_phap,True,tu_viet
+Q35,mẫu CT07 xin ở đâu,xac_nhan_cu_tru,e5,xac_nhan_cu_tru,True,tu_viet
+Q36,xác nhận tạm trú để nộp trường,xac_nhan_cu_tru,e5,xin_viec_nhap_hoc,False,tu_viet
+Q37,giấy xác nhận nơi ở hiện tại,xac_nhan_cu_tru,e5,xac_nhan_cu_tru,True,tu_viet
+Q41,sao y,sao_y_giay_to,e5,sao_y_giay_to,True,nhat_ky_cong
+Q42,photo công chứng,sao_y_giay_to,e5,sao_y_giay_to,True,nhat_ky_cong
+Q43,công chứng bằng,sao_y_giay_to,e5,sao_y_giay_to,True,nhat_ky_cong
+Q44,chứng thực điện tử,sao_y_giay_to,e5,sao_y_giay_to,True,nhat_ky_cong
+Q45,xin lại giấy khai sinh,trich_luc_khai_sinh,e5,trich_luc_khai_sinh,True,nhat_ky_cong
+Q46,trích lục hộ tịch,trich_luc_khai_sinh,e5,trich_luc_khai_sinh,True,nhat_ky_cong
+Q47,chứng thực bản sao từ bản chính,sao_y_giay_to,e5,sao_y_giay_to,True,nhat_ky_cong
+Q02,làm hồ sơ đi làm công ty,xin_viec_nhap_hoc,hybrid,xin_viec_nhap_hoc,True,tu_viet
+Q04,con tôi sắp nhập học cần giấy tờ gì,xin_viec_nhap_hoc,hybrid,xin_viec_nhap_hoc,True,tu_viet
+Q05,hồ sơ tuyển dụng giáo viên cần chuẩn bị gì,xin_viec_nhap_hoc,hybrid,xin_viec_nhap_hoc,True,tu_viet
+Q06,công ty bảo nộp hồ sơ ứng tuyển cần sao y gì không,xin_viec_nhap_hoc,hybrid,xin_viec_nhap_hoc,True,tu_viet
+Q07,đi làm công nhân cần giấy tờ gì,xin_viec_nhap_hoc,hybrid,sao_y_giay_to,False,tu_viet
+Q08,hồ sơ thi công chức gồm những gì,xin_viec_nhap_hoc,hybrid,xin_viec_nhap_hoc,True,tu_viet
+Q13,công chứng bằng tốt nghiệp ở đâu,sao_y_giay_to,hybrid,sao_y_giay_to,True,tu_viet
+Q14,chứng thực bản sao học bạ,sao_y_giay_to,hybrid,sao_y_giay_to,True,tu_viet
+Q15,đóng dấu bản photo bằng cấp,sao_y_giay_to,hybrid,sao_y_giay_to,True,tu_viet
+Q16,làm bản sao có dấu đỏ của giấy tờ,sao_y_giay_to,hybrid,sao_y_giay_to,True,tu_viet
+Q18,cong chung bang cap 3,sao_y_giay_to,hybrid,sao_y_giay_to,True,tu_viet
+Q19,xin dấu xác nhận bản photo giống bản gốc,sao_y_giay_to,hybrid,sao_y_giay_to,True,tu_viet
+Q21,mất giấy khai sinh phải làm sao,trich_luc_khai_sinh,hybrid,trich_luc_khai_sinh,True,tu_viet
+Q22,làm lại bản sao khai sinh cho con,trich_luc_khai_sinh,hybrid,trich_luc_khai_sinh,True,tu_viet
+Q24,cần bản sao giấy khai sinh gấp,trich_luc_khai_sinh,hybrid,trich_luc_khai_sinh,True,tu_viet
+Q25,giấy khai sinh bị thất lạc,trich_luc_khai_sinh,hybrid,trich_luc_khai_sinh,True,tu_viet
+Q26,xin trich luc khai sinh,trich_luc_khai_sinh,hybrid,trich_luc_khai_sinh,True,tu_viet
+Q28,xác nhận sơ yếu lý lịch ở phường,chung_thuc_chu_ky,hybrid,chung_thuc_chu_ky,True,tu_viet
+Q29,ký xác nhận đơn ở ủy ban,chung_thuc_chu_ky,hybrid,chung_thuc_chu_ky,True,tu_viet
+Q30,làm giấy ủy quyền cho người khác đi làm giấy tờ,chung_thuc_chu_ky,hybrid,chung_thuc_chu_ky,True,tu_viet
+Q32,làm giấy xác nhận không tiền án tiền sự,ly_lich_tu_phap,hybrid,ly_lich_tu_phap,True,tu_viet
+Q33,lý lịch tư pháp số 1 làm ở đâu,ly_lich_tu_phap,hybrid,ly_lich_tu_phap,True,tu_viet
+Q35,mẫu CT07 xin ở đâu,xac_nhan_cu_tru,hybrid,xac_nhan_cu_tru,True,tu_viet
+Q36,xác nhận tạm trú để nộp trường,xac_nhan_cu_tru,hybrid,xac_nhan_cu_tru,True,tu_viet
+Q37,giấy xác nhận nơi ở hiện tại,xac_nhan_cu_tru,hybrid,xac_nhan_cu_tru,True,tu_viet
+Q41,sao y,sao_y_giay_to,hybrid,sao_y_giay_to,True,nhat_ky_cong
+Q42,photo công chứng,sao_y_giay_to,hybrid,sao_y_giay_to,True,nhat_ky_cong
+Q43,công chứng bằng,sao_y_giay_to,hybrid,sao_y_giay_to,True,nhat_ky_cong
+Q44,chứng thực điện tử,sao_y_giay_to,hybrid,chung_thuc_chu_ky,False,nhat_ky_cong
+Q45,xin lại giấy khai sinh,trich_luc_khai_sinh,hybrid,trich_luc_khai_sinh,True,nhat_ky_cong
+Q46,trích lục hộ tịch,trich_luc_khai_sinh,hybrid,trich_luc_khai_sinh,True,nhat_ky_cong
+Q47,chứng thực bản sao từ bản chính,sao_y_giay_to,hybrid,sao_y_giay_to,True,nhat_ky_cong
+Q02,làm hồ sơ đi làm công ty,xin_viec_nhap_hoc,full,xin_viec_nhap_hoc,True,tu_viet
+Q04,con tôi sắp nhập học cần giấy tờ gì,xin_viec_nhap_hoc,full,xin_viec_nhap_hoc,True,tu_viet
+Q05,hồ sơ tuyển dụng giáo viên cần chuẩn bị gì,xin_viec_nhap_hoc,full,xin_viec_nhap_hoc,True,tu_viet
+Q06,công ty bảo nộp hồ sơ ứng tuyển cần sao y gì không,xin_viec_nhap_hoc,full,sao_y_giay_to,False,tu_viet
+Q07,đi làm công nhân cần giấy tờ gì,xin_viec_nhap_hoc,full,sao_y_giay_to,False,tu_viet
+Q08,hồ sơ thi công chức gồm những gì,xin_viec_nhap_hoc,full,xin_viec_nhap_hoc,True,tu_viet
+Q13,công chứng bằng tốt nghiệp ở đâu,sao_y_giay_to,full,sao_y_giay_to,True,tu_viet
+Q14,chứng thực bản sao học bạ,sao_y_giay_to,full,sao_y_giay_to,True,tu_viet
+Q15,đóng dấu bản photo bằng cấp,sao_y_giay_to,full,sao_y_giay_to,True,tu_viet
+Q16,làm bản sao có dấu đỏ của giấy tờ,sao_y_giay_to,full,sao_y_giay_to,True,tu_viet
+Q18,cong chung bang cap 3,sao_y_giay_to,full,sao_y_giay_to,True,tu_viet
+Q19,xin dấu xác nhận bản photo giống bản gốc,sao_y_giay_to,full,sao_y_giay_to,True,tu_viet
+Q21,mất giấy khai sinh phải làm sao,trich_luc_khai_sinh,full,trich_luc_khai_sinh,True,tu_viet
+Q22,làm lại bản sao khai sinh cho con,trich_luc_khai_sinh,full,trich_luc_khai_sinh,True,tu_viet
+Q24,cần bản sao giấy khai sinh gấp,trich_luc_khai_sinh,full,trich_luc_khai_sinh,True,tu_viet
+Q25,giấy khai sinh bị thất lạc,trich_luc_khai_sinh,full,trich_luc_khai_sinh,True,tu_viet
+Q26,xin trich luc khai sinh,trich_luc_khai_sinh,full,trich_luc_khai_sinh,True,tu_viet
+Q28,xác nhận sơ yếu lý lịch ở phường,chung_thuc_chu_ky,full,chung_thuc_chu_ky,True,tu_viet
+Q29,ký xác nhận đơn ở ủy ban,chung_thuc_chu_ky,full,chung_thuc_chu_ky,True,tu_viet
+Q30,làm giấy ủy quyền cho người khác đi làm giấy tờ,chung_thuc_chu_ky,full,chung_thuc_chu_ky,True,tu_viet
+Q32,làm giấy xác nhận không tiền án tiền sự,ly_lich_tu_phap,full,ly_lich_tu_phap,True,tu_viet
+Q33,lý lịch tư pháp số 1 làm ở đâu,ly_lich_tu_phap,full,ly_lich_tu_phap,True,tu_viet
+Q35,mẫu CT07 xin ở đâu,xac_nhan_cu_tru,full,xac_nhan_cu_tru,True,tu_viet
+Q36,xác nhận tạm trú để nộp trường,xac_nhan_cu_tru,full,xac_nhan_cu_tru,True,tu_viet
+Q37,giấy xác nhận nơi ở hiện tại,xac_nhan_cu_tru,full,xac_nhan_cu_tru,True,tu_viet
+Q41,sao y,sao_y_giay_to,full,sao_y_giay_to,True,nhat_ky_cong
+Q42,photo công chứng,sao_y_giay_to,full,sao_y_giay_to,True,nhat_ky_cong
+Q43,công chứng bằng,sao_y_giay_to,full,sao_y_giay_to,True,nhat_ky_cong
+Q44,chứng thực điện tử,sao_y_giay_to,full,chung_thuc_chu_ky,False,nhat_ky_cong
+Q45,xin lại giấy khai sinh,trich_luc_khai_sinh,full,trich_luc_khai_sinh,True,nhat_ky_cong
+Q46,trích lục hộ tịch,trich_luc_khai_sinh,full,trich_luc_khai_sinh,True,nhat_ky_cong
+Q47,chứng thực bản sao từ bản chính,sao_y_giay_to,full,sao_y_giay_to,True,nhat_ky_cong

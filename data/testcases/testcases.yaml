@@ -1,0 +1,377 @@
+# Bộ tình huống mẫu (golden test). Kết quả mong đợi PHẢI được thành viên thứ hai duyệt chéo
+# với văn bản gốc (điền reviewed_by) trước khi dùng để chấm chính thức.
+# Mặc định phí tính cho 1 bản × 1 trang. Mã giấy tờ: xem data/procedures/*.yaml.
+# TH01–TH10: Phụ lục C tài liệu tổng quan.
+
+- id: TH01
+  description: "Sinh viên cần sao y bằng tốt nghiệp đại học để nộp hồ sơ xin việc"
+  input_text: "Tôi cần sao y bằng đại học để nộp hồ sơ xin việc"
+  purpose_id: xin_viec_nhap_hoc
+  slots: {receiver_accepts_photo_compare: "no", need_birth_cert: "no", need_cv_certified: "no"}
+  expected:
+    procedures_required: ["2.000815"]
+    procedures_skipped: ["2.000635", "2.000884", "LLTP", "CT07"]
+    docs_required: [D815_BAN_CHINH, D815_BAN_SAO]
+    fee_vnd: 2000
+  source: {type: tthc, ref: "2.000815", checked_date: 2026-12-03}
+
+- id: TH02
+  description: "Gõ 'công chứng bằng' → hiểu là chứng thực bản sao (không phải công chứng hợp đồng)"
+  input_text: "công chứng bằng"
+  purpose_id: sao_y_giay_to
+  slots: {receiver_accepts_photo_compare: "no"}
+  expected:
+    intent_id: sao_y_giay_to
+    procedures_required: ["2.000815"]
+    docs_required: [D815_BAN_CHINH, D815_BAN_SAO]
+    fee_vnd: 2000
+    notes_include: [N815-WHERE]
+  source: {type: tthc, ref: "2.000815", checked_date: 2026-12-03}
+
+- id: TH03
+  description: "Bằng do trường nước ngoài cấp, chưa hợp pháp hóa lãnh sự → vẫn sao y được"
+  input_text: "sao y bằng tốt nghiệp do trường nước ngoài cấp"
+  purpose_id: sao_y_giay_to
+  slots: {receiver_accepts_photo_compare: "no"}
+  expected:
+    intent_id: sao_y_giay_to
+    procedures_required: ["2.000815"]
+    notes_include: [R815-FOREIGN-OK]
+  source: {type: van_ban, ref: "Thông tư 01/2020/TT-BTP", checked_date: 2026-12-03, needs_verification: true}
+
+- id: TH04
+  description: "Bản chính bị tẩy xóa, rách không đọc được → không sao y được"
+  input_text: "bản chính bằng bị rách không đọc được, muốn sao y"
+  purpose_id: sao_y_giay_to
+  expected:
+    intent_id: sao_y_giay_to
+    procedures_blocked: ["2.000815"]
+    fee_vnd: 0
+  source: {type: van_ban, ref: "Điều 22 NĐ 23/2015/NĐ-CP", checked_date: 2026-12-03}
+
+- id: TH05
+  description: "Muốn sao y giấy tự viết, không có xác nhận của cơ quan → không chứng thực được"
+  input_text: "muốn sao y giấy tự viết"
+  purpose_id: sao_y_giay_to
+  expected:
+    intent_id: sao_y_giay_to
+    procedures_blocked: ["2.000815"]
+  source: {type: van_ban, ref: "Khoản 6 Điều 22 NĐ 23/2015/NĐ-CP", checked_date: 2026-12-03, needs_verification: true}
+
+- id: TH06
+  description: "Giấy tờ cần dùng đã tích hợp trên VNeID → không phải xuất trình bản chính"
+  input_text: "sao y bằng lái xe, bằng đã tích hợp trên VNeID"
+  purpose_id: sao_y_giay_to
+  slots: {receiver_accepts_photo_compare: "no"}
+  expected:
+    intent_id: sao_y_giay_to
+    procedures_required: ["2.000815"]
+    docs_required: [D815_VNEID_INFO, D815_BAN_SAO]
+    docs_not_required: [D815_BAN_CHINH]
+  source: {type: van_ban, ref: "NĐ 280/2025/NĐ-CP", checked_date: 2026-12-03, needs_verification: true}
+
+- id: TH07
+  description: "Tự đi xin bản sao trích lục khai sinh, có căn cước"
+  input_text: "tự đi xin bản sao trích lục khai sinh, có căn cước"
+  purpose_id: trich_luc_khai_sinh
+  slots: {channel: truc_tiep}
+  expected:
+    intent_id: trich_luc_khai_sinh
+    procedures_required: ["2.000635"]
+    docs_required: [D635_TO_KHAI, D635_GTTT]
+    docs_not_required: [D635_UQ, D635_UQ_CT]
+    fee_vnd: 8000
+    notes_include: [R635-SELF]
+  source: {type: tthc, ref: "2.000635", checked_date: 2026-12-03}
+
+- id: TH08
+  description: "Nhờ em ruột đi xin bản sao trích lục khai sinh → ủy quyền không cần chứng thực"
+  input_text: "nhờ em ruột đi xin bản sao trích lục khai sinh"
+  purpose_id: trich_luc_khai_sinh
+  slots: {channel: truc_tiep}
+  expected:
+    intent_id: trich_luc_khai_sinh
+    procedures_required: ["2.000635"]
+    docs_required: [D635_TO_KHAI, D635_UQ, D635_GTTT_NGUOI_DUOC_UQ]
+    docs_not_required: [D635_UQ_CT, D635_GTTT]
+    fee_vnd: 8000
+  source: {type: van_ban, ref: "Thông tư 04/2020/TT-BTP", checked_date: 2026-12-03, needs_verification: true}
+
+- id: TH09
+  description: "Nhờ bạn thân đi xin trích lục khai sinh → ủy quyền phải chứng thực (kéo theo 2.000884)"
+  input_text: "nhờ bạn thân đi xin trích lục khai sinh"
+  purpose_id: trich_luc_khai_sinh
+  slots: {channel: truc_tiep}
+  expected:
+    intent_id: trich_luc_khai_sinh
+    procedures_required: ["2.000635", "2.000884"]
+    docs_required: [D635_UQ_CT, D635_GTTT_NGUOI_DUOC_UQ, D884_GTTT, D884_VAN_BAN]
+    docs_not_required: [D635_UQ]
+    fee_vnd: 18000
+  source: {type: van_ban, ref: "Thông tư 04/2020/TT-BTP", checked_date: 2026-12-03, needs_verification: true}
+
+- id: TH10
+  description: "Gửi hồ sơ xin bản sao trích lục qua bưu điện → kèm bản sao có chứng thực (kéo theo 2.000815)"
+  input_text: "gửi hồ sơ xin bản sao trích lục qua bưu điện"
+  purpose_id: trich_luc_khai_sinh
+  slots: {requester: self}
+  expected:
+    intent_id: trich_luc_khai_sinh
+    procedures_required: ["2.000635", "2.000815"]
+    docs_required: [D635_TO_KHAI, D635_BAN_SAO_CT, D815_BAN_CHINH]
+    docs_not_required: [D635_GTTT]
+    fee_vnd: 10000
+  source: {type: tthc, ref: "2.000635", checked_date: 2026-12-03}
+
+# ---------------------------------------------------------------- gói xin việc
+- id: TH11
+  description: "Gõ 'photo công chứng' → sao y"
+  input_text: "photo công chứng"
+  purpose_id: sao_y_giay_to
+  slots: {receiver_accepts_photo_compare: "no"}
+  expected:
+    intent_id: sao_y_giay_to
+    procedures_required: ["2.000815"]
+  source: {type: tthc, ref: "2.000815", checked_date: 2026-12-03}
+
+- id: TH12
+  description: "Nộp hồ sơ xin việc thông thường → LLTP và CT07 KHÔNG cần"
+  input_text: "Tôi đi nộp hồ sơ xin việc"
+  purpose_id: xin_viec_nhap_hoc
+  slots: {receiver_accepts_photo_compare: "no", need_birth_cert: "no", need_cv_certified: "no", employer_cites_law_for_lltp: "no"}
+  expected:
+    intent_id: xin_viec_nhap_hoc
+    procedures_required: ["2.000815"]
+    procedures_skipped: ["2.000635", "2.000884", "LLTP", "CT07"]
+    docs_not_required: [DLLTP_TO_KHAI, DCT07_TO_KHAI]
+  source: {type: van_ban, ref: "Luật 107/2025/QH15; Thông tư 116/2026/TT-BCA", checked_date: 2026-12-03, needs_verification: true}
+
+- id: TH13
+  description: "Công ty nhận bản photo + đối chiếu bản gốc → KHÔNG cần sao y"
+  input_text: "làm hồ sơ xin việc, công ty nhận bản photo và đối chiếu bản gốc"
+  purpose_id: xin_viec_nhap_hoc
+  slots: {need_birth_cert: "no", need_cv_certified: "no"}
+  expected:
+    intent_id: xin_viec_nhap_hoc
+    procedures_required: []
+    procedures_skipped: ["2.000815", "2.000635", "2.000884", "LLTP", "CT07"]
+    docs_not_required: [D815_BAN_SAO]
+    fee_vnd: 0
+  source: {type: van_ban, ref: "Điều 6 NĐ 23/2015/NĐ-CP", checked_date: 2026-12-03, needs_verification: true}
+
+- id: TH14
+  description: "Nơi tuyển nêu rõ căn cứ luật yêu cầu Phiếu LLTP → phải làm (trực tuyến qua VNeID)"
+  purpose_id: xin_viec_nhap_hoc
+  slots: {receiver_accepts_photo_compare: "no", need_birth_cert: "no", need_cv_certified: "no", employer_cites_law_for_lltp: "yes"}
+  expected:
+    procedures_required: ["2.000815", "LLTP"]
+    procedures_skipped: ["2.000635", "2.000884", "CT07"]
+    docs_required: [DLLTP_TO_KHAI]
+    fee_vnd: 2000
+    notes_include: [R-LLTP-ONLINE]
+  source: {type: van_ban, ref: "Luật 107/2025/QH15", checked_date: 2026-12-03, needs_verification: true}
+
+- id: TH15
+  description: "Nơi nhận ghi rõ bắt nộp CT07 → phải xin xác nhận cư trú"
+  purpose_id: xin_viec_nhap_hoc
+  slots: {receiver_accepts_photo_compare: "no", need_birth_cert: "no", need_cv_certified: "no", receiver_requires_ct07: "yes"}
+  expected:
+    procedures_required: ["2.000815", "CT07"]
+    procedures_skipped: ["2.000635", "2.000884", "LLTP"]
+    docs_required: [DCT07_TO_KHAI]
+    notes_include: [R-CT07-HOW]
+  source: {type: van_ban, ref: "Thông tư 116/2026/TT-BCA", checked_date: 2026-12-03, needs_verification: true}
+
+- id: TH16
+  description: "Hồ sơ xin việc cần bản sao khai sinh, đã mất bản chính, tự đi"
+  purpose_id: xin_viec_nhap_hoc
+  slots: {receiver_accepts_photo_compare: "no", need_birth_cert: "yes", has_birth_cert_original: "no", requester: self, need_cv_certified: "no"}
+  expected:
+    procedures_required: ["2.000815", "2.000635"]
+    procedures_skipped: ["2.000884", "LLTP", "CT07"]
+    docs_required: [D635_TO_KHAI, D815_BAN_CHINH]
+    fee_vnd: 10000
+  source: {type: tthc, ref: "2.000635", checked_date: 2026-12-03}
+
+- id: TH17
+  description: "Hồ sơ cần bản sao khai sinh nhưng còn bản chính → chỉ sao y, không xin trích lục"
+  purpose_id: xin_viec_nhap_hoc
+  slots: {receiver_accepts_photo_compare: "no", need_birth_cert: "yes", has_birth_cert_original: "yes", need_cv_certified: "no"}
+  expected:
+    procedures_required: ["2.000815"]
+    procedures_skipped: ["2.000635", "2.000884", "LLTP", "CT07"]
+    fee_vnd: 2000
+  source: {type: van_ban, ref: "Điều 18 NĐ 23/2015/NĐ-CP", checked_date: 2026-12-03, needs_verification: true}
+
+- id: TH18
+  description: "'Xin lại giấy khai sinh để nộp hồ sơ nhập học' → mục đích nhập học, cần trích lục"
+  input_text: "xin lại giấy khai sinh để nộp hồ sơ nhập học"
+  purpose_id: xin_viec_nhap_hoc
+  slots: {receiver_accepts_photo_compare: "no", requester: self, need_cv_certified: "no"}
+  expected:
+    intent_id: xin_viec_nhap_hoc
+    procedures_required: ["2.000815", "2.000635"]
+    procedures_skipped: ["2.000884", "LLTP", "CT07"]
+  source: {type: tthc, ref: "2.000635", checked_date: 2026-12-03}
+
+- id: TH19
+  description: "Xin việc, mất khai sinh, nhờ mẹ đi xin trích lục"
+  input_text: "nộp hồ sơ xin việc, mất giấy khai sinh, nhờ mẹ đi xin giúp"
+  purpose_id: xin_viec_nhap_hoc
+  slots: {receiver_accepts_photo_compare: "no", need_cv_certified: "no"}
+  expected:
+    intent_id: xin_viec_nhap_hoc
+    procedures_required: ["2.000815", "2.000635"]
+    procedures_skipped: ["2.000884", "LLTP", "CT07"]
+    docs_required: [D635_UQ, D635_GTTT_NGUOI_DUOC_UQ]
+    docs_not_required: [D635_UQ_CT]
+  source: {type: van_ban, ref: "Thông tư 04/2020/TT-BTP", checked_date: 2026-12-03, needs_verification: true}
+
+- id: TH20
+  description: "Xin việc, mất khai sinh, nhờ đồng nghiệp đi xin → thêm chứng thực chữ ký giấy ủy quyền"
+  purpose_id: xin_viec_nhap_hoc
+  slots: {receiver_accepts_photo_compare: "no", need_birth_cert: "yes", has_birth_cert_original: "no", requester: other, need_cv_certified: "no"}
+  expected:
+    procedures_required: ["2.000815", "2.000635", "2.000884"]
+    procedures_skipped: ["LLTP", "CT07"]
+    docs_required: [D635_UQ_CT, D884_VAN_BAN]
+    fee_vnd: 20000
+  source: {type: van_ban, ref: "Thông tư 04/2020/TT-BTP", checked_date: 2026-12-03, needs_verification: true}
+
+- id: TH21
+  description: "Nơi tuyển đòi sơ yếu lý lịch có xác nhận địa phương → chứng thực chữ ký"
+  input_text: "nộp hồ sơ xin việc, công ty yêu cầu sơ yếu lý lịch có xác nhận địa phương"
+  purpose_id: xin_viec_nhap_hoc
+  slots: {receiver_accepts_photo_compare: "no", need_birth_cert: "no"}
+  expected:
+    intent_id: xin_viec_nhap_hoc
+    procedures_required: ["2.000815", "2.000884"]
+    procedures_skipped: ["2.000635", "LLTP", "CT07"]
+    docs_required: [D884_GTTT, D884_VAN_BAN]
+    fee_vnd: 12000
+    notes_include: [N884-CONTENT, N884-SIGN-IN-FRONT]
+  source: {type: van_ban, ref: "Điều 24 NĐ 23/2015/NĐ-CP", checked_date: 2026-12-03, needs_verification: true}
+
+- id: TH22
+  description: "Người không có VNeID mức 2 → không phải chụp ảnh tải lên, hướng dẫn nộp giấy"
+  input_text: "người không có VNeID mức 2 làm hồ sơ xin việc"
+  purpose_id: xin_viec_nhap_hoc
+  slots: {receiver_accepts_photo_compare: "no", need_birth_cert: "no", need_cv_certified: "no"}
+  expected:
+    intent_id: xin_viec_nhap_hoc
+    procedures_required: ["2.000815"]
+    procedures_skipped: ["2.000635", "2.000884", "LLTP", "CT07"]
+    docs_required: [D815_BAN_CHINH, D815_BAN_SAO]
+    docs_not_required: [D815_ANH_CHUP, D815_TK_DINHDANH]
+    notes_include: [R815-NO-VNEID-NOTE]
+  source: {type: thuc_dia, ref: "FN-2026-12-03-DONGHOA", checked_date: 2026-12-03, needs_verification: true}
+
+- id: TH23
+  description: "Có VNeID mức 2 → checklist gồm điện thoại đăng nhập được + ảnh chụp mặt trước"
+  purpose_id: sao_y_giay_to
+  slots: {receiver_accepts_photo_compare: "no", has_vneid_level2: "yes", doc_on_vneid: "no"}
+  expected:
+    procedures_required: ["2.000815"]
+    docs_required: [D815_BAN_CHINH, D815_BAN_SAO, D815_TK_DINHDANH, D815_ANH_CHUP]
+    docs_not_required: [D815_VNEID_INFO]
+  source: {type: thuc_dia, ref: "FN-2026-12-03-DONGHOA", checked_date: 2026-12-03, needs_verification: true}
+
+- id: TH24
+  description: "Sao y 3 bản, mỗi bản 2 trang → 3 × 4.000đ = 12.000đ"
+  input_text: "sao y 3 bản bằng tốt nghiệp, mỗi bản 2 trang"
+  purpose_id: sao_y_giay_to
+  slots: {receiver_accepts_photo_compare: "no"}
+  expected:
+    intent_id: sao_y_giay_to
+    procedures_required: ["2.000815"]
+    fee_vnd: 12000
+  source: {type: tthc, ref: "2.000815 – Phí, lệ phí", checked_date: 2026-12-03}
+
+- id: TH25
+  description: "Sao y 1 bản 5 trang → 2×2.000 + 3×1.000 = 7.000đ"
+  purpose_id: sao_y_giay_to
+  slots: {receiver_accepts_photo_compare: "no", pages: 5, copies: 1}
+  expected:
+    procedures_required: ["2.000815"]
+    fee_vnd: 7000
+  source: {type: tthc, ref: "2.000815 – Phí, lệ phí", checked_date: 2026-12-03}
+
+- id: TH26
+  description: "Không biết nơi nhận có nhận bản photo không → nhánh an toàn (vẫn sao y) + lưu ý hỏi lại"
+  purpose_id: xin_viec_nhap_hoc
+  slots: {receiver_accepts_photo_compare: unknown, need_birth_cert: "no", need_cv_certified: "no"}
+  expected:
+    procedures_required: ["2.000815"]
+    procedures_skipped: ["2.000635", "2.000884", "LLTP", "CT07"]
+    notes_include: [UNKNOWN-Q_RECEIVER_PHOTO]
+  source: {type: nhom_de_xuat, ref: "Quy tắc nhánh an toàn", checked_date: 2026-12-03}
+
+- id: TH27
+  description: "Không biết nơi tuyển có căn cứ luật yêu cầu LLTP → mặc định không cần + lưu ý"
+  purpose_id: xin_viec_nhap_hoc
+  slots: {receiver_accepts_photo_compare: "no", need_birth_cert: "no", need_cv_certified: "no", employer_cites_law_for_lltp: unknown}
+  expected:
+    procedures_skipped: ["2.000635", "2.000884", "LLTP", "CT07"]
+    procedures_required: ["2.000815"]
+    notes_include: [UNKNOWN-Q_LLTP]
+  source: {type: van_ban, ref: "Luật 107/2025/QH15", checked_date: 2026-12-03, needs_verification: true}
+
+- id: TH28
+  description: "Hỏi thẳng 'xin phiếu lý lịch tư pháp' → mặc định không cần, trừ khi luật định"
+  input_text: "xin phiếu lý lịch tư pháp"
+  purpose_id: ly_lich_tu_phap
+  expected:
+    intent_id: ly_lich_tu_phap
+    procedures_skipped: ["LLTP"]
+  source: {type: van_ban, ref: "Luật 107/2025/QH15", checked_date: 2026-12-03, needs_verification: true}
+
+- id: TH29
+  description: "Hỏi thẳng 'giấy xác nhận cư trú CT07' → không cần nếu cơ quan tra được"
+  input_text: "xin giấy xác nhận cư trú CT07"
+  purpose_id: xac_nhan_cu_tru
+  expected:
+    intent_id: xac_nhan_cu_tru
+    procedures_skipped: ["CT07"]
+  source: {type: van_ban, ref: "Thông tư 116/2026/TT-BCA", checked_date: 2026-12-03, needs_verification: true}
+
+- id: TH30
+  description: "Chứng thực chữ ký giấy ủy quyền → 10.000đ, ký trước mặt cán bộ"
+  input_text: "chứng thực chữ ký giấy ủy quyền"
+  purpose_id: chung_thuc_chu_ky
+  expected:
+    intent_id: chung_thuc_chu_ky
+    procedures_required: ["2.000884"]
+    docs_required: [D884_GTTT, D884_VAN_BAN]
+    fee_vnd: 10000
+    notes_include: [N884-SIGN-IN-FRONT]
+  source: {type: van_ban, ref: "Điều 24 NĐ 23/2015/NĐ-CP", checked_date: 2026-12-03, needs_verification: true}
+
+- id: TH31
+  description: "Giấy tờ nước ngoài (không phải bằng cấp) chưa hợp pháp hóa lãnh sự → không sao y được"
+  purpose_id: sao_y_giay_to
+  slots: {foreign_issued: "yes", foreign_doc_kind: khac, foreign_legalized: "no"}
+  expected:
+    procedures_blocked: ["2.000815"]
+  source: {type: van_ban, ref: "Khoản 1 Điều 20 NĐ 23/2015/NĐ-CP", checked_date: 2026-12-03, needs_verification: true}
+
+- id: TH32
+  description: "Gõ không dấu 'sao y bang dai hoc' → vẫn hiểu là sao y"
+  input_text: "sao y bang dai hoc"
+  purpose_id: sao_y_giay_to
+  slots: {receiver_accepts_photo_compare: "no"}
+  expected:
+    intent_id: sao_y_giay_to
+    procedures_required: ["2.000815"]
+  source: {type: tthc, ref: "2.000815", checked_date: 2026-12-03}
+
+- id: TH33
+  description: "Gõ không dấu 'nho em ruot di xin trich luc khai sinh' → nhờ người thân"
+  input_text: "nho em ruot di xin trich luc khai sinh"
+  purpose_id: trich_luc_khai_sinh
+  slots: {channel: truc_tiep}
+  expected:
+    intent_id: trich_luc_khai_sinh
+    procedures_required: ["2.000635"]
+    docs_required: [D635_UQ]
+    docs_not_required: [D635_UQ_CT]
+  source: {type: van_ban, ref: "Thông tư 04/2020/TT-BTP", checked_date: 2026-12-03, needs_verification: true}

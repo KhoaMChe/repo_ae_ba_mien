@@ -1,0 +1,219 @@
+code: "2.000815"
+official_code: "2.000815"
+official_name: "Chứng thực bản sao từ bản chính giấy tờ, văn bản do cơ quan tổ chức có thẩm quyền của Việt Nam cấp hoặc chứng nhận"
+folk_names:
+  - sao y
+  - sao y bản chính
+  - photo công chứng
+  - công chứng bằng
+  - công chứng giấy tờ
+  - công chứng bản sao
+  - chứng thực bản sao
+  - sao y bằng
+level: "Cấp xã"
+field: "Chứng thực"
+agency: "UBND cấp xã/phường; Phòng công chứng, Văn phòng công chứng"
+source_url: "https://dichvucong.gov.vn/p/home/dvc-tthc-thu-tuc-hanh-chinh-chi-tiet.html?ma_thu_tuc=2.000815"
+qr_url: null   # Nhóm điền URL thật quét từ mã QR tại quầy (Phường Đông Hòa). KHÔNG tự tạo.
+online_mode: truc_tiep
+online_mode_observations:
+  - value: truc_tiep
+    observed_at: "Trang chi tiết thủ tục trên Cổng DVCQG"
+    source: {type: cong_dvc, ref: "2.000815", checked_date: 2026-12-03}
+  - value: mot_phan
+    observed_at: "Trang 'Danh sách dịch vụ công' mở từ mã QR tại UBND P. Đông Hòa (nhãn 'DVCTT một phần')"
+    source: {type: thuc_dia, ref: "FN-2026-12-03-DONGHOA", checked_date: 2026-12-03}
+data_conflict: true
+data_conflict_note: "Trang chi tiết ghi hình thức nộp 'Trực tiếp' nhưng trang dịch vụ của phường ghi 'DVCTT một phần' và cho nộp trực tuyến (phát hiện cho RQ3)."
+versions:
+  - version: "2026-12-03"
+    effective_date: 2025-11-01
+    checked_date: 2026-12-03
+    approved_by: null   # Thành viên duyệt chéo ghi tên vào đây
+    changelog: "Nhập tay lần đầu từ trang chi tiết thủ tục trên Cổng."
+    legal_basis:
+      - ref: "Nghị định 23/2015/NĐ-CP về cấp bản sao từ sổ gốc, chứng thực bản sao từ bản chính, chứng thực chữ ký…"
+      - ref: "Nghị định 280/2025/NĐ-CP sửa đổi, bổ sung Nghị định 23/2015/NĐ-CP (hiệu lực 01/11/2025)"
+        needs_verification: true
+        note: "Nhóm đối chiếu văn bản gốc trên vbpl.vn / thuvienphapluat.vn"
+      - ref: "Thông tư 226/2016/TT-BTC (phí chứng thực)"
+        needs_verification: true
+        note: "Kiểm tra còn hiệu lực / đã có văn bản thay thế chưa"
+    processing_time: "Trong ngày (nếu tiếp nhận sau 15 giờ thì trả trong ngày làm việc tiếp theo)"
+    processing_time_note: "Theo NĐ 23/2015 (Điều 7). [CẦN XÁC MINH với trang chi tiết hiện hành]"
+    fees:
+      - id: F815_PAGE
+        label_vi: "2.000đ/trang cho trang 1–2; từ trang thứ 3: 1.000đ/trang; tối đa 200.000đ/bản"
+        kind: per_page_tiered
+        first_pages_rate: 2000
+        first_pages_count: 2
+        next_pages_rate: 1000
+        cap_per_copy: 200000
+        source: {type: tthc, ref: "2.000815 – mục Phí, lệ phí", url: "https://dichvucong.gov.vn/p/home/dvc-tthc-thu-tuc-hanh-chinh-chi-tiet.html?ma_thu_tuc=2.000815", checked_date: 2026-12-03}
+    documents:
+      - id: D815_BAN_CHINH
+        name: "Bản chính giấy tờ cần sao y (ví dụ: bằng tốt nghiệp, bảng điểm, giấy khai sinh)"
+        kind: xuat_trinh
+        originals: 1
+        copies: 0
+        vneid_replaceable: true
+        note_vi: "Cán bộ xem bản chính để đối chiếu rồi trả lại."
+        source: {type: van_ban, ref: "Điều 18 NĐ 23/2015/NĐ-CP", checked_date: 2026-12-03}
+      - id: D815_BAN_SAO
+        name: "Bản photo giấy tờ đó (số bản = số bản cần sao y)"
+        kind: nop
+        originals: 0
+        copies: 1
+        note_vi: "Nếu chỉ mang bản chính, cơ quan chụp giúp nếu có phương tiện (có thể tốn phí photo)."
+        source: {type: van_ban, ref: "Điều 18 NĐ 23/2015/NĐ-CP", checked_date: 2026-12-03}
+      - id: D815_TK_DINHDANH
+        name: "Điện thoại đã đăng nhập được tài khoản định danh điện tử VNeID mức 2"
+        kind: xuat_trinh
+        originals: 0
+        copies: 0
+        note_vi: "Cần để bấm 'Nộp trực tuyến' khi quét mã QR tại quầy. Kiểm tra đăng nhập ở nhà trước."
+        source: {type: thuc_dia, ref: "FN-2026-12-03-DONGHOA", checked_date: 2026-12-03, needs_verification: true}
+        needs_verification: true
+      - id: D815_ANH_CHUP
+        name: "Ảnh chụp mặt trước giấy tờ cần sao y (để tải lên khi nộp trực tuyến)"
+        kind: nop
+        originals: 0
+        copies: 0
+        photo_guide:
+          sides: [mat_truoc]
+          tips_vi:
+            - "Chụp đủ 4 góc giấy, không cắt mép."
+            - "Không để đèn lóa, không có bóng tay che chữ."
+            - "Đặt giấy trên nền tối, chụp thẳng từ trên xuống."
+            - "Giấy nhiều trang: chụp lần lượt từng trang."
+          sample_good: "/samples/chup-dung.svg"
+          sample_bad: "/samples/chup-sai.svg"
+        note_vi: "Yêu cầu tải ảnh quan sát tại quầy P. Đông Hòa; mặt/số trang cụ thể cần xác minh thêm."
+        source: {type: thuc_dia, ref: "FN-2026-12-03-DONGHOA", checked_date: 2026-12-03, needs_verification: true}
+        needs_verification: true
+      - id: D815_VNEID_INFO
+        name: "Thông tin giấy tờ đã tích hợp trên ứng dụng VNeID (mở ứng dụng để xuất trình)"
+        kind: xuat_trinh
+        originals: 0
+        copies: 0
+        default_required: false
+        source: {type: van_ban, ref: "NĐ 280/2025/NĐ-CP bổ sung khoản 8, 9 Điều 9 NĐ 23/2015/NĐ-CP", checked_date: 2026-12-03, needs_verification: true}
+        needs_verification: true
+    rules:
+      - id: R815-DOICHIEU
+        priority: 10
+        when: {"==": [{"var": "receiver_accepts_photo_compare"}, "yes"]}
+        effect: skip_procedure
+        reason_vi: "Nơi nhận hồ sơ chấp nhận bản photo kèm bản gốc để đối chiếu, nên Ông/Bà KHÔNG cần đi sao y. Mang bản gốc theo khi nộp."
+        source: {type: van_ban, ref: "Điều 6 NĐ 23/2015/NĐ-CP", url: "https://moj.gov.vn", checked_date: 2026-12-03, needs_verification: true, note: "Phạm vi áp dụng với hồ sơ của doanh nghiệp tư nhân cần xác minh; hệ thống chỉ bỏ qua khi người dùng xác nhận nơi nhận chấp nhận."}
+        needs_verification: true
+      - id: R815-VNEID
+        priority: 20
+        when: {"==": [{"var": "doc_on_vneid"}, "yes"]}
+        effect: skip_doc
+        target: D815_BAN_CHINH
+        reason_vi: "Giấy tờ đã tích hợp trên VNeID: người thực hiện chứng thực không được yêu cầu xuất trình bản chính giấy tờ đó."
+        source: {type: van_ban, ref: "NĐ 280/2025/NĐ-CP bổ sung khoản 8, 9 Điều 9 NĐ 23/2015/NĐ-CP", checked_date: 2026-12-03, needs_verification: true}
+        needs_verification: true
+      - id: R815-VNEID-INFO
+        priority: 21
+        when: {"==": [{"var": "doc_on_vneid"}, "yes"]}
+        effect: require_doc
+        target: D815_VNEID_INFO
+        reason_vi: "Mở VNeID để cán bộ xem thông tin giấy tờ thay cho bản chính."
+        source: {type: van_ban, ref: "NĐ 280/2025/NĐ-CP bổ sung khoản 8, 9 Điều 9 NĐ 23/2015/NĐ-CP", checked_date: 2026-12-03, needs_verification: true}
+        needs_verification: true
+      - id: R815-NO-VNEID
+        priority: 30
+        when: {"==": [{"var": "has_vneid_level2"}, "no"]}
+        effect: skip_doc
+        target: D815_ANH_CHUP
+        reason_vi: "Ông/Bà chưa có VNeID mức 2 nên không tự nộp trực tuyến được. Hãy báo cán bộ để được hướng dẫn nộp trực tiếp bằng giấy."
+        source: {type: thuc_dia, ref: "FN-2026-12-03-DONGHOA", checked_date: 2026-12-03, needs_verification: true, note: "Cần xác minh tại thực địa: có cách nộp giấy cho người không đăng nhập được không."}
+        needs_verification: true
+      - id: R815-NO-VNEID-ACC
+        priority: 31
+        when: {"==": [{"var": "has_vneid_level2"}, "no"]}
+        effect: skip_doc
+        target: D815_TK_DINHDANH
+        reason_vi: "Không dùng tài khoản định danh khi nộp trực tiếp bằng giấy."
+        source: {type: thuc_dia, ref: "FN-2026-12-03-DONGHOA", checked_date: 2026-12-03, needs_verification: true}
+        needs_verification: true
+      - id: R815-NO-VNEID-NOTE
+        priority: 32
+        when: {"==": [{"var": "has_vneid_level2"}, "no"]}
+        effect: add_note
+        reason_vi: "Chưa có VNeID mức 2: đến quầy, nói với cán bộ 'tôi chưa có tài khoản định danh' để được hướng dẫn nộp bằng giấy. Có thể đăng ký VNeID mức 2 tại Công an phường."
+        source: {type: thuc_dia, ref: "FN-2026-12-03-DONGHOA", checked_date: 2026-12-03, needs_verification: true}
+        needs_verification: true
+      - id: R815-FOREIGN-OK
+        priority: 40
+        when: {"and": [{"==": [{"var": "foreign_issued"}, "yes"]}, {"==": [{"var": "foreign_doc_kind"}, "bang_cap"]}]}
+        effect: add_note
+        reason_vi: "Bằng tốt nghiệp, chứng chỉ, bảng điểm do nước ngoài cấp thuộc diện không phải hợp pháp hóa lãnh sự khi chứng thực bản sao – vẫn sao y được."
+        source: {type: van_ban, ref: "Thông tư 01/2020/TT-BTP (giấy tờ nước ngoài không phải hợp pháp hóa lãnh sự khi chứng thực bản sao)", checked_date: 2026-12-03, needs_verification: true, note: "Xác minh điều khoản chính xác."}
+        needs_verification: true
+      - id: R815-FOREIGN-NEED-HPH
+        priority: 41
+        when: {"and": [{"==": [{"var": "foreign_issued"}, "yes"]}, {"==": [{"var": "foreign_doc_kind"}, "khac"]}, {"!=": [{"var": "foreign_legalized"}, "yes"]}]}
+        effect: block_procedure
+        reason_vi: "Giấy tờ do nước ngoài cấp (không phải bằng cấp, chứng chỉ) phải được hợp pháp hóa lãnh sự trước khi sao y, trừ trường hợp được miễn theo điều ước quốc tế."
+        source: {type: van_ban, ref: "Khoản 1 Điều 20 và Điều 22 NĐ 23/2015/NĐ-CP", checked_date: 2026-12-03, needs_verification: true}
+        needs_verification: true
+      - id: R815-DAMAGED
+        priority: 5
+        when: {"==": [{"var": "original_damaged"}, "yes"]}
+        effect: block_procedure
+        reason_vi: "Bản chính bị tẩy xóa, sửa chữa hoặc rách nát không đọc được thì không dùng làm cơ sở sao y. Với bằng cấp: xin 'cấp bản sao từ sổ gốc' tại trường/cơ quan đã cấp bằng."
+        source: {type: van_ban, ref: "Khoản 1, 2 Điều 22 NĐ 23/2015/NĐ-CP", checked_date: 2026-12-03}
+      - id: R815-SELFMADE
+        priority: 6
+        when: {"==": [{"var": "self_made_doc"}, "yes"]}
+        effect: block_procedure
+        reason_vi: "Giấy tờ do cá nhân tự lập, không có xác nhận và đóng dấu của cơ quan có thẩm quyền thì không sao y (chứng thực bản sao) được. Nếu cần xác nhận chữ ký của Ông/Bà trên giấy đó, dùng thủ tục chứng thực chữ ký."
+        source: {type: van_ban, ref: "Khoản 6 Điều 22 NĐ 23/2015/NĐ-CP", checked_date: 2026-12-03, needs_verification: true}
+        needs_verification: true
+    counter_steps:
+      - order: 1
+        text_vi: "Đến quầy Chứng thực của UBND phường. Quét mã QR dán trên bàn quầy (hoặc mở đường dẫn đã lưu ở nhà)."
+        when: {"!=": [{"var": "has_vneid_level2"}, "no"]}
+        source: {type: thuc_dia, ref: "FN-2026-12-03-DONGHOA", checked_date: 2026-12-03}
+        field_note_id: FN-2026-12-03-DONGHOA
+      - order: 2
+        text_vi: "Bấm nút 'Nộp trực tuyến', rồi đăng nhập bằng tài khoản định danh điện tử (VNeID)."
+        when: {"!=": [{"var": "has_vneid_level2"}, "no"]}
+        source: {type: thuc_dia, ref: "FN-2026-12-03-DONGHOA", checked_date: 2026-12-03}
+        field_note_id: FN-2026-12-03-DONGHOA
+      - order: 3
+        text_vi: "Điền tờ khai trên điện thoại."
+        when: {"!=": [{"var": "has_vneid_level2"}, "no"]}
+        source: {type: thuc_dia, ref: "FN-2026-12-03-DONGHOA", checked_date: 2026-12-03}
+        field_note_id: FN-2026-12-03-DONGHOA
+      - order: 4
+        text_vi: "Chụp và tải ảnh MẶT TRƯỚC giấy tờ: đủ 4 góc, không lóa, không che chữ."
+        image: "/samples/chup-dung.svg"
+        when: {"!=": [{"var": "has_vneid_level2"}, "no"]}
+        source: {type: thuc_dia, ref: "FN-2026-12-03-DONGHOA", checked_date: 2026-12-03, needs_verification: true}
+        field_note_id: FN-2026-12-03-DONGHOA
+        needs_verification: true
+      - order: 5
+        text_vi: "Đưa bản chính cho cán bộ đối chiếu, đóng phí và nhận bản sao đã chứng thực."
+        source: {type: thuc_dia, ref: "FN-2026-12-03-DONGHOA", checked_date: 2026-12-03, needs_verification: true}
+        field_note_id: FN-2026-12-03-DONGHOA
+        needs_verification: true
+      - order: 1
+        text_vi: "Chưa có VNeID mức 2: đến quầy Chứng thực, báo cán bộ để được hướng dẫn nộp bằng giấy."
+        when: {"==": [{"var": "has_vneid_level2"}, "no"]}
+        source: {type: thuc_dia, ref: "FN-2026-12-03-DONGHOA", checked_date: 2026-12-03, needs_verification: true}
+        needs_verification: true
+    notes:
+      - id: N815-RESIDENCE
+        text_vi: "Sao y (chứng thực bản sao) không phụ thuộc nơi cư trú: làm ở UBND phường nào cũng được."
+        source: {type: van_ban, ref: "NĐ 280/2025/NĐ-CP", checked_date: 2026-12-03, needs_verification: true}
+        needs_verification: true
+      - id: N815-WHERE
+        text_vi: "Có thể làm tại UBND xã/phường hoặc Phòng/Văn phòng công chứng. 'Công chứng' đúng nghĩa là chứng nhận hợp đồng, giao dịch – khác với sao y."
+        source: {type: van_ban, ref: "Điều 5 NĐ 23/2015/NĐ-CP", checked_date: 2026-12-03}
+      - id: N815-NOT-REQUIRED
+        text_vi: "Nếu pháp luật không bắt buộc dùng bản sao có chứng thực, nơi nhận hồ sơ có thể chấp nhận bản photo kèm bản gốc để đối chiếu. Hãy hỏi trước để đỡ tốn công."
+        source: {type: tthc, ref: "2.000815 – mục Yêu cầu, điều kiện", checked_date: 2026-12-03}

@@ -1,0 +1,12 @@
+# Thông tin phiên bản của toàn bộ kho dữ liệu. Tăng data_version mỗi lần phát hành.
+data_version: "2026.12.04-mvp1"
+data_checked_date: 2026-12-03
+disclaimer_template: >-
+  Thông tin để tham khảo, cập nhật ngày {date}; quy định có thể khác theo nơi nộp –
+  vui lòng xác nhận với cơ quan tiếp nhận.
+max_questions: 5
+intent:
+  # Trọng số hợp nhất điểm (hybrid). Tổng không cần = 1; điểm từng thành phần đã chuẩn hóa 0..1.
+  weights: {synonym: 0.6, bm25: 0.25, embedding: 0.15}
+  min_confidence: 0.2
+  embedding_model: "intfloat/multilingual-e5-base"

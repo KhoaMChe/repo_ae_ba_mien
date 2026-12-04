@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" role="img" aria-label="Ảnh mẫu giả lập: chụp đúng, đủ 4 góc, không lóa">
+  <rect width="320" height="240" fill="#374151"/>
+  <rect x="34" y="30" width="252" height="180" fill="#fefce8" stroke="#a16207" stroke-width="4"/>
+  <text x="160" y="70" text-anchor="middle" font-family="sans-serif" font-size="16" font-weight="bold" fill="#7f1d1d">BẰNG TỐT NGHIỆP</text>
+  <text x="160" y="92" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#78350f">(MẪU GIẢ LẬP)</text>
+  <rect x="64" y="112" width="192" height="8" rx="4" fill="#a8a29e"/>
+  <rect x="64" y="130" width="160" height="8" rx="4" fill="#a8a29e"/>
+  <rect x="64" y="148" width="176" height="8" rx="4" fill="#a8a29e"/>
+  <circle cx="236" cy="180" r="18" fill="none" stroke="#b91c1c" stroke-width="3"/>
+  <g stroke="#22c55e" stroke-width="5" fill="none">
+    <path d="M26 46V22h24"/><path d="M270 22h24v24"/><path d="M294 194v24h-24"/><path d="M50 218H26v-24"/>
+  </g>
+</svg>

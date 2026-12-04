@@ -1,0 +1,76 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+body {
+  @apply bg-page text-base text-ink antialiased;
+  font-family: Roboto, "Segoe UI", "Noto Sans", Arial, "Helvetica Neue", sans-serif;
+}
+
+h1 { @apply text-2xl font-bold leading-tight text-ink; }
+h2 { @apply text-xl font-bold text-ink; }
+h3 { @apply text-lg font-bold text-ink; }
+a { @apply text-brand underline underline-offset-2; }
+a:hover { @apply text-brand-dark; }
+
+:focus-visible {
+  outline: 3px solid #c9a227;
+  outline-offset: 2px;
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex min-h-tap items-center justify-center rounded px-5 text-lg font-semibold no-underline
+      transition-colors disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-primary { @apply bg-brand text-white hover:bg-brand-dark hover:text-white; }
+  .btn-secondary { @apply border border-brand bg-white text-brand hover:bg-brand-soft; }
+  .btn-plain { @apply border border-line bg-white text-ink hover:bg-page; }
+
+  .panel { @apply rounded border border-line bg-white; }
+  .panel-head {
+    @apply border-b border-line bg-brand-soft px-4 py-3 text-lg font-bold uppercase tracking-wide text-brand-dark;
+  }
+  .panel-body { @apply px-4 py-4; }
+
+  .field { @apply grid gap-1 border-b border-line px-4 py-3 last:border-b-0 sm:grid-cols-[13rem_1fr] sm:gap-4; }
+  .field-label { @apply font-semibold text-ink2; }
+
+  .tbl { @apply w-full border-collapse text-base; }
+  .tbl th { @apply border border-line bg-page px-3 py-2 text-left font-semibold text-ink; }
+  .tbl td { @apply border border-line px-3 py-2 align-top; }
+
+  .src { @apply text-sm text-ink2; }
+  .tag { @apply inline-block rounded border px-2 py-0.5 text-sm font-semibold; }
+  .tag-ok { @apply border-ok bg-ok-soft text-ok-ink; }
+  .tag-stop { @apply border-stop bg-stop-soft text-stop-ink; }
+  .tag-warn { @apply border-warn bg-warn-soft text-warn-ink; }
+  .tag-brand { @apply border-brand bg-brand-soft text-brand-dark; }
+}
+
+/* Bảng xếp dọc trên điện thoại: mỗi hàng thành một khối, ô hiện nhãn cột từ data-label. */
+@media (max-width: 639px) {
+  .tbl-stack thead { display: none; }
+  .tbl-stack tr { display: block; border: 1px solid #c6ccd4; margin-bottom: 0.75rem; }
+  .tbl-stack td { display: block; border: 0; border-bottom: 1px solid #e3e6ea; }
+  .tbl-stack td:last-child { border-bottom: 0; }
+  .tbl-stack td.col-stt { display: none; }
+  .tbl-stack td[data-label]::before {
+    content: attr(data-label);
+    display: block;
+    font-size: 1rem;
+    font-weight: 600;
+    color: #454a52;
+  }
+}
+
+@media print {
+  @page { size: A4; margin: 14mm; }
+  body { background: #fff; font-size: 13pt; }
+  .no-print { display: none !important; }
+  a { color: inherit; text-decoration: none; }
+}

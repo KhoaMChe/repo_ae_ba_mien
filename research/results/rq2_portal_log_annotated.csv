@@ -1,0 +1,8 @@
+keyword,date,n_results,first_result,relevant,intent_id,screenshot,jaccard_official,bao_phu_ten_chinh_thuc,kieu,zero,dung
+sao y,2026-12-03,0,,no,sao_y_giay_to,,0.0417,0.5000,dan_gian,True,False
+photo công chứng,2026-12-03,0,,no,sao_y_giay_to,,0.0400,0.3333,dan_gian,True,False
+công chứng bằng,2026-12-03,1,Đăng ký chào bán trái phiếu ra công chúng bằng đồng Việt Nam của tổ chức tài chính quốc tế,no,sao_y_giay_to,,0.0400,0.3333,dan_gian,False,False
+chứng thực điện tử,2026-12-03,0,,no,sao_y_giay_to,,0.0800,0.5000,dan_gian,True,False
+xin lại giấy khai sinh,2026-12-03,0,,no,trich_luc_khai_sinh,,0.2500,0.6000,dan_gian,True,False
+trích lục hộ tịch,2026-12-03,1,"Cấp bản sao Trích lục hộ tịch, bản sao Giấy khai sinh",yes,trich_luc_khai_sinh,,0.4000,1.0000,chinh_thuc,False,True
+chứng thực bản sao từ bản chính,2026-12-03,2,"Chứng thực bản sao từ bản chính giấy tờ, văn bản…",yes,sao_y_giay_to,,0.2609,1.0000,chinh_thuc,False,True

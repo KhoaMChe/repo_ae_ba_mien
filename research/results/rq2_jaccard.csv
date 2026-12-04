@@ -1,0 +1,35 @@
+id,text,intent_id,official_name,jaccard,source
+Q11,sao y bằng đại học,sao_y_giay_to,"Chứng thực bản sao từ bản chính giấy tờ, văn bản do cơ quan tổ chức có thẩm quyền của Việt Nam cấp hoặc chứng nhận",0.0370,tu_viet
+Q12,photo công chứng bảng điểm,sao_y_giay_to,"Chứng thực bản sao từ bản chính giấy tờ, văn bản do cơ quan tổ chức có thẩm quyền của Việt Nam cấp hoặc chứng nhận",0.0370,tu_viet
+Q13,công chứng bằng tốt nghiệp ở đâu,sao_y_giay_to,"Chứng thực bản sao từ bản chính giấy tờ, văn bản do cơ quan tổ chức có thẩm quyền của Việt Nam cấp hoặc chứng nhận",0.0345,tu_viet
+Q14,chứng thực bản sao học bạ,sao_y_giay_to,"Chứng thực bản sao từ bản chính giấy tờ, văn bản do cơ quan tổ chức có thẩm quyền của Việt Nam cấp hoặc chứng nhận",0.1600,tu_viet
+Q15,đóng dấu bản photo bằng cấp,sao_y_giay_to,"Chứng thực bản sao từ bản chính giấy tờ, văn bản do cơ quan tổ chức có thẩm quyền của Việt Nam cấp hoặc chứng nhận",0.0741,tu_viet
+Q16,làm bản sao có dấu đỏ của giấy tờ,sao_y_giay_to,"Chứng thực bản sao từ bản chính giấy tờ, văn bản do cơ quan tổ chức có thẩm quyền của Việt Nam cấp hoặc chứng nhận",0.2308,tu_viet
+Q17,sao y căn cước,sao_y_giay_to,"Chứng thực bản sao từ bản chính giấy tờ, văn bản do cơ quan tổ chức có thẩm quyền của Việt Nam cấp hoặc chứng nhận",0.0385,tu_viet
+Q18,cong chung bang cap 3,sao_y_giay_to,"Chứng thực bản sao từ bản chính giấy tờ, văn bản do cơ quan tổ chức có thẩm quyền của Việt Nam cấp hoặc chứng nhận",0.0000,tu_viet
+Q19,xin dấu xác nhận bản photo giống bản gốc,sao_y_giay_to,"Chứng thực bản sao từ bản chính giấy tờ, văn bản do cơ quan tổ chức có thẩm quyền của Việt Nam cấp hoặc chứng nhận",0.0690,tu_viet
+Q20,xin cấp lại khai sinh,trich_luc_khai_sinh,"Cấp bản sao Trích lục hộ tịch, bản sao Giấy khai sinh",0.2500,tu_viet
+Q21,mất giấy khai sinh phải làm sao,trich_luc_khai_sinh,"Cấp bản sao Trích lục hộ tịch, bản sao Giấy khai sinh",0.3077,tu_viet
+Q22,làm lại bản sao khai sinh cho con,trich_luc_khai_sinh,"Cấp bản sao Trích lục hộ tịch, bản sao Giấy khai sinh",0.2857,tu_viet
+Q23,trích lục khai sinh ở đâu,trich_luc_khai_sinh,"Cấp bản sao Trích lục hộ tịch, bản sao Giấy khai sinh",0.3333,tu_viet
+Q24,cần bản sao giấy khai sinh gấp,trich_luc_khai_sinh,"Cấp bản sao Trích lục hộ tịch, bản sao Giấy khai sinh",0.4167,tu_viet
+Q25,giấy khai sinh bị thất lạc,trich_luc_khai_sinh,"Cấp bản sao Trích lục hộ tịch, bản sao Giấy khai sinh",0.2308,tu_viet
+Q26,xin trich luc khai sinh,trich_luc_khai_sinh,"Cấp bản sao Trích lục hộ tịch, bản sao Giấy khai sinh",0.1538,tu_viet
+Q27,chứng thực chữ ký giấy ủy quyền,chung_thuc_chu_ky,"Chứng thực chữ ký trong các giấy tờ, văn bản (áp dụng cho cả trường hợp chứng thực điểm chỉ và trường hợp người yêu cầu chứng thực không thể ký, không thể điểm chỉ được)",0.1852,tu_viet
+Q28,xác nhận sơ yếu lý lịch ở phường,chung_thuc_chu_ky,"Chứng thực chữ ký trong các giấy tờ, văn bản (áp dụng cho cả trường hợp chứng thực điểm chỉ và trường hợp người yêu cầu chứng thực không thể ký, không thể điểm chỉ được)",0.0000,tu_viet
+Q29,ký xác nhận đơn ở ủy ban,chung_thuc_chu_ky,"Chứng thực chữ ký trong các giấy tờ, văn bản (áp dụng cho cả trường hợp chứng thực điểm chỉ và trường hợp người yêu cầu chứng thực không thể ký, không thể điểm chỉ được)",0.0323,tu_viet
+Q30,làm giấy ủy quyền cho người khác đi làm giấy tờ,chung_thuc_chu_ky,"Chứng thực chữ ký trong các giấy tờ, văn bản (áp dụng cho cả trường hợp chứng thực điểm chỉ và trường hợp người yêu cầu chứng thực không thể ký, không thể điểm chỉ được)",0.1333,tu_viet
+Q31,xin phiếu lý lịch tư pháp,ly_lich_tu_phap,Cấp Phiếu lý lịch tư pháp,0.7143,tu_viet
+Q32,làm giấy xác nhận không tiền án tiền sự,ly_lich_tu_phap,Cấp Phiếu lý lịch tư pháp,0.0000,tu_viet
+Q33,lý lịch tư pháp số 1 làm ở đâu,ly_lich_tu_phap,Cấp Phiếu lý lịch tư pháp,0.3636,tu_viet
+Q34,xin giấy xác nhận cư trú,xac_nhan_cu_tru,Xác nhận thông tin về cư trú,0.4444,tu_viet
+Q35,mẫu CT07 xin ở đâu,xac_nhan_cu_tru,Xác nhận thông tin về cư trú,0.0000,tu_viet
+Q36,xác nhận tạm trú để nộp trường,xac_nhan_cu_tru,Xác nhận thông tin về cư trú,0.2727,tu_viet
+Q37,giấy xác nhận nơi ở hiện tại,xac_nhan_cu_tru,Xác nhận thông tin về cư trú,0.1667,tu_viet
+Q41,sao y,sao_y_giay_to,"Chứng thực bản sao từ bản chính giấy tờ, văn bản do cơ quan tổ chức có thẩm quyền của Việt Nam cấp hoặc chứng nhận",0.0417,nhat_ky_cong
+Q42,photo công chứng,sao_y_giay_to,"Chứng thực bản sao từ bản chính giấy tờ, văn bản do cơ quan tổ chức có thẩm quyền của Việt Nam cấp hoặc chứng nhận",0.0400,nhat_ky_cong
+Q43,công chứng bằng,sao_y_giay_to,"Chứng thực bản sao từ bản chính giấy tờ, văn bản do cơ quan tổ chức có thẩm quyền của Việt Nam cấp hoặc chứng nhận",0.0400,nhat_ky_cong
+Q44,chứng thực điện tử,sao_y_giay_to,"Chứng thực bản sao từ bản chính giấy tờ, văn bản do cơ quan tổ chức có thẩm quyền của Việt Nam cấp hoặc chứng nhận",0.0800,nhat_ky_cong
+Q45,xin lại giấy khai sinh,trich_luc_khai_sinh,"Cấp bản sao Trích lục hộ tịch, bản sao Giấy khai sinh",0.2500,nhat_ky_cong
+Q46,trích lục hộ tịch,trich_luc_khai_sinh,"Cấp bản sao Trích lục hộ tịch, bản sao Giấy khai sinh",0.4000,nhat_ky_cong
+Q47,chứng thực bản sao từ bản chính,sao_y_giay_to,"Chứng thực bản sao từ bản chính giấy tờ, văn bản do cơ quan tổ chức có thẩm quyền của Việt Nam cấp hoặc chứng nhận",0.2609,nhat_ky_cong

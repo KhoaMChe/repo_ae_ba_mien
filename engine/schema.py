@@ -1,0 +1,345 @@
+"""Pydantic v2 schema cho kho tri thức thủ tục (khớp ERD Mục 4.7 tài liệu tổng quan).
+
+Mọi thực thể đều `extra="forbid"` để bắt lỗi gõ sai field trong YAML.
+Biểu thức điều kiện (`when`, `asked_if`, `include_when`) dùng tập con JSON-logic, xem `logic.py`.
+"""
+
+from __future__ import annotations
+
+from datetime import date
+from typing import Any, Literal
+
+from pydantic import BaseModel, ConfigDict, Field, field_validator
+
+# Biểu thức JSON-logic: dict hoặc hằng bool.
+Expr = dict[str, Any] | bool
+
+
+class StrictModel(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+
+# ---------------------------------------------------------------- nguồn ----
+
+SourceType = Literal["tthc", "van_ban", "thuc_dia", "cong_dvc", "nhom_de_xuat"]
+
+
+class Source(StrictModel):
+    """Nguồn trích dẫn. Mọi item đầu ra phải có Source."""
+
+    type: SourceType
+    ref: str = Field(min_length=1, description="Mã TTHC hoặc điều/khoản văn bản")
+    url: str | None = None
+    checked_date: date
+    needs_verification: bool = False
+    note: str | None = None
+
+
+class LegalRef(StrictModel):
+    ref: str
+    url: str | None = None
+    needs_verification: bool = False
+    note: str | None = None
+
+
+# ------------------------------------------------------------- thủ tục ----
+
+class Fee(StrictModel):
+    """Một khoản phí/lệ phí.
+
+    kind:
+    - per_page_tiered: `first_pages_rate` cho `first_pages_count` trang đầu, `next_pages_rate`
+      cho mỗi trang tiếp theo, trần `cap_per_copy` mỗi bản; nhân số bản (`copies`).
+    - per_copy: `amount` × số bản.
+    - per_case: `amount` một lần.
+    - free: 0đ.
+    - unknown: chưa xác minh được số tiền.
+    """
+
+    id: str
+    label_vi: str
+    kind: Literal["per_page_tiered", "per_copy", "per_case", "free", "unknown"]
+    amount: int | None = None
+    first_pages_rate: int | None = None
+    first_pages_count: int = 2
+    next_pages_rate: int | None = None
+    cap_per_copy: int | None = None
+    applies_by_default: bool = True
+    source: Source
+    needs_verification: bool = False
+
+
+class PhotoGuide(StrictModel):
+    sides: list[Literal["mat_truoc", "mat_sau", "tat_ca_trang"]]
+    tips_vi: list[str]
+    sample_good: str | None = None
+    sample_bad: str | None = None
+
+
+class Document(StrictModel):
+    id: str
+    name: str
+    kind: Literal["nop", "xuat_trinh"]
+    originals: int = Field(ge=0)
+    copies: int = Field(ge=0)
+    vneid_replaceable: bool = False
+    photo_guide: PhotoGuide | None = None
+    default_required: bool = True
+    note_vi: str | None = None
+    source: Source
+    needs_verification: bool = False
+
+
+RuleEffect = Literal[
+    "require_doc",
+    "skip_doc",
+    "skip_procedure",
+    "require_procedure",
+    "block_procedure",
+    "add_note",
+    "set_fee",
+]
+
+
+class Rule(StrictModel):
+    id: str
+    when: Expr
+    effect: RuleEffect
+    target: str | None = Field(
+        default=None,
+        description="doc id / procedure code / fee id; None = chính thủ tục chứa rule",
+    )
+    reason_vi: str
+    source: Source
+    priority: int = 100
+    needs_verification: bool = False
+
+
+class CounterStep(StrictModel):
+    order: int
+    text_vi: str
+    image: str | None = None
+    when: Expr = True
+    source: Source
+    field_note_id: str | None = None
+    needs_verification: bool = False
+
+
+class Note(StrictModel):
+    id: str
+    text_vi: str
+    source: Source
+    needs_verification: bool = False
+
+
+class RawComponent(StrictModel):
+    """Một dòng 'thành phần hồ sơ' nguyên văn trên Cổng (phục vụ RQ3)."""
+
+    line_no: int
+    text: str
+    originals: int | None = None
+    copies: int | None = None
+    mandatory_flag: bool | None = None
+
+
+class ProcedureVersion(StrictModel):
+    version: str
+    effective_date: date
+    checked_date: date
+    legal_basis: list[LegalRef]
+    approved_by: str | None = None
+    changelog: str | None = None
+    fees: list[Fee] = []
+    processing_time: str
+    processing_time_note: str | None = None
+    documents: list[Document] = []
+    rules: list[Rule] = []
+    counter_steps: list[CounterStep] = []
+    notes: list[Note] = []
+    raw_components: list[RawComponent] = []
+    raw_components_note: str | None = None
+
+
+OnlineMode = Literal["truc_tiep", "mot_phan", "toan_trinh"]
+
+
+class OnlineModeObservation(StrictModel):
+    value: OnlineMode
+    observed_at: str
+    source: Source
+
+
+class Procedure(StrictModel):
+    code: str = Field(description="Mã TTHC (vd 2.000815) hoặc id nội bộ khi chưa xác minh mã")
+    official_code: str | None = None
+    official_name: str
+    folk_names: list[str] = []
+    is_tthc: bool = True
+    level: str
+    field: str
+    agency: str
+    source_url: str | None = None
+    qr_url: str | None = Field(
+        default=None, description="URL thật quét từ mã QR tại quầy. KHÔNG tự tạo."
+    )
+    online_mode: OnlineMode
+    online_mode_observations: list[OnlineModeObservation] = []
+    data_conflict: bool = False
+    data_conflict_note: str | None = None
+    needs_verification: bool = False
+    versions: list[ProcedureVersion] = Field(min_length=1)
+
+    def active_version(self, as_of: date | None = None) -> ProcedureVersion:
+        """Phiên bản có hiệu lực mới nhất tại ngày `as_of` (mặc định: phiên bản mới nhất)."""
+        ordered = sorted(self.versions, key=lambda v: v.effective_date)
+        if as_of is None:
+            return ordered[-1]
+        eligible = [v for v in ordered if v.effective_date <= as_of]
+        return eligible[-1] if eligible else ordered[0]
+
+
+# ------------------------------------------------------------- mục đích ----
+
+class PurposeProcedure(StrictModel):
+    code: str
+    include_when: Expr = True
+    role: Literal["chinh", "phu", "thuong_khong_can"] = "chinh"
+    why_vi: str
+
+
+class PrepItem(StrictModel):
+    id: str
+    name: str
+    note_vi: str
+    source: Source
+    needs_verification: bool = False
+
+
+class Purpose(StrictModel):
+    id: str
+    kind: Literal["su_kien", "thu_tuc"] = Field(
+        description="su_kien = mục đích đời sống (xin việc); thu_tuc = hỏi thẳng một thủ tục"
+    )
+    name: str
+    description: str
+    synonyms: list[str]
+    procedures: list[PurposeProcedure]
+    prep_items: list[PrepItem] = []
+    question_ids: list[str] = []
+    default_slots: dict[str, Any] = {}
+
+    @property
+    def procedure_ids(self) -> list[str]:
+        return [p.code for p in self.procedures]
+
+
+# -------------------------------------------------------------- câu hỏi ----
+
+class AnswerOption(StrictModel):
+    value: str
+    label_vi: str
+
+
+class ClarifyQuestion(StrictModel):
+    id: str
+    text_vi: str
+    help_vi: str | None = None
+    answer_type: Literal["yes_no", "choice"]
+    options: list[AnswerOption]
+    slot: str
+    asked_if: Expr = True
+    priority: int
+    safe_default: str = Field(description="Giá trị dùng khi người dùng chọn 'Không biết'")
+    unknown_note_vi: str
+    source: Source
+
+    @field_validator("options")
+    @classmethod
+    def _non_empty(cls, v: list[AnswerOption]) -> list[AnswerOption]:
+        if len(v) < 2:
+            raise ValueError("Câu hỏi cần ít nhất 2 lựa chọn")
+        return v
+
+
+# --------------------------------------------------------- thực địa/test ----
+
+class FieldNote(StrictModel):
+    id: str
+    date: date
+    place: str
+    recorder: str
+    content: str
+    wait_minutes: int | None = None
+    procedure_codes: list[str] = []
+    needs_verification: bool = False
+
+
+class Expected(StrictModel):
+    intent_id: str | None = None
+    procedures_required: list[str] = []
+    procedures_skipped: list[str] = []
+    procedures_blocked: list[str] = []
+    docs_required: list[str] = []
+    docs_not_required: list[str] = []
+    fee_vnd: int | None = None
+    notes_include: list[str] = []
+
+
+class TestCase(StrictModel):
+    __test__ = False  # pytest: không phải lớp test
+
+    id: str
+    description: str
+    input_text: str | None = None
+    purpose_id: str
+    slots: dict[str, Any] = {}
+    expected: Expected
+    source: Source
+    reviewed_by: str | None = None
+
+
+# ---------------------------------------------------------- từ điển NLU ----
+
+class SlotPattern(StrictModel):
+    slot: str
+    value: Any
+    patterns: list[str]
+    note: str | None = None
+
+
+class Lexicon(StrictModel):
+    slot_patterns: list[SlotPattern]
+    numeric_patterns: dict[str, list[str]] = {}
+    procedure_slot_hints: dict[str, dict[str, Any]] = {}
+    stopwords: list[str] = []
+
+
+class Manifest(StrictModel):
+    data_version: str
+    data_checked_date: date
+    disclaimer_template: str
+    max_questions: int = 5
+    intent: dict[str, Any] = {}
+
+
+ALL_MODELS: list[type[BaseModel]] = [
+    Purpose,
+    PurposeProcedure,
+    PrepItem,
+    Procedure,
+    ProcedureVersion,
+    Document,
+    PhotoGuide,
+    Rule,
+    Fee,
+    CounterStep,
+    Note,
+    RawComponent,
+    LegalRef,
+    Source,
+    ClarifyQuestion,
+    AnswerOption,
+    FieldNote,
+    TestCase,
+    Expected,
+]

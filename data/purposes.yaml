@@ -1,0 +1,129 @@
+# Mục đích (intent). kind=su_kien: mục đích đời sống, gom nhiều thủ tục (ưu tiên khi trùng khớp).
+# kind=thu_tuc: người dùng hỏi thẳng một việc. Tên dân gian (folk_names) của thủ tục chính được
+# loader tự gộp vào synonyms – không cần chép lại ở đây.
+- id: xin_viec_nhap_hoc
+  kind: su_kien
+  name: "Nộp hồ sơ xin việc / nhập học"
+  description: "Chuẩn bị giấy tờ cho hồ sơ xin việc, hồ sơ tuyển dụng hoặc hồ sơ nhập học"
+  synonyms:
+    - nộp hồ sơ xin việc
+    - làm hồ sơ xin việc
+    - hồ sơ xin việc
+    - xin việc
+    - đi xin việc
+    - hồ sơ nhập học
+    - nộp hồ sơ nhập học
+    - nhập học
+    - nộp hồ sơ đi làm
+    - hồ sơ đi làm
+    - hồ sơ tuyển dụng
+    - tuyển dụng
+    - hồ sơ dự tuyển
+    - làm giấy tờ đi làm
+    - xin vào làm
+  default_slots:
+    need_copy_cert: "yes"
+  procedures:
+    - code: "2.000815"
+      include_when: {"!=": [{"var": "need_copy_cert"}, "no"]}
+      role: chinh
+      why_vi: "Hồ sơ thường yêu cầu bản sao bằng cấp, bảng điểm, giấy khai sinh."
+    - code: "2.000635"
+      include_when: {"and": [{"==": [{"var": "need_birth_cert"}, "yes"]}]}
+      role: phu
+      why_vi: "Chỉ cần khi nơi nhận yêu cầu bản sao giấy khai sinh mà Ông/Bà không còn bản chính."
+    - code: "2.000884"
+      include_when: {"==": [{"var": "need_cv_certified"}, "yes"]}
+      role: phu
+      why_vi: "Chỉ cần khi nơi tuyển yêu cầu sơ yếu lý lịch 'có xác nhận' (thực chất là chứng thực chữ ký)."
+    - code: "LLTP"
+      role: thuong_khong_can
+      why_vi: "Phiếu lý lịch tư pháp thường KHÔNG được yêu cầu từ 01/7/2026, trừ trường hợp luật định."
+    - code: "CT07"
+      role: thuong_khong_can
+      why_vi: "Giấy xác nhận cư trú thường KHÔNG cần nếu cơ quan tra được trên CSDL dân cư/VNeID."
+  question_ids: [Q_RECEIVER_PHOTO, Q_NEED_BIRTH, Q_HAS_BIRTH_ORIG, Q_CV_CERT, Q_LLTP, Q_REQUESTER, Q_CHANNEL, Q_HAS_VNEID, Q_DOC_VNEID, Q_CT07]
+  prep_items:
+    - id: PREP_KSK
+      name: "Giấy khám sức khỏe"
+      note_vi: "Do bệnh viện/phòng khám đủ điều kiện cấp – KHÔNG phải thủ tục hành chính. Hỏi nơi tuyển về thời hạn còn giá trị."
+      source: {type: van_ban, ref: "Thông tư 32/2023/TT-BYT (khám sức khỏe)", checked_date: 2026-12-03, needs_verification: true}
+      needs_verification: true
+    - id: PREP_ANH
+      name: "Ảnh thẻ"
+      note_vi: "Kích thước và số lượng theo yêu cầu của nơi tuyển (thường 3x4 hoặc 4x6)."
+      source: {type: nhom_de_xuat, ref: "Tùy nơi tuyển", checked_date: 2026-12-03, needs_verification: true}
+      needs_verification: true
+    - id: PREP_SYLL
+      name: "Sơ yếu lý lịch, đơn xin việc / CV"
+      note_vi: "Tự điền. Nếu nơi tuyển đòi 'có xác nhận địa phương' thì đó là chứng thực chữ ký (2.000884)."
+      source: {type: nhom_de_xuat, ref: "Tùy nơi tuyển", checked_date: 2026-12-03, needs_verification: true}
+      needs_verification: true
+
+- id: sao_y_giay_to
+  kind: thu_tuc
+  name: "Sao y giấy tờ (Chứng thực bản sao từ bản chính)"
+  description: "Sao y bằng cấp, bảng điểm, giấy khai sinh, giấy tờ do cơ quan Việt Nam cấp"
+  synonyms:
+    - sao y bằng đại học
+    - sao y bằng tốt nghiệp
+    - sao y bảng điểm
+    - sao giấy tờ
+    - photo có đóng dấu
+    - chứng thực bằng
+  procedures:
+    - code: "2.000815"
+      why_vi: "Thủ tục Ông/Bà hỏi."
+  question_ids: [Q_RECEIVER_PHOTO, Q_HAS_VNEID, Q_DOC_VNEID]
+
+- id: trich_luc_khai_sinh
+  kind: thu_tuc
+  name: "Xin bản sao giấy khai sinh (Cấp bản sao Trích lục hộ tịch)"
+  description: "Xin lại bản sao giấy khai sinh, trích lục khai sinh khi bị mất hoặc cần thêm bản"
+  synonyms:
+    - giấy khai sinh bị mất
+    - khai sinh
+    - xin giấy khai sinh
+    - nhờ người đi xin giấy khai sinh
+    - trích lục
+  procedures:
+    - code: "2.000635"
+      why_vi: "Thủ tục Ông/Bà hỏi."
+  question_ids: [Q_REQUESTER, Q_CHANNEL]
+
+- id: chung_thuc_chu_ky
+  kind: thu_tuc
+  name: "Chứng thực chữ ký (giấy ủy quyền, sơ yếu lý lịch…)"
+  description: "Chứng thực chữ ký trên giấy ủy quyền, đơn, sơ yếu lý lịch"
+  synonyms:
+    - giấy ủy quyền
+    - làm giấy ủy quyền
+    - chứng thực đơn
+  procedures:
+    - code: "2.000884"
+      why_vi: "Thủ tục Ông/Bà hỏi."
+  question_ids: []
+
+- id: ly_lich_tu_phap
+  kind: thu_tuc
+  name: "Phiếu lý lịch tư pháp"
+  description: "Xin phiếu lý lịch tư pháp, giấy xác nhận không tiền án tiền sự"
+  synonyms:
+    - tiền án tiền sự
+  procedures:
+    - code: "LLTP"
+      why_vi: "Thủ tục Ông/Bà hỏi."
+  question_ids: [Q_LLTP]
+
+- id: xac_nhan_cu_tru
+  kind: thu_tuc
+  name: "Xác nhận thông tin về cư trú (CT07)"
+  description: "Xin giấy xác nhận cư trú, xác nhận tạm trú, thường trú"
+  synonyms:
+    - xác nhận tạm trú
+    - xác nhận nơi ở
+    - giấy tạm trú
+  procedures:
+    - code: "CT07"
+      why_vi: "Thủ tục Ông/Bà hỏi."
+  question_ids: [Q_CT07]

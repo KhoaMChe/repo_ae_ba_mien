@@ -1,0 +1,13 @@
+{
+  "name": "Trợ lý chuẩn bị hồ sơ",
+  "short_name": "Trợ lý hồ sơ",
+  "description": "Nói mục đích – nhận danh sách giấy tờ, các bước tại quầy, phí và nguồn.",
+  "lang": "vi",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#1d4ed8",
+  "icons": [
+    { "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}

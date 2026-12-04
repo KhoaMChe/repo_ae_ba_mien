@@ -1,0 +1,12 @@
+[project]
+name = "tro-ly-ho-so"
+version = "0.1.0"
+description = "Trợ lý chuẩn bị hồ sơ dịch vụ công theo mục đích – Nhóm AE ba miền (HUIT SSIIC/DSC 2026)"
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["engine/tests", "api/tests"]
+
+[tool.ruff]
+line-length = 120

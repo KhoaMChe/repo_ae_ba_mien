@@ -1,0 +1,14 @@
+# Ghi chú thực địa – gắn nơi, ngày, người ghi. Không suy rộng cho mọi phường.
+- id: FN-2026-12-03-DONGHOA
+  date: 2026-12-03
+  place: "UBND Phường Đông Hòa, TP.HCM (mã tỉnh 79, mã phường 25951) – quầy chứng thực bản sao và quầy chứng thực chữ ký"
+  recorder: "Thành viên 1 [điền họ tên]"
+  content: >-
+    Mã QR dán trên bàn quầy mở trang 'Danh sách dịch vụ công' trên dichvucong.gov.vn, đã chọn sẵn
+    tỉnh/phường, nhãn 'DVCTT một phần', nút 'Xem Phí/Lệ phí' và 'Nộp trực tuyến'. Bấm 'Nộp trực
+    tuyến' chuyển sang sso.dancuquocgia.gov.vn (đăng nhập định danh điện tử) – nhóm dừng ở bước này.
+    Các bước sau đăng nhập (điền tờ khai, tải ảnh) theo trải nghiệm của thành viên, chưa ghi chi tiết.
+    Hôm đông phải chờ 2–3 tiếng.
+  wait_minutes: 150
+  procedure_codes: ["2.000815", "2.000884"]
+  needs_verification: true

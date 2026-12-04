@@ -1,0 +1,64 @@
+code: "CT07"
+official_code: null   # [CẦN XÁC MINH] mã TTHC "Xác nhận thông tin về cư trú"
+official_name: "Xác nhận thông tin về cư trú"
+folk_names:
+  - xác nhận cư trú
+  - giấy xác nhận cư trú
+  - ct07
+  - mẫu ct07
+  - xác nhận thông tin cư trú
+  - giấy xác nhận tạm trú
+  - giấy xác nhận thường trú
+level: "Cấp xã"
+field: "Đăng ký, quản lý cư trú"
+agency: "Công an cấp xã (cơ quan đăng ký cư trú)"
+source_url: null
+qr_url: null
+online_mode: toan_trinh
+needs_verification: true
+versions:
+  - version: "2026-12-04"
+    effective_date: 2026-07-01
+    checked_date: 2026-12-03
+    approved_by: null
+    changelog: "Tạo từ tóm tắt Thông tư 116/2026/TT-BCA (nguồn báo chí); cần đối chiếu văn bản gốc."
+    legal_basis:
+      - ref: "Luật Cư trú 2020"
+      - ref: "Thông tư 116/2026/TT-BCA (khoản 5 Điều 16, hiệu lực 01/7/2026)"
+        needs_verification: true
+    processing_time: "[CẦN XÁC MINH]"
+    fees:
+      - id: FCT07
+        label_vi: "Phí/lệ phí – chưa xác minh"
+        kind: unknown
+        source: {type: van_ban, ref: "Chưa xác minh", checked_date: 2026-12-03, needs_verification: true}
+        needs_verification: true
+    documents:
+      - id: DCT07_TO_KHAI
+        name: "Tờ khai yêu cầu xác nhận thông tin cư trú (điền trên VNeID / Cổng DVC hoặc tại Công an phường)"
+        kind: nop
+        originals: 1
+        copies: 0
+        source: {type: van_ban, ref: "Thông tư 116/2026/TT-BCA", checked_date: 2026-12-03, needs_verification: true}
+        needs_verification: true
+    rules:
+      - id: R-CT07-NOTREQ
+        priority: 10
+        when: {"!=": [{"var": "receiver_requires_ct07"}, "yes"]}
+        effect: skip_procedure
+        reason_vi: "Từ 01/7/2026, nếu cơ quan đã tra được thông tin cư trú từ CSDL quốc gia về dân cư/VNeID thì không yêu cầu Ông/Bà nộp giấy xác nhận cư trú. Nếu được hỏi, mở VNeID để xuất trình."
+        source: {type: van_ban, ref: "Khoản 5 Điều 16 Thông tư 116/2026/TT-BCA", checked_date: 2026-12-03, needs_verification: true}
+        needs_verification: true
+      - id: R-CT07-HOW
+        priority: 20
+        when: {"==": [{"var": "receiver_requires_ct07"}, "yes"]}
+        effect: add_note
+        reason_vi: "Nếu nơi nhận vẫn yêu cầu giấy: xin trên VNeID / Cổng DVC hoặc trực tiếp tại Công an phường. Hỏi trước xem họ có chấp nhận bản điện tử trên VNeID không."
+        source: {type: van_ban, ref: "Thông tư 116/2026/TT-BCA", checked_date: 2026-12-03, needs_verification: true}
+        needs_verification: true
+    counter_steps:
+      - order: 1
+        text_vi: "Mở VNeID → Thủ tục hành chính → Xác nhận thông tin cư trú, điền yêu cầu (hoặc đến Công an phường)."
+        source: {type: nhom_de_xuat, ref: "Chưa khảo sát thực địa", checked_date: 2026-12-03, needs_verification: true}
+        needs_verification: true
+    notes: []

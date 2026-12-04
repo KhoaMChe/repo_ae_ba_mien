@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" role="img" aria-label="Ảnh mẫu giả lập: chụp sai, mất góc, bị lóa, ngón tay che chữ">
+  <defs>
+    <radialGradient id="glare" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.95"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="320" height="240" fill="#374151"/>
+  <g transform="rotate(-9 160 120)">
+    <rect x="70" y="40" width="300" height="190" fill="#fefce8" stroke="#a16207" stroke-width="4"/>
+    <text x="210" y="82" text-anchor="middle" font-family="sans-serif" font-size="16" font-weight="bold" fill="#7f1d1d">BẰNG TỐT NGHIỆP</text>
+    <rect x="100" y="120" width="192" height="8" rx="4" fill="#a8a29e"/>
+    <rect x="100" y="138" width="160" height="8" rx="4" fill="#a8a29e"/>
+  </g>
+  <ellipse cx="170" cy="110" rx="70" ry="45" fill="url(#glare)"/>
+  <path d="M90 240c4-40 16-70 34-70s22 28 22 70z" fill="#e7b48f" stroke="#92400e" stroke-width="2"/>
+  <g stroke="#ef4444" stroke-width="8" stroke-linecap="round">
+    <path d="M250 18l52 52"/><path d="M302 18l-52 52"/>
+  </g>
+</svg>

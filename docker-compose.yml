@@ -1,0 +1,18 @@
+# docker compose up --build  → web http://localhost:3000 , API http://localhost:8000/docs
+services:
+  api:
+    build: { context: ., dockerfile: api/Dockerfile }
+    environment:
+      DEMO_OFFLINE: "1"            # tắt LLM khi demo
+      ADMIN_PASSWORD: "${ADMIN_PASSWORD:-doi-mat-khau-nay}"
+      PUBLIC_WEB_URL: "http://localhost:3000"
+      PLAN_DB: "/tmp/plans.db"
+    ports: ["8000:8000"]
+  web:
+    build:
+      context: ./web
+      args: { API_URL: "http://api:8000" }
+    environment:
+      API_URL: "http://api:8000"
+    ports: ["3000:3000"]
+    depends_on: [api]

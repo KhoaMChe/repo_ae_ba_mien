@@ -1,0 +1,92 @@
+code: "2.000884"
+official_code: "2.000884"
+official_name: "Chứng thực chữ ký trong các giấy tờ, văn bản (áp dụng cho cả trường hợp chứng thực điểm chỉ và trường hợp người yêu cầu chứng thực không thể ký, không thể điểm chỉ được)"
+folk_names:
+  - chứng thực chữ ký
+  - xác nhận chữ ký
+  - xác nhận sơ yếu lý lịch
+  - công chứng sơ yếu lý lịch
+  - chứng thực giấy ủy quyền
+  - ký xác nhận giấy ủy quyền
+level: "Cấp xã"
+field: "Chứng thực"
+agency: "UBND cấp xã/phường; tổ chức hành nghề công chứng"
+source_url: "https://dichvucong.gov.vn/p/home/dvc-tthc-thu-tuc-hanh-chinh-chi-tiet.html?ma_thu_tuc=2.000884"
+qr_url: null
+online_mode: truc_tiep
+online_mode_observations:
+  - value: truc_tiep
+    observed_at: "Trang chi tiết thủ tục trên Cổng DVCQG"
+    source: {type: cong_dvc, ref: "2.000884", checked_date: 2026-12-03}
+  - value: mot_phan
+    observed_at: "Trang dịch vụ mở từ mã QR quầy chứng thực chữ ký, UBND P. Đông Hòa"
+    source: {type: thuc_dia, ref: "FN-2026-12-03-DONGHOA", checked_date: 2026-12-03}
+data_conflict: true
+data_conflict_note: "Trang chi tiết ghi 'Trực tiếp'; trang dịch vụ của phường ghi 'DVCTT một phần'."
+needs_verification: true
+versions:
+  - version: "2026-12-03"
+    effective_date: 2025-11-01
+    checked_date: 2026-12-03
+    approved_by: null
+    changelog: "Khung ban đầu; phần lớn trường cần xác minh với trang chi tiết."
+    legal_basis:
+      - ref: "Nghị định 23/2015/NĐ-CP (Điều 24, 25 – chứng thực chữ ký)"
+        needs_verification: true
+      - ref: "Nghị định 280/2025/NĐ-CP sửa đổi NĐ 23/2015/NĐ-CP"
+        needs_verification: true
+      - ref: "Thông tư 226/2016/TT-BTC (phí chứng thực)"
+        needs_verification: true
+    processing_time: "Trong ngày (nếu tiếp nhận sau 15 giờ thì trả trong ngày làm việc tiếp theo)"
+    processing_time_note: "[CẦN XÁC MINH với trang chi tiết]"
+    fees:
+      - id: F884_CASE
+        label_vi: "10.000đ/trường hợp"
+        kind: per_case
+        amount: 10000
+        source: {type: van_ban, ref: "Thông tư 226/2016/TT-BTC", checked_date: 2026-12-03, needs_verification: true}
+        needs_verification: true
+    documents:
+      - id: D884_GTTT
+        name: "Căn cước (bản chính hoặc bản sao có chứng thực) còn giá trị của người ký"
+        kind: xuat_trinh
+        originals: 1
+        copies: 0
+        vneid_replaceable: true
+        source: {type: van_ban, ref: "Khoản 1 Điều 24 NĐ 23/2015/NĐ-CP", checked_date: 2026-12-03, needs_verification: true}
+        needs_verification: true
+      - id: D884_VAN_BAN
+        name: "Giấy tờ cần chứng thực chữ ký (vd: giấy ủy quyền, sơ yếu lý lịch) – CHƯA ký, ký trước mặt cán bộ"
+        kind: nop
+        originals: 1
+        copies: 0
+        source: {type: van_ban, ref: "Khoản 1, 2 Điều 24 NĐ 23/2015/NĐ-CP", checked_date: 2026-12-03, needs_verification: true}
+        needs_verification: true
+    rules: []
+    counter_steps:
+      - order: 1
+        text_vi: "Đến quầy Chứng thực, mang giấy tờ CHƯA ký và căn cước."
+        source: {type: van_ban, ref: "Điều 24 NĐ 23/2015/NĐ-CP", checked_date: 2026-12-03, needs_verification: true}
+        needs_verification: true
+      - order: 2
+        text_vi: "Nếu quầy có mã QR: quét mã, bấm 'Nộp trực tuyến', đăng nhập VNeID và điền tờ khai."
+        source: {type: thuc_dia, ref: "FN-2026-12-03-DONGHOA", checked_date: 2026-12-03, needs_verification: true}
+        field_note_id: FN-2026-12-03-DONGHOA
+        needs_verification: true
+      - order: 3
+        text_vi: "Ký trước mặt cán bộ chứng thực, đóng phí và nhận lại giấy tờ đã chứng thực."
+        source: {type: van_ban, ref: "Điều 24 NĐ 23/2015/NĐ-CP", checked_date: 2026-12-03, needs_verification: true}
+        needs_verification: true
+    notes:
+      - id: N884-SIGN-IN-FRONT
+        text_vi: "Đừng ký sẵn ở nhà: phải ký trước mặt người thực hiện chứng thực."
+        source: {type: van_ban, ref: "Khoản 2 Điều 24 NĐ 23/2015/NĐ-CP", checked_date: 2026-12-03, needs_verification: true}
+        needs_verification: true
+      - id: N884-CONTENT
+        text_vi: "UBND chỉ chứng thực chữ ký là của Ông/Bà, KHÔNG xác nhận nội dung giấy tờ (ví dụ nội dung sơ yếu lý lịch)."
+        source: {type: van_ban, ref: "Điều 24 NĐ 23/2015/NĐ-CP", checked_date: 2026-12-03, needs_verification: true}
+        needs_verification: true
+      - id: N884-UQ-SCOPE
+        text_vi: "Giấy ủy quyền chỉ được chứng thực chữ ký khi ủy quyền không có thù lao, không có nghĩa vụ bồi thường và không liên quan chuyển quyền sở hữu, quyền sử dụng bất động sản (ví dụ nhờ đi xin giấy tờ là được)."
+        source: {type: van_ban, ref: "Khoản 4 Điều 24 NĐ 23/2015/NĐ-CP", checked_date: 2026-12-03, needs_verification: true}
+        needs_verification: true

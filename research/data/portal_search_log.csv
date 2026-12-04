@@ -1,0 +1,8 @@
+keyword,date,n_results,first_result,relevant,intent_id,screenshot
+sao y,2026-12-03,0,,no,sao_y_giay_to,
+photo công chứng,2026-12-03,0,,no,sao_y_giay_to,
+công chứng bằng,2026-12-03,1,"Đăng ký chào bán trái phiếu ra công chúng bằng đồng Việt Nam của tổ chức tài chính quốc tế",no,sao_y_giay_to,
+chứng thực điện tử,2026-12-03,0,,no,sao_y_giay_to,
+xin lại giấy khai sinh,2026-12-03,0,,no,trich_luc_khai_sinh,
+trích lục hộ tịch,2026-12-03,1,"Cấp bản sao Trích lục hộ tịch, bản sao Giấy khai sinh",yes,trich_luc_khai_sinh,
+chứng thực bản sao từ bản chính,2026-12-03,2,"Chứng thực bản sao từ bản chính giấy tờ, văn bản…",yes,sao_y_giay_to,

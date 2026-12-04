@@ -1,0 +1,74 @@
+# Bảng từ dân gian → slot. Khớp theo cụm từ nguyên vẹn (ranh giới từ) trên văn bản đã chuẩn hóa.
+# Nếu người dùng gõ không dấu, engine so khớp bản không dấu của pattern.
+# Thứ tự quan trọng: pattern dài hơn thắng khi cùng slot.
+slot_patterns:
+  - slot: requester
+    value: relative
+    patterns: [em ruột, anh ruột, chị ruột, nhờ bố, nhờ mẹ, nhờ ba, nhờ má, nhờ cha, nhờ con, nhờ vợ, nhờ chồng, nhờ ông, nhờ bà, nhờ anh trai, nhờ chị gái, nhờ em trai, nhờ em gái, người thân, bố mẹ đi, nhờ người nhà]
+  - slot: requester
+    value: other
+    patterns: [nhờ bạn, bạn thân, bạn bè, đồng nghiệp, hàng xóm, người quen, nhờ người khác, người ngoài, nhờ dịch vụ]
+  - slot: requester
+    value: self
+    patterns: [tự đi, tôi tự, mình tự, em tự, tự xin]
+  - slot: channel
+    value: buu_dien
+    patterns: [bưu điện, bưu chính, gửi thư, qua bưu]
+  - slot: foreign_issued
+    value: "yes"
+    patterns: [nước ngoài, du học, trường nước ngoài, ở nước ngoài, nước ngoài cấp]
+  - slot: foreign_doc_kind
+    value: bang_cap
+    patterns: [bằng, chứng chỉ, bảng điểm, văn bằng, bằng cấp]
+  - slot: foreign_doc_kind
+    value: khac
+    patterns: [giấy đăng ký kết hôn nước ngoài, giấy tờ nước ngoài khác, hộ tịch nước ngoài]
+  - slot: foreign_legalized
+    value: "yes"
+    patterns: [đã hợp pháp hóa, đã hợp pháp hóa lãnh sự]
+  - slot: foreign_legalized
+    value: "no"
+    patterns: [chưa hợp pháp hóa, chưa hợp pháp hóa lãnh sự, không hợp pháp hóa]
+  - slot: original_damaged
+    value: "yes"
+    patterns: [bị rách, rách, tẩy xóa, bị tẩy, bị mờ, mờ hết, nát, hư hỏng, bị ướt, sửa chữa, không đọc được]
+  - slot: self_made_doc
+    value: "yes"
+    patterns: [tự viết, viết tay, tự soạn, giấy tự, tự lập, tự đánh máy]
+  - slot: doc_on_vneid
+    value: "yes"
+    patterns: [có trên vneid, đã có trên vneid, tích hợp vneid, tích hợp trên vneid, đã tích hợp, hiện trên vneid]
+  - slot: has_vneid_level2
+    value: "no"
+    patterns: [không có vneid, chưa có vneid, chưa có tài khoản định danh, không có tài khoản định danh, không biết dùng điện thoại, không có điện thoại thông minh, không rành điện thoại]
+  - slot: has_vneid_level2
+    value: "yes"
+    patterns: [có vneid mức 2, vneid mức 2, đã có vneid, có tài khoản định danh]
+  - slot: receiver_accepts_photo_compare
+    value: "yes"
+    patterns: [chấp nhận bản photo, nhận bản photo, photo kèm bản gốc, mang bản gốc đối chiếu, đối chiếu bản gốc, đối chiếu bản chính, chỉ cần bản photo]
+  - slot: has_birth_cert_original
+    value: "no"
+    patterns: [mất giấy khai sinh, mất khai sinh, xin lại giấy khai sinh, làm lại giấy khai sinh, khai sinh bị mất, thất lạc giấy khai sinh]
+  - slot: has_birth_cert_original
+    value: "yes"
+    patterns: [còn giấy khai sinh, còn bản chính khai sinh, còn bản gốc khai sinh]
+  - slot: need_cv_certified
+    value: "yes"
+    patterns: [xác nhận sơ yếu lý lịch, sơ yếu lý lịch có xác nhận, công chứng sơ yếu, chứng thực sơ yếu, xác nhận lý lịch]
+  - slot: employer_cites_law_for_lltp
+    value: "yes"
+    patterns: [luật yêu cầu lý lịch tư pháp, bắt buộc lý lịch tư pháp theo luật]
+  - slot: receiver_requires_ct07
+    value: "yes"
+    patterns: [bắt nộp ct07, yêu cầu ct07, bắt nộp xác nhận cư trú]
+numeric_patterns:
+  copies: ['(\d+)\s*bản']
+  pages: ['(\d+)\s*trang']
+# Khi câu nói có nhắc tới một thủ tục (theo tên dân gian/chính thức) trong một mục đích su_kien,
+# đặt sẵn slot tương ứng để khỏi hỏi lại.
+procedure_slot_hints:
+  "2.000815": {need_copy_cert: "yes"}
+  "2.000635": {need_birth_cert: "yes"}
+  "2.000884": {need_cv_certified: "yes"}
+stopwords: [tôi, mình, em, cần, muốn, phải, làm, để, cho, của, thì, là, và, với, có, không, được, đi, nào, gì, sao, thế, ạ, nhé, ơi, bị, một, các, những, này, đó, ở]

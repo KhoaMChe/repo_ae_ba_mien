@@ -1,0 +1,75 @@
+code: "LLTP"
+official_code: null   # [CẦN XÁC MINH] mã TTHC trên Cổng (thủ tục nay do Bộ Công an quản lý)
+official_name: "Cấp Phiếu lý lịch tư pháp"
+folk_names:
+  - lý lịch tư pháp
+  - phiếu lý lịch tư pháp
+  - xin lý lịch tư pháp
+  - giấy không tiền án tiền sự
+  - xác nhận không tiền án
+level: "Cấp tỉnh"
+field: "Lý lịch tư pháp"
+agency: "Cơ quan quản lý CSDL lý lịch tư pháp (Bộ Công an) – nộp qua VNeID / Cổng DVC [CẦN XÁC MINH]"
+source_url: null
+qr_url: null
+online_mode: toan_trinh
+needs_verification: true
+versions:
+  - version: "2026-12-04"
+    effective_date: 2026-07-01
+    checked_date: 2026-12-03
+    approved_by: null
+    changelog: "Tạo từ tóm tắt Luật 107/2025/QH15 (nguồn báo chí); cần đối chiếu văn bản gốc."
+    legal_basis:
+      - ref: "Luật Lý lịch tư pháp 2009, sửa đổi bởi Luật 107/2025/QH15 (hiệu lực 01/7/2026)"
+        needs_verification: true
+        note: "Nguồn tham khảo: lsvn.vn, vov.vn, luatvietnam.vn"
+    processing_time: "5 ngày làm việc (trường hợp phải xác minh: không quá 15 ngày)"
+    processing_time_note: "[CẦN XÁC MINH với văn bản gốc]"
+    fees:
+      - id: FLLTP
+        label_vi: "Phí cấp Phiếu LLTP – chưa xác minh mức thu hiện hành"
+        kind: unknown
+        source: {type: van_ban, ref: "Thông tư về phí cung cấp thông tin LLTP (chưa xác minh)", checked_date: 2026-12-03, needs_verification: true}
+        needs_verification: true
+    documents:
+      - id: DLLTP_TO_KHAI
+        name: "Tờ khai yêu cầu cấp Phiếu LLTP (điền trên VNeID hoặc Cổng DVC)"
+        kind: nop
+        originals: 1
+        copies: 0
+        source: {type: van_ban, ref: "Luật Lý lịch tư pháp (sửa đổi 2025)", checked_date: 2026-12-03, needs_verification: true}
+        needs_verification: true
+      - id: DLLTP_GTTT
+        name: "Tài khoản VNeID mức 2 (nộp trực tuyến) hoặc căn cước (nộp trực tiếp)"
+        kind: xuat_trinh
+        originals: 1
+        copies: 0
+        vneid_replaceable: true
+        source: {type: van_ban, ref: "Luật Lý lịch tư pháp (sửa đổi 2025)", checked_date: 2026-12-03, needs_verification: true}
+        needs_verification: true
+    rules:
+      - id: R-LLTP-NOTREQ
+        priority: 10
+        when: {"!=": [{"var": "employer_cites_law_for_lltp"}, "yes"]}
+        effect: skip_procedure
+        reason_vi: "Từ 01/7/2026, nơi tuyển dụng không được yêu cầu Phiếu lý lịch tư pháp số 1, trừ khi luật/nghị quyết/nghị định yêu cầu (ví dụ một số ngành quốc phòng, an ninh, sức khỏe cộng đồng…); cấm yêu cầu Phiếu số 2. Nếu nơi tuyển vẫn đòi, hãy hỏi họ căn cứ pháp luật."
+        source: {type: van_ban, ref: "Luật 107/2025/QH15 sửa đổi Luật Lý lịch tư pháp", checked_date: 2026-12-03, needs_verification: true}
+        needs_verification: true
+      - id: R-LLTP-ONLINE
+        priority: 20
+        when: {"==": [{"var": "employer_cites_law_for_lltp"}, "yes"]}
+        effect: add_note
+        reason_vi: "Nếu thật sự cần: xin trực tuyến trên VNeID hoặc Cổng DVC; có kết quả trong 5 ngày làm việc; phiếu điện tử có giá trị như phiếu giấy. Nên làm sớm."
+        source: {type: van_ban, ref: "Luật 107/2025/QH15 sửa đổi Luật Lý lịch tư pháp", checked_date: 2026-12-03, needs_verification: true}
+        needs_verification: true
+    counter_steps:
+      - order: 1
+        text_vi: "Mở ứng dụng VNeID → mục Dịch vụ khác/Thủ tục hành chính → Cấp Phiếu lý lịch tư pháp, điền tờ khai."
+        source: {type: nhom_de_xuat, ref: "Chưa khảo sát thực địa", checked_date: 2026-12-03, needs_verification: true}
+        needs_verification: true
+      - order: 2
+        text_vi: "Theo dõi kết quả trên VNeID (khoảng 5 ngày làm việc)."
+        source: {type: van_ban, ref: "Luật 107/2025/QH15", checked_date: 2026-12-03, needs_verification: true}
+        needs_verification: true
+    notes: []

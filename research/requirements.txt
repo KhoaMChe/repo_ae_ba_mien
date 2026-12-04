@@ -1,0 +1,9 @@
+# Thực nghiệm DSC (khóa phiên bản). Cài: make setup-research
+-r ../requirements.txt
+numpy==2.5.5
+pandas==3.1.2
+scikit-learn==1.9.1
+matplotlib==3.11.2
+# Tùy chọn – baseline embedding (kéo theo torch, ~1GB model khi chạy lần đầu):
+# sentence-transformers
+# pyvi   # tách từ cho bkai-foundation-models/vietnamese-bi-encoder
