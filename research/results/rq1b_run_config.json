@@ -1,0 +1,9 @@
+{
+  "model": "intfloat/multilingual-e5-small",
+  "seed": 42,
+  "kho": 12361,
+  "n_cau_thu_tuc": 32,
+  "n_cau_muc_dich": 4,
+  "K": 10,
+  "thoi_gian": "2026-12-05 19:52"
+}

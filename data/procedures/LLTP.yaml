@@ -1,5 +1,5 @@
 code: "LLTP"
-official_code: null   # [CẦN XÁC MINH] mã TTHC trên Cổng (thủ tục nay do Bộ Công an quản lý)
+official_code: "3.000333"   # Đọc trên Cổng DVC Quốc gia 03.12.2026: "Cấp Phiếu Lý lịch tư pháp cho công dân Việt Nam, người nước ngoài đang cư trú tại Việt Nam, người Việt Nam đang cư trú ở nước ngoài"
 official_name: "Cấp Phiếu lý lịch tư pháp"
 folk_names:
   - lý lịch tư pháp
@@ -10,7 +10,7 @@ folk_names:
 level: "Cấp tỉnh"
 field: "Lý lịch tư pháp"
 agency: "Cơ quan quản lý CSDL lý lịch tư pháp (Bộ Công an) – nộp qua VNeID / Cổng DVC [CẦN XÁC MINH]"
-source_url: null
+source_url: "https://dichvucong.gov.vn/thu-tuc-hanh-chinh/019d2bf7-bd79-75fb-a4c6-ba1bf85d20ad"
 qr_url: null
 online_mode: toan_trinh
 needs_verification: true

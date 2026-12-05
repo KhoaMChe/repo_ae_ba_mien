@@ -48,4 +48,5 @@ A4 / Gửi cho con cháu. Câu lưu ý bắt buộc cuối mọi kết quả (l�
    UBND không xác nhận nội dung → thêm folk name + ghi chú.
 7. Phí: chứng thực bản sao theo TT 226/2016/TT-BTC; chứng thực chữ ký 10.000đ/trường hợp;
    trích lục 8.000đ/bản theo TT 281/2016/TT-BTC – đều để `needs_verification` vì có thể đã sửa.
-8. LLTP, CT07: mã TTHC chưa xác minh → dùng id nội bộ `LLTP`, `CT07`, `official_code: null`.
+8. LLTP, CT07: giữ id nội bộ `LLTP`, `CT07`; `official_code` đã điền theo Cổng (03.12.2026): LLTP = 3.000333,
+   CT07 = 1.010041. `qr_url` chỉ có cho 2.000815, 2.000884 tại Phường Đông Hòa.

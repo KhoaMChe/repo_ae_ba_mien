@@ -1,7 +1,7 @@
 <!-- TỰ SINH bởi research/run_all.py – phần dưới dòng 'Nhận xét của nhóm' do nhóm viết tay -->
-# Phân tích lỗi (tự sinh 04.12.2026 21:40)
+# Phân tích lỗi (tự sinh 05.12.2026 19:59)
 
-Pipeline đầy đủ sai 3/32 truy vấn test.
+Pipeline đầy đủ sai 3/43 truy vấn test.
 
 | Truy vấn | Nhãn đúng | Dự đoán | Nguyên nhân (nhóm điền) |
 |---|---|---|---|

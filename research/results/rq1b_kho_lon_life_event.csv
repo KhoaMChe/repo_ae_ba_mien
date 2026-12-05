@@ -1,0 +1,17 @@
+id,cau_hoi,phuong_phap,so_thu_tuc_trong_goi,tim_thay_trong_top10
+Q31,hồ sơ xin việc cần những giấy tờ gì,M1_khop_nguyen_cum,5,0
+Q31,hồ sơ xin việc cần những giấy tờ gì,M2_BM25,5,0
+Q31,hồ sơ xin việc cần những giấy tờ gì,M3_theo_nghia_e5,5,0
+Q31,hồ sơ xin việc cần những giấy tờ gì,M4_ket_hop_RRF,5,1
+Q32,làm hồ sơ đi làm cần chuẩn bị gì,M1_khop_nguyen_cum,5,0
+Q32,làm hồ sơ đi làm cần chuẩn bị gì,M2_BM25,5,0
+Q32,làm hồ sơ đi làm cần chuẩn bị gì,M3_theo_nghia_e5,5,0
+Q32,làm hồ sơ đi làm cần chuẩn bị gì,M4_ket_hop_RRF,5,0
+Q33,hồ sơ nhập học đại học cần giấy gì,M1_khop_nguyen_cum,3,0
+Q33,hồ sơ nhập học đại học cần giấy gì,M2_BM25,3,0
+Q33,hồ sơ nhập học đại học cần giấy gì,M3_theo_nghia_e5,3,0
+Q33,hồ sơ nhập học đại học cần giấy gì,M4_ket_hop_RRF,3,0
+Q34,chuẩn bị giấy tờ nhập học cho con,M1_khop_nguyen_cum,3,0
+Q34,chuẩn bị giấy tờ nhập học cho con,M2_BM25,3,0
+Q34,chuẩn bị giấy tờ nhập học cho con,M3_theo_nghia_e5,3,0
+Q34,chuẩn bị giấy tờ nhập học cho con,M4_ket_hop_RRF,3,0

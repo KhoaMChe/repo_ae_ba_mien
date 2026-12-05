@@ -1,0 +1,37 @@
+id,cau_hoi,thu_tuc_dung,nguon_cau_hoi,ghi_chu
+Q01,sao y,2.000815,nhom_tu_viet,0 kết quả trên Cổng ngày 2026-12-03
+Q02,sao y bằng đại học,2.000815,nhom_tu_viet,
+Q03,sao y căn cước,2.000815,nhom_tu_viet,0 kết quả trên Cổng
+Q04,photo công chứng,2.000815,nhom_tu_viet,0 kết quả trên Cổng
+Q05,công chứng bằng tốt nghiệp,2.000815,nhom_tu_viet,Cổng trả về thủ tục trái phiếu
+Q06,đi công chứng giấy tờ nộp hồ sơ xin việc,2.000815,cau_chuyen_thanh_vien,câu chuyện Mục 2.1
+Q07,sao y bản chính ở đâu,2.000815,nhom_tu_viet,
+Q08,công chứng bảng điểm,2.000815,nhom_tu_viet,
+Q09,chứng thực bản sao,2.000815,nhom_tu_viet,
+Q10,có cần sao y bằng không,2.000815,nhom_tu_viet,câu hỏi 'có cần làm không'
+Q11,xin lại giấy khai sinh,2.000635,nhom_tu_viet,0 kết quả trên Cổng
+Q12,mất giấy khai sinh thì làm sao,2.000635,nhom_tu_viet,
+Q13,xin bản sao khai sinh,2.000635,nhom_tu_viet,
+Q14,trích lục khai sinh,2.000635,nhom_tu_viet,
+Q15,nhờ em đi xin giấy khai sinh giùm,2.000635,nhom_tu_viet,đề bài gốc: nhờ người khác nộp
+Q16,làm lại giấy khai sinh bản sao để nhập học,2.000635,nhom_tu_viet,
+Q17,xin lý lịch tư pháp,3.000333,nhom_tu_viet,0 kết quả trên Cổng
+Q18,làm lý lịch tư pháp online,3.000333,nhom_tu_viet,
+Q19,giấy không tiền án tiền sự,3.000333,nhom_tu_viet,
+Q20,phiếu lý lịch số 1 xin việc,3.000333,nhom_tu_viet,
+Q21,lý lịch tư pháp mất bao lâu,3.000333,nhom_tu_viet,
+Q22,nhờ mẹ xin lý lịch tư pháp giùm,3.000333,nhom_tu_viet,
+Q23,giấy xác nhận cư trú,1.010041,nhom_tu_viet,0 kết quả trên Cổng
+Q24,xin CT07,1.010041,nhom_tu_viet,0 kết quả trên Cổng
+Q25,giấy xác nhận hộ khẩu,1.010041,nhom_tu_viet,
+Q26,sổ hộ khẩu bỏ rồi thì lấy gì chứng minh nơi ở,1.010041,nhom_tu_viet,
+Q27,xác nhận cư trú để nộp trường,1.010041,nhom_tu_viet,
+Q28,công chứng giấy ủy quyền,2.000884,nhom_tu_viet,
+Q29,giấy ủy quyền nhờ người khác nộp hồ sơ,2.000884,nhom_tu_viet,0 kết quả trên Cổng ('giấy ủy quyền')
+Q30,xác nhận chữ ký,2.000884,nhom_tu_viet,
+Q31,hồ sơ xin việc cần những giấy tờ gì,XIN_VIEC,nhom_tu_viet,câu hỏi theo mục đích (life event)
+Q32,làm hồ sơ đi làm cần chuẩn bị gì,XIN_VIEC,nhom_tu_viet,
+Q33,hồ sơ nhập học đại học cần giấy gì,NHAP_HOC,nhom_tu_viet,
+Q34,chuẩn bị giấy tờ nhập học cho con,NHAP_HOC,nhom_tu_viet,
+Q35,ông bà tôi muốn sao y sổ đỏ,2.000815,nhom_tu_viet,người lớn tuổi
+Q36,mẹ tôi cần xin giấy xác nhận chỗ ở,1.010041,nhom_tu_viet,người thân hỗ trợ

@@ -1,0 +1,162 @@
+{
+  "nguon": "HungBB/egov-bot-data – toan_bo_du_lieu_final.json (Cổng DVC cũ, bên thứ ba thu thập)",
+  "so_thu_tuc": 12361,
+  "truong_rong_hoac_khong_co_thong_tin": {
+    "ten_thu_tuc": 1,
+    "cach_thuc_thuc_hien": 0,
+    "thanh_phan_ho_so": 45,
+    "trinh_tu_thuc_hien": 49,
+    "co_quan_thuc_hien": 4,
+    "yeu_cau_dieu_kien": 2564,
+    "thu_tuc_lien_quan": 12361,
+    "nguon": 0
+  },
+  "ty_le_truong_rong": {
+    "ten_thu_tuc": 0.0001,
+    "cach_thuc_thuc_hien": 0.0,
+    "thanh_phan_ho_so": 0.0036,
+    "trinh_tu_thuc_hien": 0.004,
+    "co_quan_thuc_hien": 0.0003,
+    "yeu_cau_dieu_kien": 0.2074,
+    "thu_tuc_lien_quan": 1.0,
+    "nguon": 0.0
+  },
+  "ty_le_phi_bo_trong": 0.5457,
+  "ty_le_thanh_phan_co_nhanh_dieu_kien": 0.3499,
+  "do_dai_thanh_phan_ho_so_ky_tu": {
+    "trung_vi": 432,
+    "lon_nhat": 21216
+  },
+  "so_dong_giay_to_uoc_luong_trung_vi": 2,
+  "top_co_quan": [
+    [
+      "Ủy ban nhân dân cấp xã",
+      993
+    ],
+    [
+      "Ủy ban nhân dân cấp Tỉnh",
+      809
+    ],
+    [
+      "Ngân hàng Nhà nước Việt Nam",
+      253
+    ],
+    [
+      "Sở Khoa học và Công nghệ TP.Đà Nẵng",
+      201
+    ],
+    [
+      "Sở Công thương",
+      193
+    ],
+    [
+      "Sở Tư pháp",
+      183
+    ],
+    [
+      "Sở Công Thương - TP.HCM",
+      179
+    ],
+    [
+      "Sở Văn hóa, Thể thao và Du lịch TP.Đà Nẵng",
+      170
+    ],
+    [
+      "Sở Y tế",
+      161
+    ],
+    [
+      "Cục Thuế - Bộ tài chính",
+      161
+    ],
+    [
+      "Sở Xây dựng TP.Đà Nẵng",
+      152
+    ],
+    [
+      "Sở Nông nghiệp và Môi trường",
+      140
+    ],
+    [
+      "Sở Giáo dục và Đào tạo",
+      139
+    ],
+    [
+      "Sở Tài chính",
+      135
+    ],
+    [
+      "Sở Xây dựng",
+      134
+    ]
+  ],
+  "bien_the_dia_phuong_trong_ten": [
+    [
+      null,
+      5087
+    ],
+    [
+      "TP Hồ Chí Minh",
+      2252
+    ],
+    [
+      "TP Đà Nẵng",
+      2215
+    ],
+    [
+      "TP Hà Nội",
+      2091
+    ],
+    [
+      "cấp tỉnh",
+      69
+    ],
+    [
+      "thực hiện tại cấp tỉnh",
+      59
+    ],
+    [
+      "thực hiện tại cấp trung ương",
+      30
+    ],
+    [
+      "Cấp Trung ương",
+      23
+    ],
+    [
+      "CẤP TỈNH",
+      22
+    ],
+    [
+      "địa phương",
+      19
+    ],
+    [
+      "cấp Trung ương",
+      19
+    ],
+    [
+      "thực hiện tại cấp xã",
+      16
+    ],
+    [
+      "cấp TW",
+      15
+    ],
+    [
+      "thực hiện tại cấp Trung ương",
+      13
+    ],
+    [
+      "Trung ương",
+      11
+    ]
+  ],
+  "goi_xin_viec_so_ban_ghi": {
+    "2.000635": 4,
+    "2.000884": 5,
+    "2.000815": 5,
+    "1.010041": 1,
+    "3.000333": 3
+  }
+}

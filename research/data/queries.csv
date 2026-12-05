@@ -4,7 +4,7 @@ Q02,làm hồ sơ đi làm công ty,xin_viec_nhap_hoc,test,tu_viet,AI_nhap,
 Q03,chuẩn bị hồ sơ nhập học đại học,xin_viec_nhap_hoc,dev,tu_viet,AI_nhap,
 Q04,con tôi sắp nhập học cần giấy tờ gì,xin_viec_nhap_hoc,test,tu_viet,AI_nhap,
 Q05,hồ sơ tuyển dụng giáo viên cần chuẩn bị gì,xin_viec_nhap_hoc,test,tu_viet,AI_nhap,
-Q06,công ty bảo nộp hồ sơ ứng tuyển cần sao y gì không,xin_viec_nhap_hoc,test,tu_viet,AI_nhap,"'ứng tuyển' không có trong bảng đồng nghĩa"
+Q06,công ty bảo nộp hồ sơ ứng tuyển cần sao y gì không,xin_viec_nhap_hoc,test,tu_viet,AI_nhap,'ứng tuyển' không có trong bảng đồng nghĩa
 Q07,đi làm công nhân cần giấy tờ gì,xin_viec_nhap_hoc,test,tu_viet,AI_nhap,
 Q08,hồ sơ thi công chức gồm những gì,xin_viec_nhap_hoc,test,tu_viet,AI_nhap,
 Q09,làm hồ sơ xin việc có cần lý lịch tư pháp không,xin_viec_nhap_hoc,dev,tu_viet,AI_nhap,
@@ -34,7 +34,7 @@ Q32,làm giấy xác nhận không tiền án tiền sự,ly_lich_tu_phap,test,t
 Q33,lý lịch tư pháp số 1 làm ở đâu,ly_lich_tu_phap,test,tu_viet,AI_nhap,
 Q34,xin giấy xác nhận cư trú,xac_nhan_cu_tru,dev,tu_viet,AI_nhap,
 Q35,mẫu CT07 xin ở đâu,xac_nhan_cu_tru,test,tu_viet,AI_nhap,
-Q36,xác nhận tạm trú để nộp trường,xac_nhan_cu_tru,test,tu_viet,AI_nhap,"mơ hồ: có 'nộp trường'"
+Q36,xác nhận tạm trú để nộp trường,xac_nhan_cu_tru,test,tu_viet,AI_nhap,mơ hồ: có 'nộp trường'
 Q37,giấy xác nhận nơi ở hiện tại,xac_nhan_cu_tru,test,tu_viet,AI_nhap,
 Q38,đăng ký kết hôn cần gì,,test,tu_viet,AI_nhap,ngoài phạm vi
 Q39,gia hạn bằng lái xe,,test,tu_viet,AI_nhap,ngoài phạm vi – dễ nhầm 'bằng'
@@ -42,7 +42,18 @@ Q40,thời tiết hôm nay,,dev,tu_viet,AI_nhap,ngoài phạm vi
 Q41,sao y,sao_y_giay_to,test,nhat_ky_cong,nhom,từ khóa đã thử trên Cổng 03.12.2026
 Q42,photo công chứng,sao_y_giay_to,test,nhat_ky_cong,nhom,từ khóa đã thử trên Cổng 03.12.2026
 Q43,công chứng bằng,sao_y_giay_to,test,nhat_ky_cong,nhom,từ khóa đã thử trên Cổng 03.12.2026
-Q44,chứng thực điện tử,sao_y_giay_to,test,nhat_ky_cong,nhom,"gần nghĩa: chứng thực bản sao điện tử – nhãn cần duyệt"
+Q44,chứng thực điện tử,sao_y_giay_to,test,nhat_ky_cong,nhom,gần nghĩa: chứng thực bản sao điện tử – nhãn cần duyệt
 Q45,xin lại giấy khai sinh,trich_luc_khai_sinh,test,nhat_ky_cong,nhom,từ khóa đã thử trên Cổng 03.12.2026
 Q46,trích lục hộ tịch,trich_luc_khai_sinh,test,nhat_ky_cong,nhom,từ khóa đã thử trên Cổng 03.12.2026
 Q47,chứng thực bản sao từ bản chính,sao_y_giay_to,test,nhat_ky_cong,nhom,từ khóa đã thử trên Cổng 03.12.2026
+Q48,sao y bằng,sao_y_giay_to,test,nhat_ky_cong,nhom,từ khóa đã thử trên Cổng 03.12.2026
+Q49,công chứng,sao_y_giay_to,test,nhat_ky_cong,nhom,nhãn cần duyệt: mơ hồ (công chứng hợp đồng vs sao y)
+Q50,bản sao giấy khai sinh,trich_luc_khai_sinh,test,nhat_ky_cong,nhom,từ khóa đã thử trên Cổng 03.12.2026
+Q51,lý lịch tư pháp,ly_lich_tu_phap,test,nhat_ky_cong,nhom,từ khóa đã thử trên Cổng 03.12.2026
+Q52,xin lý lịch tư pháp,ly_lich_tu_phap,test,nhat_ky_cong,nhom,từ khóa đã thử trên Cổng 03.12.2026
+Q53,xác nhận thông tin về cư trú,xac_nhan_cu_tru,test,nhat_ky_cong,nhom,từ khóa đã thử trên Cổng 03.12.2026
+Q54,giấy xác nhận cư trú,xac_nhan_cu_tru,test,nhat_ky_cong,nhom,từ khóa đã thử trên Cổng 03.12.2026
+Q55,CT07,xac_nhan_cu_tru,test,nhat_ky_cong,nhom,từ khóa đã thử trên Cổng 03.12.2026
+Q56,chứng thực chữ ký,chung_thuc_chu_ky,test,nhat_ky_cong,nhom,từ khóa đã thử trên Cổng 03.12.2026
+Q57,giấy ủy quyền,chung_thuc_chu_ky,test,nhat_ky_cong,nhom,nhãn cần duyệt: giấy ủy quyền → chứng thực chữ ký
+Q58,hồ sơ xin việc,xin_viec_nhap_hoc,test,nhat_ky_cong,nhom,câu theo mục đích

@@ -20,15 +20,15 @@ xác nhận sơ yếu lý lịch,2.000884,"Chứng thực chữ ký trong các g
 công chứng sơ yếu lý lịch,2.000884,"Chứng thực chữ ký trong các giấy tờ, văn bản (áp dụng cho cả trường hợp chứng thực điểm chỉ và trường hợp người yêu cầu chứng thực không thể ký, không thể điểm chỉ được)",0.0333
 chứng thực giấy ủy quyền,2.000884,"Chứng thực chữ ký trong các giấy tờ, văn bản (áp dụng cho cả trường hợp chứng thực điểm chỉ và trường hợp người yêu cầu chứng thực không thể ký, không thể điểm chỉ được)",0.1111
 ký xác nhận giấy ủy quyền,2.000884,"Chứng thực chữ ký trong các giấy tờ, văn bản (áp dụng cho cả trường hợp chứng thực điểm chỉ và trường hợp người yêu cầu chứng thực không thể ký, không thể điểm chỉ được)",0.0690
-xác nhận cư trú,CT07,Xác nhận thông tin về cư trú,0.5714
-giấy xác nhận cư trú,CT07,Xác nhận thông tin về cư trú,0.5000
-ct07,CT07,Xác nhận thông tin về cư trú,0.0000
-mẫu ct07,CT07,Xác nhận thông tin về cư trú,0.0000
-xác nhận thông tin cư trú,CT07,Xác nhận thông tin về cư trú,0.8571
-giấy xác nhận tạm trú,CT07,Xác nhận thông tin về cư trú,0.3333
-giấy xác nhận thường trú,CT07,Xác nhận thông tin về cư trú,0.3333
-lý lịch tư pháp,LLTP,Cấp Phiếu lý lịch tư pháp,0.6667
-phiếu lý lịch tư pháp,LLTP,Cấp Phiếu lý lịch tư pháp,0.8333
-xin lý lịch tư pháp,LLTP,Cấp Phiếu lý lịch tư pháp,0.5714
-giấy không tiền án tiền sự,LLTP,Cấp Phiếu lý lịch tư pháp,0.0000
-xác nhận không tiền án,LLTP,Cấp Phiếu lý lịch tư pháp,0.0000
+xác nhận cư trú,1.010041,Xác nhận thông tin về cư trú,0.5714
+giấy xác nhận cư trú,1.010041,Xác nhận thông tin về cư trú,0.5000
+ct07,1.010041,Xác nhận thông tin về cư trú,0.0000
+mẫu ct07,1.010041,Xác nhận thông tin về cư trú,0.0000
+xác nhận thông tin cư trú,1.010041,Xác nhận thông tin về cư trú,0.8571
+giấy xác nhận tạm trú,1.010041,Xác nhận thông tin về cư trú,0.3333
+giấy xác nhận thường trú,1.010041,Xác nhận thông tin về cư trú,0.3333
+lý lịch tư pháp,3.000333,Cấp Phiếu lý lịch tư pháp,0.6667
+phiếu lý lịch tư pháp,3.000333,Cấp Phiếu lý lịch tư pháp,0.8333
+xin lý lịch tư pháp,3.000333,Cấp Phiếu lý lịch tư pháp,0.5714
+giấy không tiền án tiền sự,3.000333,Cấp Phiếu lý lịch tư pháp,0.0000
+xác nhận không tiền án,3.000333,Cấp Phiếu lý lịch tư pháp,0.0000
