@@ -31,6 +31,17 @@ Q44,chứng thực điện tử,sao_y_giay_to,bm25,chung_thuc_chu_ky,False,nhat_
 Q45,xin lại giấy khai sinh,trich_luc_khai_sinh,bm25,trich_luc_khai_sinh,True,nhat_ky_cong
 Q46,trích lục hộ tịch,trich_luc_khai_sinh,bm25,trich_luc_khai_sinh,True,nhat_ky_cong
 Q47,chứng thực bản sao từ bản chính,sao_y_giay_to,bm25,sao_y_giay_to,True,nhat_ky_cong
+Q48,sao y bằng,sao_y_giay_to,bm25,sao_y_giay_to,True,nhat_ky_cong
+Q49,công chứng,sao_y_giay_to,bm25,sao_y_giay_to,True,nhat_ky_cong
+Q50,bản sao giấy khai sinh,trich_luc_khai_sinh,bm25,trich_luc_khai_sinh,True,nhat_ky_cong
+Q51,lý lịch tư pháp,ly_lich_tu_phap,bm25,ly_lich_tu_phap,True,nhat_ky_cong
+Q52,xin lý lịch tư pháp,ly_lich_tu_phap,bm25,ly_lich_tu_phap,True,nhat_ky_cong
+Q53,xác nhận thông tin về cư trú,xac_nhan_cu_tru,bm25,xac_nhan_cu_tru,True,nhat_ky_cong
+Q54,giấy xác nhận cư trú,xac_nhan_cu_tru,bm25,xac_nhan_cu_tru,True,nhat_ky_cong
+Q55,CT07,xac_nhan_cu_tru,bm25,xac_nhan_cu_tru,True,nhat_ky_cong
+Q56,chứng thực chữ ký,chung_thuc_chu_ky,bm25,chung_thuc_chu_ky,True,nhat_ky_cong
+Q57,giấy ủy quyền,chung_thuc_chu_ky,bm25,chung_thuc_chu_ky,True,nhat_ky_cong
+Q58,hồ sơ xin việc,xin_viec_nhap_hoc,bm25,xin_viec_nhap_hoc,True,nhat_ky_cong
 Q02,làm hồ sơ đi làm công ty,xin_viec_nhap_hoc,tfidf_char,xin_viec_nhap_hoc,True,tu_viet
 Q04,con tôi sắp nhập học cần giấy tờ gì,xin_viec_nhap_hoc,tfidf_char,xin_viec_nhap_hoc,True,tu_viet
 Q05,hồ sơ tuyển dụng giáo viên cần chuẩn bị gì,xin_viec_nhap_hoc,tfidf_char,xin_viec_nhap_hoc,True,tu_viet
@@ -63,6 +74,17 @@ Q44,chứng thực điện tử,sao_y_giay_to,tfidf_char,chung_thuc_chu_ky,False
 Q45,xin lại giấy khai sinh,trich_luc_khai_sinh,tfidf_char,trich_luc_khai_sinh,True,nhat_ky_cong
 Q46,trích lục hộ tịch,trich_luc_khai_sinh,tfidf_char,trich_luc_khai_sinh,True,nhat_ky_cong
 Q47,chứng thực bản sao từ bản chính,sao_y_giay_to,tfidf_char,sao_y_giay_to,True,nhat_ky_cong
+Q48,sao y bằng,sao_y_giay_to,tfidf_char,sao_y_giay_to,True,nhat_ky_cong
+Q49,công chứng,sao_y_giay_to,tfidf_char,sao_y_giay_to,True,nhat_ky_cong
+Q50,bản sao giấy khai sinh,trich_luc_khai_sinh,tfidf_char,trich_luc_khai_sinh,True,nhat_ky_cong
+Q51,lý lịch tư pháp,ly_lich_tu_phap,tfidf_char,ly_lich_tu_phap,True,nhat_ky_cong
+Q52,xin lý lịch tư pháp,ly_lich_tu_phap,tfidf_char,ly_lich_tu_phap,True,nhat_ky_cong
+Q53,xác nhận thông tin về cư trú,xac_nhan_cu_tru,tfidf_char,xac_nhan_cu_tru,True,nhat_ky_cong
+Q54,giấy xác nhận cư trú,xac_nhan_cu_tru,tfidf_char,xac_nhan_cu_tru,True,nhat_ky_cong
+Q55,CT07,xac_nhan_cu_tru,tfidf_char,xac_nhan_cu_tru,True,nhat_ky_cong
+Q56,chứng thực chữ ký,chung_thuc_chu_ky,tfidf_char,chung_thuc_chu_ky,True,nhat_ky_cong
+Q57,giấy ủy quyền,chung_thuc_chu_ky,tfidf_char,chung_thuc_chu_ky,True,nhat_ky_cong
+Q58,hồ sơ xin việc,xin_viec_nhap_hoc,tfidf_char,xin_viec_nhap_hoc,True,nhat_ky_cong
 Q02,làm hồ sơ đi làm công ty,xin_viec_nhap_hoc,e5,xin_viec_nhap_hoc,True,tu_viet
 Q04,con tôi sắp nhập học cần giấy tờ gì,xin_viec_nhap_hoc,e5,xin_viec_nhap_hoc,True,tu_viet
 Q05,hồ sơ tuyển dụng giáo viên cần chuẩn bị gì,xin_viec_nhap_hoc,e5,xin_viec_nhap_hoc,True,tu_viet
@@ -95,6 +117,17 @@ Q44,chứng thực điện tử,sao_y_giay_to,e5,sao_y_giay_to,True,nhat_ky_cong
 Q45,xin lại giấy khai sinh,trich_luc_khai_sinh,e5,trich_luc_khai_sinh,True,nhat_ky_cong
 Q46,trích lục hộ tịch,trich_luc_khai_sinh,e5,trich_luc_khai_sinh,True,nhat_ky_cong
 Q47,chứng thực bản sao từ bản chính,sao_y_giay_to,e5,sao_y_giay_to,True,nhat_ky_cong
+Q48,sao y bằng,sao_y_giay_to,e5,sao_y_giay_to,True,nhat_ky_cong
+Q49,công chứng,sao_y_giay_to,e5,chung_thuc_chu_ky,False,nhat_ky_cong
+Q50,bản sao giấy khai sinh,trich_luc_khai_sinh,e5,trich_luc_khai_sinh,True,nhat_ky_cong
+Q51,lý lịch tư pháp,ly_lich_tu_phap,e5,ly_lich_tu_phap,True,nhat_ky_cong
+Q52,xin lý lịch tư pháp,ly_lich_tu_phap,e5,ly_lich_tu_phap,True,nhat_ky_cong
+Q53,xác nhận thông tin về cư trú,xac_nhan_cu_tru,e5,xac_nhan_cu_tru,True,nhat_ky_cong
+Q54,giấy xác nhận cư trú,xac_nhan_cu_tru,e5,xac_nhan_cu_tru,True,nhat_ky_cong
+Q55,CT07,xac_nhan_cu_tru,e5,xac_nhan_cu_tru,True,nhat_ky_cong
+Q56,chứng thực chữ ký,chung_thuc_chu_ky,e5,chung_thuc_chu_ky,True,nhat_ky_cong
+Q57,giấy ủy quyền,chung_thuc_chu_ky,e5,chung_thuc_chu_ky,True,nhat_ky_cong
+Q58,hồ sơ xin việc,xin_viec_nhap_hoc,e5,xin_viec_nhap_hoc,True,nhat_ky_cong
 Q02,làm hồ sơ đi làm công ty,xin_viec_nhap_hoc,hybrid,xin_viec_nhap_hoc,True,tu_viet
 Q04,con tôi sắp nhập học cần giấy tờ gì,xin_viec_nhap_hoc,hybrid,xin_viec_nhap_hoc,True,tu_viet
 Q05,hồ sơ tuyển dụng giáo viên cần chuẩn bị gì,xin_viec_nhap_hoc,hybrid,xin_viec_nhap_hoc,True,tu_viet
@@ -127,6 +160,17 @@ Q44,chứng thực điện tử,sao_y_giay_to,hybrid,chung_thuc_chu_ky,False,nha
 Q45,xin lại giấy khai sinh,trich_luc_khai_sinh,hybrid,trich_luc_khai_sinh,True,nhat_ky_cong
 Q46,trích lục hộ tịch,trich_luc_khai_sinh,hybrid,trich_luc_khai_sinh,True,nhat_ky_cong
 Q47,chứng thực bản sao từ bản chính,sao_y_giay_to,hybrid,sao_y_giay_to,True,nhat_ky_cong
+Q48,sao y bằng,sao_y_giay_to,hybrid,sao_y_giay_to,True,nhat_ky_cong
+Q49,công chứng,sao_y_giay_to,hybrid,sao_y_giay_to,True,nhat_ky_cong
+Q50,bản sao giấy khai sinh,trich_luc_khai_sinh,hybrid,trich_luc_khai_sinh,True,nhat_ky_cong
+Q51,lý lịch tư pháp,ly_lich_tu_phap,hybrid,ly_lich_tu_phap,True,nhat_ky_cong
+Q52,xin lý lịch tư pháp,ly_lich_tu_phap,hybrid,ly_lich_tu_phap,True,nhat_ky_cong
+Q53,xác nhận thông tin về cư trú,xac_nhan_cu_tru,hybrid,xac_nhan_cu_tru,True,nhat_ky_cong
+Q54,giấy xác nhận cư trú,xac_nhan_cu_tru,hybrid,xac_nhan_cu_tru,True,nhat_ky_cong
+Q55,CT07,xac_nhan_cu_tru,hybrid,xac_nhan_cu_tru,True,nhat_ky_cong
+Q56,chứng thực chữ ký,chung_thuc_chu_ky,hybrid,chung_thuc_chu_ky,True,nhat_ky_cong
+Q57,giấy ủy quyền,chung_thuc_chu_ky,hybrid,chung_thuc_chu_ky,True,nhat_ky_cong
+Q58,hồ sơ xin việc,xin_viec_nhap_hoc,hybrid,xin_viec_nhap_hoc,True,nhat_ky_cong
 Q02,làm hồ sơ đi làm công ty,xin_viec_nhap_hoc,full,xin_viec_nhap_hoc,True,tu_viet
 Q04,con tôi sắp nhập học cần giấy tờ gì,xin_viec_nhap_hoc,full,xin_viec_nhap_hoc,True,tu_viet
 Q05,hồ sơ tuyển dụng giáo viên cần chuẩn bị gì,xin_viec_nhap_hoc,full,xin_viec_nhap_hoc,True,tu_viet
@@ -159,3 +203,14 @@ Q44,chứng thực điện tử,sao_y_giay_to,full,chung_thuc_chu_ky,False,nhat_
 Q45,xin lại giấy khai sinh,trich_luc_khai_sinh,full,trich_luc_khai_sinh,True,nhat_ky_cong
 Q46,trích lục hộ tịch,trich_luc_khai_sinh,full,trich_luc_khai_sinh,True,nhat_ky_cong
 Q47,chứng thực bản sao từ bản chính,sao_y_giay_to,full,sao_y_giay_to,True,nhat_ky_cong
+Q48,sao y bằng,sao_y_giay_to,full,sao_y_giay_to,True,nhat_ky_cong
+Q49,công chứng,sao_y_giay_to,full,sao_y_giay_to,True,nhat_ky_cong
+Q50,bản sao giấy khai sinh,trich_luc_khai_sinh,full,trich_luc_khai_sinh,True,nhat_ky_cong
+Q51,lý lịch tư pháp,ly_lich_tu_phap,full,ly_lich_tu_phap,True,nhat_ky_cong
+Q52,xin lý lịch tư pháp,ly_lich_tu_phap,full,ly_lich_tu_phap,True,nhat_ky_cong
+Q53,xác nhận thông tin về cư trú,xac_nhan_cu_tru,full,xac_nhan_cu_tru,True,nhat_ky_cong
+Q54,giấy xác nhận cư trú,xac_nhan_cu_tru,full,xac_nhan_cu_tru,True,nhat_ky_cong
+Q55,CT07,xac_nhan_cu_tru,full,xac_nhan_cu_tru,True,nhat_ky_cong
+Q56,chứng thực chữ ký,chung_thuc_chu_ky,full,chung_thuc_chu_ky,True,nhat_ky_cong
+Q57,giấy ủy quyền,chung_thuc_chu_ky,full,chung_thuc_chu_ky,True,nhat_ky_cong
+Q58,hồ sơ xin việc,xin_viec_nhap_hoc,full,xin_viec_nhap_hoc,True,nhat_ky_cong

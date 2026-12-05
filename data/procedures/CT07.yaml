@@ -1,5 +1,5 @@
 code: "CT07"
-official_code: null   # [CẦN XÁC MINH] mã TTHC "Xác nhận thông tin về cư trú"
+official_code: "1.010041"   # Đọc trên Cổng DVC Quốc gia 03.12.2026 (tìm "xác nhận thông tin về cư trú" → 1 kết quả đúng)
 official_name: "Xác nhận thông tin về cư trú"
 folk_names:
   - xác nhận cư trú
@@ -12,7 +12,7 @@ folk_names:
 level: "Cấp xã"
 field: "Đăng ký, quản lý cư trú"
 agency: "Công an cấp xã (cơ quan đăng ký cư trú)"
-source_url: null
+source_url: "https://dichvucong.gov.vn/thu-tuc-hanh-chinh/019d2bf7-7f19-762d-be5e-741f71796016"
 qr_url: null
 online_mode: toan_trinh
 needs_verification: true

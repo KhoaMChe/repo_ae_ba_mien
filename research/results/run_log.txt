@@ -1,11 +1,5 @@
 Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
-D:\Cong Viec\Tailieu261\Thi_HUIT\.venv\Lib\site-packages\huggingface_hub\file_download.py:150: UserWarning: `huggingface_hub` cache-system uses symlinks by default to efficiently store duplicated files but your machine does not support them in C:\Users\anhkh\.cache\huggingface\hub\models--intfloat--multilingual-e5-base. Caching files will still work but in a degraded version that might require more space on your disk. This warning can be disabled by setting the `HF_HUB_DISABLE_SYMLINKS_WARNING` environment variable. For more details, see https://huggingface.co/docs/huggingface_hub/how-to-cache#limitations.
-To support symlinks on Windows, you either need to activate Developer Mode or to run Python as an administrator. In order to activate developer mode, see this article: https://docs.microsoft.com/en-us/windows/apps/get-started/enable-your-device-for-development
-  warnings.warn(message)
-D:\Cong Viec\Tailieu261\Thi_HUIT\.venv\Lib\site-packages\huggingface_hub\file_download.py:150: UserWarning: `huggingface_hub` cache-system uses symlinks by default to efficiently store duplicated files but your machine does not support them in C:\Users\anhkh\.cache\huggingface\hub. Caching files will still work but in a degraded version that might require more space on your disk. This warning can be disabled by setting the `HF_HUB_DISABLE_SYMLINKS_WARNING` environment variable. For more details, see https://huggingface.co/docs/huggingface_hub/how-to-cache#limitations.
-To support symlinks on Windows, you either need to activate Developer Mode or to run Python as an administrator. In order to activate developer mode, see this article: https://docs.microsoft.com/en-us/windows/apps/get-started/enable-your-device-for-development
-  warnings.warn(message)
-Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights:  19%|█▉        | 38/199 [00:00<00:00, 353.59it/s]Loading weights:  37%|███▋      | 74/199 [00:00<00:00, 170.53it/s]Loading weights:  55%|█████▌    | 110/199 [00:00<00:00, 223.08it/s]Loading weights:  74%|███████▍  | 148/199 [00:00<00:00, 261.18it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 294.64it/s]
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights:  16%|█▌        | 32/199 [00:00<00:00, 268.91it/s]Loading weights:  40%|███▉      | 79/199 [00:00<00:00, 367.54it/s]Loading weights:  59%|█████▉    | 117/199 [00:00<00:00, 319.87it/s]Loading weights:  80%|███████▉  | 159/199 [00:00<00:00, 342.66it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 374.14it/s]
 == RQ1 truy xuất ==
 split                     method  recall@1  recall@3  recall@5      mrr  n
   dev                       bm25  0.916667  1.000000  1.000000 0.958333 12
@@ -13,28 +7,30 @@ split                     method  recall@1  recall@3  recall@5      mrr  n
   dev                         e5  0.916667  1.000000  1.000000 0.958333 12
   dev                     hybrid  0.916667  1.000000  1.000000 0.958333 12
   dev                       full  1.000000  1.000000  1.000000 1.000000 12
- test                       bm25  0.937500  1.000000  1.000000 0.968750 32
- test                 tfidf_char  0.937500  1.000000  1.000000 0.968750 32
- test                         e5  0.875000  0.968750  1.000000 0.928125 32
- test                     hybrid  0.937500  1.000000  1.000000 0.968750 32
- test                       full  0.906250  1.000000  1.000000 0.953125 32
- test       cong_dvc (n nhật ký)  0.285714  0.285714  0.285714 0.285714  7
- test full trên cùng tập nhật ký  0.857143  1.000000  1.000000 0.928571  7
-  all                       bm25  0.931818  1.000000  1.000000 0.965909 44
-  all                 tfidf_char  0.931818  1.000000  1.000000 0.965909 44
-  all                         e5  0.886364  0.977273  1.000000 0.936364 44
-  all                     hybrid  0.931818  1.000000  1.000000 0.965909 44
-  all                       full  0.931818  1.000000  1.000000 0.965909 44
-  all       cong_dvc (n nhật ký)  0.285714  0.285714  0.285714 0.285714  7
-  all full trên cùng tập nhật ký  0.857143  1.000000  1.000000 0.928571  7
+  dev       cong_dvc (n nhật ký)  0.000000  0.000000  0.000000 0.000000  1
+  dev full trên cùng tập nhật ký  1.000000  1.000000  1.000000 1.000000  1
+ test                       bm25  0.953488  1.000000  1.000000 0.976744 43
+ test                 tfidf_char  0.953488  1.000000  1.000000 0.976744 43
+ test                         e5  0.883721  0.976744  1.000000 0.934884 43
+ test                     hybrid  0.953488  1.000000  1.000000 0.976744 43
+ test                       full  0.930233  1.000000  1.000000 0.965116 43
+ test       cong_dvc (n nhật ký)  0.277778  0.277778  0.277778 0.277778 18
+ test full trên cùng tập nhật ký  0.944444  1.000000  1.000000 0.972222 18
+  all                       bm25  0.945455  1.000000  1.000000 0.972727 55
+  all                 tfidf_char  0.945455  1.000000  1.000000 0.972727 55
+  all                         e5  0.890909  0.981818  1.000000 0.940000 55
+  all                     hybrid  0.945455  1.000000  1.000000 0.972727 55
+  all                       full  0.945455  1.000000  1.000000 0.972727 55
+  all       cong_dvc (n nhật ký)  0.263158  0.263158  0.263158 0.263158 19
+  all full trên cùng tập nhật ký  0.947368  1.000000  1.000000 0.973684 19
 
 == Ablation (test) ==
      variant  recall@1  recall@3  recall@5      mrr  n
-        full   0.90625   1.00000       1.0 0.953125 32
-  - synonyms   0.93750   1.00000       1.0 0.968750 32
- - embedding   0.90625   1.00000       1.0 0.953125 32
-      - bm25   0.96875   1.00000       1.0 0.984375 32
-chỉ synonyms   0.81250   0.96875       1.0 0.898438 32
+        full  0.930233  1.000000  1.000000 0.965116 43
+  - synonyms  0.953488  1.000000  1.000000 0.976744 43
+ - embedding  0.930233  1.000000  1.000000 0.965116 43
+      - bm25  0.953488  1.000000  1.000000 0.976744 43
+chỉ synonyms  0.813953  0.953488  0.976744 0.893411 43
 
 == Checklist ==
                   miss_rate  over_rate  proc_exact  source_coverage
@@ -44,16 +40,16 @@ rules_no_clarify   0.205882        0.0    0.848485              1.0
 no_rules           0.431373        0.5    0.363636              NaN
 
 == RQ2 Cổng ==
-            n  ty_le_0_ket_qua  ty_le_dung
-kieu                                      
-chinh_thuc  2              0.0         1.0
-dan_gian    5              0.8         0.0
+             n  ty_le_0_ket_qua  ty_le_dung
+kieu                                       
+chinh_thuc   8         0.250000       0.625
+dan_gian    11         0.818182       0.000
 
 == RQ3 ==
     code  thieu_thoi_gian_giai_quyet  mau_thuan_hinh_thuc_nop so_dong_thanh_phan_goc ty_le_co_bat_buoc_false  so_muc_can_xac_minh  ma_tthc_chua_xac_minh
 2.000635                        True                    False                   None                    None                   12                  False
 2.000815                       False                     True                   None                    None                   12                  False
 2.000884                       False                     True                   None                    None                    3                  False
-    CT07                        True                    False                   None                    None                    4                   True
-    LLTP                       False                    False                   None                    None                    5                   True
+    CT07                        True                    False                   None                    None                    4                  False
+    LLTP                       False                    False                   None                    None                    5                  False
 kappa: None (số dòng gán nhãn: 0)

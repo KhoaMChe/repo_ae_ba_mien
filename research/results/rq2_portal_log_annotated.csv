@@ -6,3 +6,15 @@ chứng thực điện tử,2026-12-03,0,,no,sao_y_giay_to,,0.0800,0.5000,dan_gi
 xin lại giấy khai sinh,2026-12-03,0,,no,trich_luc_khai_sinh,,0.2500,0.6000,dan_gian,True,False
 trích lục hộ tịch,2026-12-03,1,"Cấp bản sao Trích lục hộ tịch, bản sao Giấy khai sinh",yes,trich_luc_khai_sinh,,0.4000,1.0000,chinh_thuc,False,True
 chứng thực bản sao từ bản chính,2026-12-03,2,"Chứng thực bản sao từ bản chính giấy tờ, văn bản…",yes,sao_y_giay_to,,0.2609,1.0000,chinh_thuc,False,True
+sao y bằng,2026-12-03,0,,no,sao_y_giay_to,,0.0400,0.3333,dan_gian,True,False
+sao y căn cước,2026-12-03,0,,no,sao_y_giay_to,,0.0385,0.2500,dan_gian,True,False
+công chứng,2026-12-03,44,Công nhận hoàn thành tập sự hành nghề công chứng,no,sao_y_giay_to,,0.0417,0.5000,dan_gian,False,False
+bản sao giấy khai sinh,2026-12-03,1,"Cấp bản sao Trích lục hộ tịch, bản sao Giấy khai sinh",yes,trich_luc_khai_sinh,,0.5000,1.0000,chinh_thuc,False,True
+lý lịch tư pháp,2026-12-03,2,"Cấp Phiếu Lý lịch tư pháp cho công dân Việt Nam, người nước ngoài đang cư trú tại Việt Nam, người Việt Nam đang cư trú ở nước ngoài",yes,ly_lich_tu_phap,,0.6667,1.0000,chinh_thuc,False,True
+xin lý lịch tư pháp,2026-12-03,0,,no,ly_lich_tu_phap,,0.5714,0.8000,chinh_thuc,True,False
+xác nhận thông tin về cư trú,2026-12-03,1,Xác nhận thông tin về cư trú,yes,xac_nhan_cu_tru,,1.0000,1.0000,chinh_thuc,False,True
+giấy xác nhận cư trú,2026-12-03,0,,no,xac_nhan_cu_tru,,0.5000,0.8000,chinh_thuc,True,False
+CT07,2026-12-03,0,,no,xac_nhan_cu_tru,,0.0000,0.0000,dan_gian,True,False
+chứng thực chữ ký,2026-12-03,8,Thủ tục chứng thực chữ ký người dịch không phải viên chức ngoại giao viên chức lãnh sự,no,chung_thuc_chu_ky,,0.1600,1.0000,chinh_thuc,False,False
+giấy ủy quyền,2026-12-03,0,,no,chung_thuc_chu_ky,,0.0370,0.3333,dan_gian,True,False
+hồ sơ xin việc,2026-12-03,0,,no,xin_viec_nhap_hoc,,0.0000,0.0000,dan_gian,True,False

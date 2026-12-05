@@ -12,6 +12,20 @@ Seed cố định 42; phiên bản thư viện khóa trong `requirements.txt`.
 | RQ2 – khoảng cách ngôn ngữ | `rq2_rq3.py` | `results/rq2_*.csv`, `figures/rq2_jaccard_by_intent.png` |
 | RQ3 – chất lượng dữ liệu công khai | `rq2_rq3.py` | `results/rq3_*.csv` (+ Cohen's kappa khi có nhãn) |
 
+| RQ1-B – tìm đúng thủ tục trong **kho 12.361 thủ tục** (M1 khớp nguyên cụm ≈ ô tìm kiếm Cổng, M2 BM25, M3 e5, M4 RRF, M5 + từ điển; có dấu / không dấu) | `rq1_kho_lon.py` | `results/rq1b_kho_lon_*.csv`, `rq1b_run_config.json` |
+| (tóm tắt + nhận xét RQ1-B) | – | **`rq1b_ket_qua.md`** |
+| RQ3-B – chất lượng dữ liệu trên kho lớn (trường rỗng, phí bỏ trống, nhánh điều kiện) | `rq3_kho_lon.py` | `results/rq3_kho_lon_quality.json` |
+
+RQ1-B, RQ3-B cần kho dữ liệu ngoài (không commit vì không rõ giấy phép):
+```bash
+python research/scripts/download_hf_egov.py          # → data/.cache/hf_egov/toan_bo_du_lieu_final.json
+python research/rq1_kho_lon.py                       # cần sentence-transformers; lần đầu tính embedding vài phút
+python research/rq3_kho_lon.py
+```
+Vì sao cần RQ1-B: `rq1.py` chỉ chọn 1 trong 6 mục đích nên mọi phương pháp đều gần trần (Recall@3 = 1,0),
+không phân biệt được BM25 và tìm theo nghĩa. RQ1-B đo đúng bài toán của ô tìm kiếm Cổng: tìm 1 thủ tục trong
+hơn 12 nghìn thủ tục. Phần checklist của `rq1.py` (tỷ lệ bỏ sót / thừa giấy tờ) vẫn giữ nguyên.
+
 Phân tích lỗi: `error_analysis.md` (phần trên tự sinh, phần “Nhận xét của nhóm” viết tay).
 Nguồn, quyền sử dụng, chống rò rỉ: **`data_card.md`** – đọc trước khi trích số liệu.
 

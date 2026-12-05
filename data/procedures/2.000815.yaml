@@ -14,7 +14,7 @@ level: "Cấp xã"
 field: "Chứng thực"
 agency: "UBND cấp xã/phường; Phòng công chứng, Văn phòng công chứng"
 source_url: "https://dichvucong.gov.vn/p/home/dvc-tthc-thu-tuc-hanh-chinh-chi-tiet.html?ma_thu_tuc=2.000815"
-qr_url: null   # Nhóm điền URL thật quét từ mã QR tại quầy (Phường Đông Hòa). KHÔNG tự tạo.
+qr_url: "https://dichvucong.gov.vn/tim-kiem-thu-tuc-hanh-chinh?formalityId=019d2bfd-8e22-77ef-819f-e49460350904&searchType=PROVINCE&province=019bad30-cd8e-7296-afa4-708eb56a0f18&provinceCode=79&wardCode=25951&agency=019bad30-cd8e-7296-afa4-ed9339a87746&commune=WARD&showAdvanced=false&isProvince=0&isMinistry=0"   # Quét từ mã QR dán trên bàn quầy chứng thực, UBND Phường Đông Hòa (TP.HCM), 03.12.2026 – chỉ đúng cho phường này
 online_mode: truc_tiep
 online_mode_observations:
   - value: truc_tiep

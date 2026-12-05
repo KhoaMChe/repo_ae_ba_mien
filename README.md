@@ -38,12 +38,14 @@ docker compose up --build                                       # hoặc chạy 
 ```
 Trang quản trị `/admin` cần biến môi trường `ADMIN_PASSWORD` cho API.
 
-## Kết quả hiện tại (04.12.2026 – số liệu sơ bộ, xem giới hạn trong [research/data_card.md](research/data_card.md))
+## Kết quả hiện tại (05.12.2026 – số liệu sơ bộ, xem giới hạn trong [research/data_card.md](research/data_card.md))
 | Chỉ số | Giá trị |
 |---|---|
 | Golden test (bộ luật) | **33/33 PASS** |
-| Chọn đúng mục đích trên các từ khóa đã thử trên Cổng (n=7) | Cổng DVC **2/7** · Trợ lý **6/7** |
-| Từ khóa dân gian cho 0 kết quả trên Cổng (n=5) | **80%** |
+| Chọn đúng mục đích trên các từ khóa đã thử trên Cổng (n=19) | Cổng DVC **5/19** · Trợ lý **18/19** |
+| Từ khóa dân gian cho 0 kết quả trên Cổng (n=11) | **82%** (9/11) |
+| RQ1-B: tìm đúng thủ tục trong kho 12.361 thủ tục, Hit@5 (n=32) | khớp nguyên cụm **0,03** (97% ra 0 kết quả) · BM25 **0,50** · e5-small 0,22 · + từ điển 0,66 (cận trên) |
+| RQ3-B: chất lượng kho 12.361 thủ tục (Cổng cũ) | phí bỏ trống **54,6%** · không ghi yêu cầu/điều kiện 20,7% · thành phần hồ sơ có nhánh “trường hợp” 35,0% |
 | Tỷ lệ bỏ sót giấy tờ bắt buộc: bộ luật + hỏi làm rõ / bỏ hỏi làm rõ / không có bộ luật | **0%** / 21% / 43% |
 | Tỷ lệ yêu cầu thừa giấy tờ: bộ luật / không có bộ luật | **0%** / 50% |
 
@@ -53,6 +55,7 @@ Trang quản trị `/admin` cần biến môi trường `ADMIN_PASSWORD` cho API
 | Claude Code (Anthropic) | Sinh mã nguồn MVP, schema, dữ liệu seed nháp, tài liệu Mermaid, mã thực nghiệm | Toàn bộ repo; nhóm rà soát và chịu trách nhiệm nội dung |
 | Claude (Anthropic) – tùy chọn khi `LLM_PROVIDER=anthropic` | Chỉ phân loại câu hỏi → `{intent_id, slots}` | Mặc định **tắt**; không dùng trong số liệu báo cáo |
 | intfloat/multilingual-e5-base (sentence-transformers) | Baseline embedding RQ1 | Chạy cục bộ |
+| intfloat/multilingual-e5-small (sentence-transformers) | Tìm theo nghĩa trong RQ1-B (kho 12.361 thủ tục) | Chạy cục bộ |
 
 Dữ liệu seed do AI soạn nháp **phải được duyệt chéo** với văn bản gốc: mọi mục chưa chắc có
 `needs_verification: true` (72 mục, liệt kê bằng `python -m engine.validate data/ --list`).
@@ -60,7 +63,8 @@ Dữ liệu seed do AI soạn nháp **phải được duyệt chéo** với văn
 ## Giới hạn
 - Phạm vi bản đầu: gói “Hồ sơ xin việc / nhập học” (5 thủ tục), không bao phủ 7.085 thủ tục.
 - Bước tại quầy lấy từ 1 phường (Đông Hòa, TP.HCM) – nơi khác có thể khác.
-- Mã TTHC của Phiếu LLTP và Xác nhận cư trú chưa xác minh; `qr_url` chưa có (nhóm điền URL thật).
+- Mã TTHC của Phiếu LLTP (3.000333) và Xác nhận cư trú (1.010041) đọc trên Cổng 03.12.2026; `qr_url` mới có cho
+  2.000815 và 2.000884 tại Phường Đông Hòa (quét từ mã QR tại quầy) – phường khác cần quét/ghi thêm.
 - Không nộp hồ sơ thay, không đăng nhập hộ, không lưu số căn cước hay ảnh giấy tờ.
 
 > Thông tin để tham khảo, cập nhật ngày 03/12/2026; quy định có thể khác theo nơi nộp – vui lòng xác

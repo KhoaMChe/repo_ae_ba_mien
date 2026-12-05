@@ -33,3 +33,13 @@ Q44,chứng thực điện tử,sao_y_giay_to,"Chứng thực bản sao từ b�
 Q45,xin lại giấy khai sinh,trich_luc_khai_sinh,"Cấp bản sao Trích lục hộ tịch, bản sao Giấy khai sinh",0.2500,nhat_ky_cong
 Q46,trích lục hộ tịch,trich_luc_khai_sinh,"Cấp bản sao Trích lục hộ tịch, bản sao Giấy khai sinh",0.4000,nhat_ky_cong
 Q47,chứng thực bản sao từ bản chính,sao_y_giay_to,"Chứng thực bản sao từ bản chính giấy tờ, văn bản do cơ quan tổ chức có thẩm quyền của Việt Nam cấp hoặc chứng nhận",0.2609,nhat_ky_cong
+Q48,sao y bằng,sao_y_giay_to,"Chứng thực bản sao từ bản chính giấy tờ, văn bản do cơ quan tổ chức có thẩm quyền của Việt Nam cấp hoặc chứng nhận",0.0400,nhat_ky_cong
+Q49,công chứng,sao_y_giay_to,"Chứng thực bản sao từ bản chính giấy tờ, văn bản do cơ quan tổ chức có thẩm quyền của Việt Nam cấp hoặc chứng nhận",0.0417,nhat_ky_cong
+Q50,bản sao giấy khai sinh,trich_luc_khai_sinh,"Cấp bản sao Trích lục hộ tịch, bản sao Giấy khai sinh",0.5000,nhat_ky_cong
+Q51,lý lịch tư pháp,ly_lich_tu_phap,Cấp Phiếu lý lịch tư pháp,0.6667,nhat_ky_cong
+Q52,xin lý lịch tư pháp,ly_lich_tu_phap,Cấp Phiếu lý lịch tư pháp,0.5714,nhat_ky_cong
+Q53,xác nhận thông tin về cư trú,xac_nhan_cu_tru,Xác nhận thông tin về cư trú,1.0000,nhat_ky_cong
+Q54,giấy xác nhận cư trú,xac_nhan_cu_tru,Xác nhận thông tin về cư trú,0.5000,nhat_ky_cong
+Q55,CT07,xac_nhan_cu_tru,Xác nhận thông tin về cư trú,0.0000,nhat_ky_cong
+Q56,chứng thực chữ ký,chung_thuc_chu_ky,"Chứng thực chữ ký trong các giấy tờ, văn bản (áp dụng cho cả trường hợp chứng thực điểm chỉ và trường hợp người yêu cầu chứng thực không thể ký, không thể điểm chỉ được)",0.1600,nhat_ky_cong
+Q57,giấy ủy quyền,chung_thuc_chu_ky,"Chứng thực chữ ký trong các giấy tờ, văn bản (áp dụng cho cả trường hợp chứng thực điểm chỉ và trường hợp người yêu cầu chứng thực không thể ký, không thể điểm chỉ được)",0.0370,nhat_ky_cong
