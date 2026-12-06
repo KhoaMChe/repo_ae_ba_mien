@@ -9,6 +9,10 @@
 | `lexicon.yaml` | Từ dân gian → slot (luật, không AI) |
 | `field_notes.yaml` | Ghi chú thực địa (nơi, ngày, người ghi) |
 | `testcases/*.yaml` | Tình huống kiểm thử (golden test) |
+| `templates/*.yaml` | Mẫu giấy tờ chính thức để đối chiếu ảnh: ký hiệu, tiêu đề, nhãn từng mục (nguyên văn), trang mẫu, quy tắc nhận mẫu cũ hết hiệu lực, ngưỡng chất lượng ảnh |
+
+Thêm mẫu mới: chép **nguyên văn** từ văn bản gốc (không gõ lại theo trí nhớ), ghi `source` có số hiệu văn
+bản + URL + ngày đọc, xuất ảnh trang mẫu vào `web/public/mau/`, rồi thêm test ở `web/e2e/doc-check.spec.ts`.
 
 ## Quy tắc
 1. Mọi rule/giấy tờ/phí/bước/ghi chú phải có `source {type, ref, url?, checked_date}`.

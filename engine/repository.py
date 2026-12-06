@@ -37,6 +37,7 @@ _TABLES = {
     "questions": "id TEXT PRIMARY KEY, slot TEXT, doc TEXT",
     "field_notes": "id TEXT PRIMARY KEY, date TEXT, place TEXT, doc TEXT",
     "testcases": "id TEXT PRIMARY KEY, file TEXT, doc TEXT",
+    "templates": "id TEXT PRIMARY KEY, form_code TEXT, doc TEXT",
 }
 
 
@@ -68,6 +69,8 @@ def build_sqlite(data_dir: Path, db_path: Path) -> None:
                         [(f["id"], str(f["date"]), f["place"], dump(f)) for f in raw["field_notes"]])
         for fname, items in raw["testcases"].items():
             con.executemany("INSERT INTO testcases VALUES (?,?,?)", [(t["id"], fname, dump(t)) for t in items])
+        for items in raw["templates"].values():
+            con.executemany("INSERT INTO templates VALUES (?,?,?)", [(t["id"], t["form_code"], dump(t)) for t in items])
     con.close()
 
 
@@ -89,6 +92,7 @@ class SqliteRepository:
                 "field_notes": rows("SELECT doc FROM field_notes ORDER BY rowid"),
                 "procedures": {d["code"]: d for d in rows("SELECT doc FROM procedures ORDER BY rowid")},
                 "testcases": {"all": rows("SELECT doc FROM testcases ORDER BY rowid")},
+                "templates": {"all": rows("SELECT doc FROM templates ORDER BY rowid")},
             }
             con.close()
             self._bundle = bundle_from_raw(raw, meta["content_hash"])

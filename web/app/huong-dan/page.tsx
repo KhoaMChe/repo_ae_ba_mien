@@ -17,7 +17,11 @@ const ITEMS: [string, string][] = [
   ],
   [
     "Hệ thống có lưu thông tin cá nhân không?",
-    "Không. Hệ thống không hỏi số định danh cá nhân, không nhận ảnh giấy tờ, không đăng nhập thay và không nộp hồ sơ thay. Kết quả tra cứu được giữ 7 ngày để Ông/Bà mở lại hoặc gửi cho người thân, sau đó tự xóa.",
+    "Không. Hệ thống không hỏi số định danh cá nhân, không gửi ảnh giấy tờ về máy chủ (ảnh chỉ xử lý trên thiết bị của Ông/Bà), không đăng nhập thay và không nộp hồ sơ thay. Kết quả tra cứu được giữ 7 ngày để Ông/Bà mở lại hoặc gửi cho người thân, sau đó tự xóa.",
+  ],
+  [
+    "Đối chiếu giấy tờ hoạt động thế nào?",
+    "Ông/Bà chụp tờ khai đã chuẩn bị. Hệ thống kiểm tra ảnh có rõ không, rồi so với mẫu do cơ quan nhà nước ban hành: đúng mẫu chưa, có phải mẫu cũ đã hết hiệu lực không, đọc được đủ các mục in sẵn chưa. Ảnh được xử lý ngay trên điện thoại hoặc máy tính của Ông/Bà, không gửi đi và không lưu lại. Hệ thống không kiểm tra nội dung kê khai và không xác nhận giấy tờ hợp lệ.",
   ],
   [
     "Người lớn tuổi sử dụng thế nào?",

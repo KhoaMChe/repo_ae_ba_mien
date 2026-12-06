@@ -11,7 +11,7 @@ endif
 BOOT_PY ?= python3
 export PYTHONIOENCODING := utf-8
 
-.PHONY: setup setup-research test validate golden dev api web eval build-db docs-erd clean
+.PHONY: setup setup-research test validate golden dev api web eval build-db docs-erd bench-doc clean
 
 setup:            ## Tạo venv, cài Python deps + web deps
 	test -x $(PY) || $(BOOT_PY) -m venv .venv
@@ -45,6 +45,15 @@ dev:              ## Chạy API + web song song
 
 eval:             ## Chạy lại toàn bộ thực nghiệm DSC → research/results, research/figures
 	$(PY) -m research.run_all
+
+bench-doc:        ## Kiểm thử độ ổn định đối chiếu giấy tờ: 50 ảnh bộ chính + 50 ảnh bộ giữ lại (cần pymupdf)
+	$(PY) research/scripts/download_mau_chinh_thuc.py
+	$(PY) research/scripts/gen_doc_bench.py
+	$(PY) research/scripts/gen_doc_bench.py --held-out
+	-cd web && npx playwright test e2e/doc-bench.spec.ts --workers=2
+	-cd web && BENCH_DIR=doc_bench_heldout npx playwright test e2e/doc-bench.spec.ts --workers=2
+	$(PY) research/scripts/summarize_doc_bench.py "bộ chính"
+	$(PY) research/scripts/summarize_doc_bench.py "bộ giữ lại" doc_bench_heldout
 
 docs-erd:         ## Sinh docs/erd.md từ schema Pydantic
 	$(PY) -m engine.tools.gen_erd > docs/erd.md

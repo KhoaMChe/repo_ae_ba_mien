@@ -22,6 +22,9 @@ A4 / Gửi cho con cháu. Câu lưu ý bắt buộc cuối mọi kết quả (l�
 - Chạy được không cần LLM (synonyms + BM25 + embedding tùy chọn).
 - Mọi item đầu ra có `source`. Item không có nguồn → test fail.
 - Không lưu dữ liệu cá nhân; không nộp hộ; không scrape trang cần đăng nhập.
+- Ảnh giấy tờ người dùng chụp CHỈ xử lý trên trình duyệt (`web/lib/docCheck.ts`, `web/lib/ocr.ts`), không
+  gửi về API, không lưu. Đối chiếu chỉ là hình thức so với mẫu trong `data/templates/` (nguyên văn văn bản
+  gốc); không kết luận giấy tờ "hợp lệ".
 
 ## 4. Stack
 `/data` YAML · `/engine` Python ≥3.11 thuần · `/api` FastAPI · `/web` Next.js 14 + TS + Tailwind

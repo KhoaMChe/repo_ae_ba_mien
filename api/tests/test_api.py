@@ -79,3 +79,13 @@ def test_eval_run_all_pass():
 def test_admin_requires_password():
     assert client.get("/admin/summary").status_code == 401
     assert client.get("/admin/summary", headers={"X-Admin-Password": "test-pass"}).status_code == 200
+
+
+def test_templates_endpoint():
+    ts = client.get("/templates").json()
+    codes = {t["form_code"] for t in ts}
+    assert {"02/2026/LLTP", "03/2026/LLTP"} <= codes
+    t = client.get("/templates/TPL_LLTP_02_2026").json()
+    assert t["title"] == "TỜ KHAI YÊU CẦU CẤP PHIẾU LÝ LỊCH TƯ PHÁP"
+    assert len(t["fields"]) == 19 and t["source"]["ref"]
+    assert client.get("/templates/khong-co").status_code == 404

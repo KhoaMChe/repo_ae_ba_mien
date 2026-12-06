@@ -298,6 +298,72 @@ class TestCase(StrictModel):
     reviewed_by: str | None = None
 
 
+# ------------------------------------------------------- mẫu giấy tờ ----
+
+class TemplateField(StrictModel):
+    item: int | None = Field(default=None, description="Số thứ tự mục in trên mẫu")
+    label: str = Field(description="Nhãn in trên mẫu, nguyên văn")
+    page: int = 1
+    unique: bool = Field(default=False, description="Nhãn chỉ có ở mẫu này – dùng để phân biệt mẫu gần giống")
+
+
+class TemplatePage(StrictModel):
+    page: int
+    image: str = Field(description="Ảnh trang mẫu chính thức (đường dẫn web công khai)")
+    markers: list[str] = Field(description="Chuỗi bắt buộc xuất hiện để nhận ra đúng trang này")
+
+
+class ObsoleteRule(StrictModel):
+    pattern: str = Field(description="Biểu thức chính quy trên văn bản OCR đã bỏ dấu, chữ thường")
+    message_vi: str
+    source: Source
+
+
+class RelatedForm(StrictModel):
+    """Một biểu mẫu khác trong cùng danh mục ban hành – để gọi đúng tên khi người dùng chụp nhầm."""
+
+    form_code: str
+    name: str
+
+
+class ImageQuality(StrictModel):
+    min_short_side_px: int = 900
+    min_sharpness: float = 40.0
+    max_glare_ratio: float = 0.02
+    min_brightness: float = 70.0
+    max_brightness: float = 245.0
+
+
+class DocTemplate(StrictModel):
+    """Mẫu giấy tờ ban hành kèm văn bản quy phạm pháp luật – chuẩn để đối chiếu ảnh người dùng chụp.
+
+    Chỉ đối chiếu HÌNH THỨC (đúng mẫu, đúng phiên bản, đủ các mục in sẵn, ảnh đạt chất lượng).
+    Không xác nhận nội dung kê khai hay tính hợp pháp của giấy tờ.
+    """
+
+    id: str
+    name: str
+    form_code: str = Field(description="Ký hiệu mẫu in trên giấy, vd 02/2026/LLTP")
+    title: str = Field(description="Tiêu đề in trên mẫu, nguyên văn")
+    when_used_vi: str
+    applies_to_docs: list[str] = Field(description="Document.id dùng mẫu này")
+    procedure_codes: list[str]
+    effective_date: date
+    source: Source
+    pages: list[TemplatePage] = Field(min_length=1)
+    fields: list[TemplateField] = Field(min_length=1)
+    obsolete_rules: list[ObsoleteRule] = []
+    exclude_markers: list[str] = Field(
+        default=[], description="Cụm từ mà nếu có trên ảnh thì KHÔNG phải mẫu này (vd tiêu đề mẫu gần giống)"
+    )
+    related_forms: list[RelatedForm] = Field(
+        default=[], description="Các mẫu khác cùng danh mục ban hành (ký hiệu + tên), nguyên văn"
+    )
+    fill_notes_vi: list[str] = Field(default=[], description="Ghi chú cách điền in ở cuối mẫu")
+    quality: ImageQuality = ImageQuality()
+    needs_verification: bool = False
+
+
 # ---------------------------------------------------------- từ điển NLU ----
 
 class SlotPattern(StrictModel):
@@ -342,4 +408,10 @@ ALL_MODELS: list[type[BaseModel]] = [
     FieldNote,
     TestCase,
     Expected,
+    DocTemplate,
+    TemplatePage,
+    TemplateField,
+    ObsoleteRule,
+    RelatedForm,
+    ImageQuality,
 ]

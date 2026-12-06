@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Breadcrumb, Notice, ShareButton, SourceLine, SpeakButton, StepIndicator } from "@/components/ui";
 import { vnd } from "@/lib/api";
 import { overviewText, procedureText, shortName } from "@/lib/planText";
@@ -78,7 +78,19 @@ function Overview({ plan }: { plan: Plan }) {
   );
 }
 
-function ProcedureSection({ plan, p, index }: { plan: Plan; p: ProcedureOutcome; index: number }) {
+type TemplateLink = { id: string; form_code: string; applies_to_docs: string[] };
+
+function ProcedureSection({
+  plan,
+  p,
+  index,
+  templates,
+}: {
+  plan: Plan;
+  p: ProcedureOutcome;
+  index: number;
+  templates: TemplateLink[];
+}) {
   const docs = plan.checklist.filter((c) => c.procedure_code === p.code);
   const steps = plan.counter_steps.filter((s) => s.procedure_code === p.code);
   const fees = plan.fees_estimate.items.filter((f) => f.procedure_code === p.code);
@@ -129,6 +141,13 @@ function ProcedureSection({ plan, p, index }: { plan: Plan; p: ProcedureOutcome;
                         <span className="src block">Có thể xuất trình thông tin trên ứng dụng VNeID.</span>
                       )}
                       {d.note_vi && <span className="src block">{d.note_vi}</span>}
+                      {templates
+                        .filter((t) => t.applies_to_docs.includes(d.doc_id))
+                        .map((t) => (
+                          <Link key={t.id} href={`/doi-chieu?mau=${t.id}`} className="no-print block">
+                            Xem Mẫu số {t.form_code} và đối chiếu ảnh tờ khai
+                          </Link>
+                        ))}
                       <SourceLine source={d.source} />
                     </td>
                     <td data-label="Hình thức">{d.original_or_copy}</td>
@@ -285,11 +304,18 @@ function Extras({ plan }: { plan: Plan }) {
 }
 
 export function PlanView({ plan, planId }: { plan: Plan; planId: string }) {
+  const [templates, setTemplates] = useState<TemplateLink[]>([]);
+  useEffect(() => {
+    fetch("/backend/templates")
+      .then((r) => (r.ok ? (r.json() as Promise<TemplateLink[]>) : []))
+      .then(setTemplates)
+      .catch(() => setTemplates([]));
+  }, []);
   const screens: { key: string; render: () => React.ReactNode; speak: string }[] = [
     { key: "overview", render: () => <Overview plan={plan} />, speak: overviewText(plan) },
     ...plan.procedures_required.map((p, i) => ({
       key: p.code,
-      render: () => <ProcedureSection plan={plan} p={p} index={i + 1} />,
+      render: () => <ProcedureSection plan={plan} p={p} index={i + 1} templates={templates} />,
       speak: procedureText(plan, p),
     })),
   ];

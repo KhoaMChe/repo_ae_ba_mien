@@ -1,0 +1,142 @@
+# Mẫu tờ khai Phiếu lý lịch tư pháp – Phụ lục Thông tư 101/2026/TT-BCA ngày 24/6/2026 (hiệu lực 01/7/2026).
+# Nội dung chép NGUYÊN VĂN từ bản PDF đăng trên bocongan.gov.vn (bản quét, nhóm đọc ngày 05.12.2026).
+# Ảnh trang mẫu: web/public/mau/ (xuất từ PDF gốc; văn bản QPPL không thuộc đối tượng bảo hộ quyền tác giả
+# theo Điều 15 Luật Sở hữu trí tuệ). PDF gốc không đưa vào repo (11 MB) – tải lại bằng
+# `python research/scripts/download_mau_chinh_thuc.py`.
+
+- id: TPL_LLTP_02_2026
+  name: "Tờ khai yêu cầu cấp Phiếu lý lịch tư pháp (cá nhân tự yêu cầu)"
+  form_code: "02/2026/LLTP"
+  title: "TỜ KHAI YÊU CẦU CẤP PHIẾU LÝ LỊCH TƯ PHÁP"
+  when_used_vi: "Dùng khi Ông/Bà tự yêu cầu cấp Phiếu lý lịch tư pháp cho chính mình."
+  applies_to_docs: [DLLTP_TO_KHAI]
+  procedure_codes: [LLTP]
+  effective_date: 2026-07-01
+  # Ngưỡng chất lượng ảnh. min_sharpness hiệu chỉnh trên bộ ảnh RIÊNG (data/.cache/doc_calib, seed 7, 32 ảnh,
+  # không trùng bộ kiểm thử): σ=2,0 → 430–490 (OCR đọc tốt), σ=2,5 → 190–210 (mờ rõ) ⇒ chọn 300.
+  # Đo trên ảnh thu về cạnh dài 800px (web/lib/ocr.ts downscale).
+  quality: {min_short_side_px: 900, min_sharpness: 300, max_glare_ratio: 0.02, min_brightness: 70, max_brightness: 245}
+  source: &tt101
+    type: van_ban
+    ref: "Mẫu số 02/2026/LLTP – Phụ lục Thông tư 101/2026/TT-BCA ngày 24/6/2026 của Bộ Công an"
+    url: "https://bocongan.gov.vn/media/bca-media/library-20260720152714-8ee277a0-427c-4377-afc8-795cfc0da9ca-thong-tu-101.pdf"
+    checked_date: 2026-12-05
+  pages:
+    - page: 1
+      image: "/mau/lltp-02-2026-trang-1.png"
+      markers: ["TỜ KHAI YÊU CẦU CẤP PHIẾU LÝ LỊCH TƯ PHÁP", "CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM", "Kính gửi"]
+    - page: 2
+      image: "/mau/lltp-02-2026-trang-2.png"
+      markers: ["Tôi xin cam đoan những lời khai trên là đúng sự thật", "Người khai"]
+  fields:
+    - {item: 1, label: "Họ và tên", page: 1}
+    - {item: 2, label: "Tên gọi khác (nếu có)", page: 1}
+    - {item: 3, label: "Giới tính", page: 1}
+    - {item: 4, label: "Ngày, tháng, năm sinh", page: 1}
+    - {item: 5, label: "Nơi đăng ký khai sinh", page: 1}
+    - {item: 6, label: "Quốc tịch", page: 1}
+    - {item: 7, label: "Dân tộc", page: 1}
+    - {item: 8, label: "Nơi thường trú", page: 1}
+    - {item: 9, label: "Nơi tạm trú", page: 1}
+    - {item: 10, label: "Nơi ở hiện nay", page: 1}
+    - {item: 11, label: "CCCD/ CC/ Chứng nhận căn cước/ Hộ chiếu", page: 1}
+    - {item: 12, label: "Họ tên cha", page: 1}
+    - {item: 13, label: "Họ tên mẹ", page: 1}
+    - {item: 14, label: "Họ tên vợ/chồng", page: 1}
+    - {item: 15, label: "Số điện thoại", page: 1}
+    - {item: 16, label: "Yêu cầu cấp Phiếu lý lịch tư pháp", page: 1}
+    - {item: 17, label: "Yêu cầu xác nhận về nội dung cấm đảm nhiệm chức vụ", page: 1}
+    - {item: 18, label: "Hình thức, phương thức nhận kết quả", page: 1}
+    - {item: 19, label: "Số lượng Phiếu lý lịch tư pháp yêu cầu cấp", page: 2}
+  fill_notes_vi:
+    - "Mục 1: ghi bằng chữ in hoa, đủ dấu."
+    - "Mục 8, 9, 10: ghi rõ nơi thường trú, tạm trú, nơi ở hiện nay; không xác định được nơi thường trú thì ghi nơi tạm trú, không xác định được cả hai thì ghi nơi ở hiện nay."
+    - "Mục 11: ghi rõ loại giấy tờ."
+    - "Mục 12, 13, 14: ghi rõ họ tên đầy đủ; không có thông tin thì ghi “//”."
+    - "Mục 18: nhận qua bưu chính thì ghi đủ địa chỉ và nộp phí dịch vụ bưu chính."
+    - "Kính gửi: ở cấp bộ ghi “Cục Hồ sơ nghiệp vụ, Bộ Công an”; ở cấp tỉnh ghi “Công an tỉnh …”."
+  exclude_markers: &exclude ["ĐIỆN TỬ TƯƠNG TÁC"]   # tiêu đề Mẫu 04, 05/2026/LLTP (tờ khai điện tử tương tác)
+  related_forms: &related   # Danh mục biểu mẫu – Phụ lục TT 101/2026/TT-BCA (trang 17 bản PDF), chép nguyên văn
+    - {form_code: "01/2026/LLTP", name: "Lý lịch tư pháp"}
+    - {form_code: "02/2026/LLTP", name: "Tờ khai yêu cầu cấp Phiếu lý lịch tư pháp (dùng cho cá nhân yêu cầu cấp Phiếu lý lịch tư pháp)"}
+    - {form_code: "03/2026/LLTP", name: "Tờ khai yêu cầu cấp Phiếu lý lịch tư pháp (dùng cho cá nhân yêu cầu cấp Phiếu lý lịch tư pháp cho cha, mẹ, vợ, chồng, con, người mà mình giám hộ hoặc ủy quyền cho người khác thực hiện thủ tục yêu cầu cấp Phiếu lý lịch tư pháp)"}
+    - {form_code: "04/2026/LLTP", name: "Tờ khai yêu cầu cấp Phiếu lý lịch tư pháp điện tử tương tác (dùng cho cá nhân yêu cầu cấp Phiếu lý lịch tư pháp)"}
+    - {form_code: "05/2026/LLTP", name: "Tờ khai yêu cầu cấp Phiếu lý lịch tư pháp điện tử tương tác (dùng cho cá nhân yêu cầu cấp Phiếu lý lịch tư pháp cho cha, mẹ, vợ, chồng, con, người mà mình giám hộ)"}
+    - {form_code: "06/2026/LLTP", name: "Phiếu lý lịch tư pháp số 1"}
+    - {form_code: "07/2026/LLTP", name: "Phiếu lý lịch tư pháp số 2"}
+    - {form_code: "08/2026/LLTP", name: "Quyết định hủy bỏ Phiếu lý lịch tư pháp đã cấp"}
+    - {form_code: "09/2026/LLTP", name: "Thông tin lý lịch tư pháp hiển thị trên Ứng dụng định danh quốc gia"}
+    - {form_code: "10/2026/LLTP", name: "Phiếu tiếp nhận hồ sơ và hẹn trả kết quả"}
+    - {form_code: "11/2026/LLTP", name: "Phiếu yêu cầu bổ sung thông tin, hoàn thiện hồ sơ"}
+    - {form_code: "12/2026/LLTP", name: "Phiếu từ chối tiếp nhận hồ sơ"}
+    - {form_code: "13/2026/LLTP", name: "Phiếu xin lỗi và đề nghị gia hạn thời gian giải quyết"}
+  obsolete_rules: &obsolete
+    - pattern: '/\s*tt\s*-?\s*lltp'
+      message_vi: "Đây là tờ khai theo mẫu cũ (ký hiệu “…/TT-LLTP”, ban hành theo Thông tư 13/2011/TT-BTP và các thông tư sửa đổi). Bộ mẫu này hết hiệu lực từ ngày 01/7/2026; Ông/Bà cần dùng mẫu mới ký hiệu “…/2026/LLTP”."
+      source:
+        type: van_ban
+        ref: "Khoản 2 Điều 22 Thông tư 101/2026/TT-BCA"
+        url: "https://bocongan.gov.vn/media/bca-media/library-20260720152714-8ee277a0-427c-4377-afc8-795cfc0da9ca-thong-tu-101.pdf"
+        checked_date: 2026-12-05
+
+- id: TPL_LLTP_03_2026
+  name: "Tờ khai yêu cầu cấp Phiếu lý lịch tư pháp (yêu cầu cho cha, mẹ, vợ, chồng, con, người được giám hộ hoặc ủy quyền người khác)"
+  form_code: "03/2026/LLTP"
+  title: "TỜ KHAI YÊU CẦU CẤP PHIẾU LÝ LỊCH TƯ PHÁP"
+  when_used_vi: "Dùng khi Ông/Bà yêu cầu cấp Phiếu cho cha, mẹ, vợ, chồng, con, người mình giám hộ, hoặc ủy quyền cho người khác làm thủ tục."
+  applies_to_docs: [DLLTP_TO_KHAI]
+  procedure_codes: [LLTP]
+  effective_date: 2026-07-01
+  # Ngưỡng chất lượng ảnh. min_sharpness hiệu chỉnh trên bộ ảnh RIÊNG (data/.cache/doc_calib, seed 7, 32 ảnh,
+  # không trùng bộ kiểm thử): σ=2,0 → 430–490 (OCR đọc tốt), σ=2,5 → 190–210 (mờ rõ) ⇒ chọn 300.
+  # Đo trên ảnh thu về cạnh dài 800px (web/lib/ocr.ts downscale).
+  quality: {min_short_side_px: 900, min_sharpness: 300, max_glare_ratio: 0.02, min_brightness: 70, max_brightness: 245}
+  source:
+    type: van_ban
+    ref: "Mẫu số 03/2026/LLTP – Phụ lục Thông tư 101/2026/TT-BCA ngày 24/6/2026 của Bộ Công an"
+    url: "https://bocongan.gov.vn/media/bca-media/library-20260720152714-8ee277a0-427c-4377-afc8-795cfc0da9ca-thong-tu-101.pdf"
+    checked_date: 2026-12-05
+  pages:
+    - page: 1
+      image: "/mau/lltp-03-2026-trang-1.png"
+      markers: ["TỜ KHAI YÊU CẦU CẤP PHIẾU LÝ LỊCH TƯ PHÁP", "CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM", "Kính gửi"]
+    - page: 2
+      image: "/mau/lltp-03-2026-trang-2.png"
+      markers: ["Tôi xin cam đoan những lời khai trên là đúng sự thật", "Người khai"]
+  fields:
+    - {item: 1, label: "Họ và tên", page: 1}
+    - {item: 2, label: "Ngày, tháng, năm sinh", page: 1}
+    - {item: 3, label: "CCCD/ CC/ Chứng nhận căn cước/ Hộ chiếu", page: 1}
+    - {item: 4, label: "Địa chỉ liên hệ", page: 1, unique: true}
+    - {item: 5, label: "Số điện thoại", page: 1}
+    - {item: 6, label: "Mối quan hệ với người được cấp Phiếu lý lịch tư pháp", page: 1, unique: true}
+    - {item: 7, label: "Văn bản ủy quyền ký ngày", page: 1, unique: true}
+    - {item: null, label: "Tôi khai Tờ khai này yêu cầu Cơ quan có thẩm quyền cấp Phiếu lý lịch tư pháp cấp Phiếu lý lịch tư pháp cho người có thông tin dưới đây", page: 1, unique: true}
+    - {item: 8, label: "Họ và tên", page: 1}
+    - {item: 9, label: "Tên gọi khác (nếu có)", page: 1}
+    - {item: 10, label: "Giới tính", page: 1}
+    - {item: 11, label: "Ngày, tháng, năm sinh", page: 1}
+    - {item: 12, label: "Nơi đăng ký khai sinh", page: 1}
+    - {item: 13, label: "Quốc tịch", page: 1}
+    - {item: 14, label: "Dân tộc", page: 1}
+    - {item: 15, label: "Nơi thường trú", page: 1}
+    - {item: 16, label: "Nơi tạm trú", page: 1}
+    - {item: 17, label: "Nơi ở hiện nay", page: 1}
+    - {item: 18, label: "CCCD/ CC/ Chứng nhận căn cước/ Hộ chiếu", page: 1}
+    - {item: 19, label: "Họ tên cha", page: 1}
+    - {item: 20, label: "Họ tên mẹ", page: 1}
+    - {item: 21, unique: true, label: "Họ tên vợ/chồng", page: 2}
+    - {item: 22, unique: true, label: "Yêu cầu cấp Phiếu lý lịch tư pháp", page: 2}
+    - {item: 23, unique: true, label: "Yêu cầu xác nhận về nội dung cấm đảm nhiệm chức vụ", page: 2}
+    - {item: 24, unique: true, label: "Hình thức, phương thức nhận kết quả", page: 2}
+    - {item: 25, label: "Số lượng Phiếu lý lịch tư pháp yêu cầu cấp", page: 2}
+  fill_notes_vi:
+    - "Mục 1, 8: ghi bằng chữ in hoa, đủ dấu."
+    - "Mục 3, 18: ghi rõ loại giấy tờ."
+    - "Mục 7: ghi rõ ngày, tháng, năm theo văn bản ủy quyền; không có văn bản ủy quyền thì bỏ trống."
+    - "Mục 15, 16, 17: ghi rõ nơi thường trú, tạm trú, nơi ở hiện nay theo thứ tự ưu tiên như mẫu 02."
+    - "Mục 19, 20, 21: ghi rõ họ tên đầy đủ; không có thông tin thì ghi “//”."
+    - "Mục 24: nhận qua bưu chính thì ghi đủ địa chỉ và nộp phí dịch vụ bưu chính."
+  obsolete_rules: *obsolete
+  exclude_markers: *exclude
+  related_forms: *related

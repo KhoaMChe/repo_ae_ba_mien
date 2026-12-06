@@ -26,6 +26,9 @@ Vì sao cần RQ1-B: `rq1.py` chỉ chọn 1 trong 6 mục đích nên mọi ph�
 không phân biệt được BM25 và tìm theo nghĩa. RQ1-B đo đúng bài toán của ô tìm kiếm Cổng: tìm 1 thủ tục trong
 hơn 12 nghìn thủ tục. Phần checklist của `rq1.py` (tỷ lệ bỏ sót / thừa giấy tờ) vẫn giữ nguyên.
 
+Kiểm thử độ ổn định tính năng đối chiếu giấy tờ (100 ảnh mô phỏng, OCR thật trên trình duyệt): `make bench-doc`
+→ `results/doc_bench_summary*.md`, lịch sử các lần chạy và lỗi đã sửa: **`results/doc_bench_lich_su.md`**.
+
 Phân tích lỗi: `error_analysis.md` (phần trên tự sinh, phần “Nhận xét của nhóm” viết tay).
 Nguồn, quyền sử dụng, chống rò rỉ: **`data_card.md`** – đọc trước khi trích số liệu.
 

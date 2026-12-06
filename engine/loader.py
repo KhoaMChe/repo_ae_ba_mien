@@ -16,6 +16,7 @@ import yaml
 
 from .schema import (
     ClarifyQuestion,
+    DocTemplate,
     FieldNote,
     Lexicon,
     Manifest,
@@ -36,6 +37,7 @@ class DataBundle:
     lexicon: Lexicon
     field_notes: dict[str, FieldNote]
     testcases: list[TestCase] = field(default_factory=list)
+    templates: dict[str, DocTemplate] = field(default_factory=dict)
     content_hash: str = ""
 
     @property
@@ -59,7 +61,7 @@ def iter_data_files(data_dir: Path) -> list[Path]:
                                    "lexicon.yaml", "field_notes.yaml")]
     return [p for p in root if p.exists()] + _yaml_files(data_dir / "procedures") + _yaml_files(
         data_dir / "testcases"
-    )
+    ) + _yaml_files(data_dir / "templates")
 
 
 def content_hash(data_dir: Path) -> str:
@@ -80,6 +82,7 @@ def load_raw(data_dir: Path) -> dict[str, Any]:
         "field_notes": _read_yaml(data_dir / "field_notes.yaml") or [],
         "procedures": {p.name: _read_yaml(p) for p in _yaml_files(data_dir / "procedures")},
         "testcases": {p.name: _read_yaml(p) or [] for p in _yaml_files(data_dir / "testcases")},
+        "templates": {p.name: _read_yaml(p) or [] for p in _yaml_files(data_dir / "templates")},
     }
 
 
@@ -94,6 +97,8 @@ def bundle_from_raw(raw: dict[str, Any], digest: str = "") -> DataBundle:
         lexicon=Lexicon.model_validate(raw["lexicon"]),
         field_notes={f.id: f for f in (FieldNote.model_validate(x) for x in raw["field_notes"])},
         testcases=testcases,
+        templates={t.id: t for items in raw.get("templates", {}).values()
+                   for t in (DocTemplate.model_validate(x) for x in items)},
         content_hash=digest,
     )
 
