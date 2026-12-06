@@ -166,13 +166,53 @@ erDiagram
     int fee_vnd
     list notes_include
   }
+  DocTemplate {
+    str id PK
+    str name
+    str form_code
+    str title
+    str when_used_vi
+    list applies_to_docs
+    list procedure_codes
+    date effective_date
+    list fill_notes_vi
+    bool needs_verification
+  }
+  TemplatePage {
+    int page
+    str image
+    list markers
+  }
+  TemplateField {
+    int item
+    str label
+    int page
+    bool unique
+  }
+  ObsoleteRule {
+    str pattern
+    str message_vi
+  }
+  ImageQuality {
+    int min_short_side_px
+    float min_sharpness
+    float max_glare_ratio
+    float min_brightness
+    float max_brightness
+  }
   ClarifyQuestion ||--o{ AnswerOption : "options"
   ClarifyQuestion ||--o| Source : "source"
   CounterStep ||--o| Source : "source"
+  DocTemplate ||--o{ ObsoleteRule : "obsolete_rules"
+  DocTemplate ||--o{ TemplateField : "fields"
+  DocTemplate ||--o{ TemplatePage : "pages"
+  DocTemplate ||--o| ImageQuality : "quality"
+  DocTemplate ||--o| Source : "source"
   Document ||--o| PhotoGuide : "photo_guide"
   Document ||--o| Source : "source"
   Fee ||--o| Source : "source"
   Note ||--o| Source : "source"
+  ObsoleteRule ||--o| Source : "source"
   PrepItem ||--o| Source : "source"
   Procedure ||--o{ OnlineModeObservation : "online_mode_observations"
   Procedure ||--o{ ProcedureVersion : "versions"

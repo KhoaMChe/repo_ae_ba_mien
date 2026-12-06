@@ -137,6 +137,28 @@ def validate(data_dir: Path) -> Report:
             if c not in bundle.procedures:
                 rep.errors.append(f"Ghi chú thực địa {fn.id}: thủ tục '{c}' không tồn tại")
 
+    import re as _re
+
+    for t in bundle.templates.values():
+        for d in t.applies_to_docs:
+            if d not in doc_ids:
+                rep.errors.append(f"Mẫu {t.id}: giấy tờ '{d}' không tồn tại")
+        for c in t.procedure_codes:
+            if c not in bundle.procedures:
+                rep.errors.append(f"Mẫu {t.id}: thủ tục '{c}' không tồn tại")
+        page_nos = {p.page for p in t.pages}
+        for f in t.fields:
+            if f.page not in page_nos:
+                rep.errors.append(f"Mẫu {t.id}: mục '{f.label}' ở trang {f.page} không có trong pages")
+        for o in t.obsolete_rules:
+            try:
+                _re.compile(o.pattern)
+            except _re.error as ex:
+                rep.errors.append(f"Mẫu {t.id}: regex lỗi '{o.pattern}' – {ex}")
+            if _re.search(o.pattern, t.form_code.lower()):
+                rep.errors.append(f"Mẫu {t.id}: quy tắc mẫu cũ khớp cả ký hiệu mẫu hiện hành {t.form_code}")
+        nv(t.needs_verification or t.source.needs_verification, f"Mẫu {t.id}")
+
     tc_ids: set[str] = set()
     for tc in bundle.testcases:
         if tc.id in tc_ids:

@@ -10,7 +10,14 @@ trên điện thoại. Trên Cổng DVC Quốc gia (kiểm tra 03.12.2026): gõ 
 ## Sản phẩm
 Nói mục đích bằng lời thường → trả lời tối đa 5 câu Có/Không → nhận **kế hoạch**: thủ tục cần làm và
 **không cần làm** (kèm căn cứ), checklist giấy tờ, các bước tại quầy (quét QR, đăng nhập VNeID, chụp
-gì), phí dự kiến, nguồn cho mọi dòng. Nút 🔊 Đọc to · 🖨 In phiếu A4 · 📤 Gửi cho con cháu.
+gì), phí dự kiến, nguồn cho mọi dòng. Nút Nghe đọc nội dung · In phiếu A4 · Gửi cho người thân.
+
+**Đối chiếu giấy tờ với mẫu chính thức** (`/doi-chieu`): người dùng chụp tờ khai, trình duyệt kiểm tra chất
+lượng ảnh (độ phân giải, độ nét, lóa, độ sáng), đọc chữ (tesseract.js) và so với mẫu ban hành kèm văn bản
+pháp luật – đúng mẫu chưa, có phải mẫu cũ đã hết hiệu lực không, đọc được đủ các mục in sẵn chưa. **Ảnh
+không rời khỏi thiết bị.** Chỉ đối chiếu hình thức, không kiểm tra nội dung kê khai, không xác nhận giấy tờ
+hợp lệ. Hiện có 2 mẫu đã đối chiếu văn bản gốc: Mẫu số 02/2026/LLTP và 03/2026/LLTP (Thông tư
+101/2026/TT-BCA).
 
 ## Kiến trúc (chi tiết: [docs/architecture.md](docs/architecture.md))
 - **AI chỉ dùng để hiểu câu hỏi** (synonyms → BM25 → embedding e5 → LLM tùy chọn, đầu ra đã validate).
@@ -66,6 +73,9 @@ Dữ liệu seed do AI soạn nháp **phải được duyệt chéo** với văn
 - Mã TTHC của Phiếu LLTP (3.000333) và Xác nhận cư trú (1.010041) đọc trên Cổng 03.12.2026; `qr_url` mới có cho
   2.000815 và 2.000884 tại Phường Đông Hòa (quét từ mã QR tại quầy) – phường khác cần quét/ghi thêm.
 - Không nộp hồ sơ thay, không đăng nhập hộ, không lưu số căn cước hay ảnh giấy tờ.
+- Đối chiếu mẫu mới có 2 tờ khai LLTP. Các mẫu khác (tờ khai trích lục hộ tịch, CT01/CT07, giấy khai sinh,
+  căn cước, bằng tốt nghiệp) chưa tải được văn bản gốc tự động (vbpl.vn không trả nội dung) – nhóm cần tải tay
+  rồi nhập vào `data/templates/`. Lần đầu dùng cần mạng để tải bộ nhận dạng chữ tiếng Việt (~10–20 MB).
 
 > Thông tin để tham khảo, cập nhật ngày 03/12/2026; quy định có thể khác theo nơi nộp – vui lòng xác
 > nhận với cơ quan tiếp nhận.

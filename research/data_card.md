@@ -10,6 +10,7 @@
 | `data/testcases/testcases.yaml` | Phụ lục C tài liệu tổng quan + 23 tình huống bổ sung | 04.12.2026 | Viết tay từ văn bản; **chờ duyệt chéo** (`reviewed_by`) | Tự tạo |
 | `research/data/components_labels.csv` | 22 dòng “thành phần hồ sơ” của 2.000635 | – | **Chưa có** – nhóm nhập nguyên văn rồi 2 người gán nhãn độc lập | Công khai |
 | `research/data/llm_baseline.csv` | Câu trả lời của chatbot AI phổ thông | – | **Chưa có** – nhóm hỏi + chấm tay | Ghi rõ tên chatbot, ngày |
+| `data/templates/lltp.yaml` + `web/public/mau/*.png` | Thông tư 101/2026/TT-BCA (Phụ lục biểu mẫu LLTP), PDF trên bocongan.gov.vn | 05.12.2026 | `research/scripts/download_mau_chinh_thuc.py`; nhóm đọc bản quét, chép nguyên văn | Văn bản QPPL – không thuộc đối tượng bảo hộ quyền tác giả (Điều 15 Luật SHTT) |
 | Kho 12.361 thủ tục (RQ1-B, RQ3-B) | HuggingFace `HungBB/egov-bot-data`, file `toan_bo_du_lieu_final.json` (bên thứ ba thu thập từ Cổng DVC cũ) | 03.12.2026 | `research/scripts/download_hf_egov.py` → `data/.cache/` (**không commit**) | **Không ghi giấy phép** → chỉ phân tích, không phát hành lại; **hỏi thầy trước khi đưa vào hồ sơ** |
 | `research/data/rq1b_gold.csv` | 18 bản ghi của kho trên ứng với 5 thủ tục gói xin việc (mọi biến thể địa phương), khớp theo tên | 03.12.2026 | Lọc theo tên thủ tục chính thức, nhóm rà tay | Chỉ chứa tên + URL nguồn công khai |
 | `research/data/rq1b_queries.csv` | 32 câu theo thủ tục + 4 câu theo mục đích, gán mã thủ tục | 03.12.2026 | Nhóm tự viết (khác người viết `queries.csv`) | Tự tạo |

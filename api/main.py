@@ -211,6 +211,20 @@ def procedure(code: str) -> dict[str, Any]:
                          "approved_by": v.approved_by, "changelog": v.changelog} for v in p.versions]}
 
 
+@app.get("/templates")
+def templates() -> list[dict[str, Any]]:
+    """Mẫu giấy tờ chính thức để đối chiếu ảnh. Ảnh người dùng KHÔNG gửi về máy chủ – đối chiếu chạy trên trình duyệt."""
+    return [t.model_dump(mode="json") for t in bundle().templates.values()]
+
+
+@app.get("/templates/{template_id}")
+def template(template_id: str) -> dict[str, Any]:
+    t = bundle().templates.get(template_id)
+    if t is None:
+        raise HTTPException(404, "Không có mẫu này")
+    return t.model_dump(mode="json")
+
+
 @app.get("/eval/run")
 def eval_run() -> dict[str, Any]:
     return run_all(bundle())

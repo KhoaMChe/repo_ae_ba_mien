@@ -16,6 +16,7 @@ export const viewport: Viewport = { width: "device-width", initialScale: 1, them
 const NAV = [
   { href: "/", label: "Trang chủ" },
   { href: "/tro-ly", label: "Tra cứu" },
+  { href: "/doi-chieu", label: "Đối chiếu" },
   { href: "/huong-dan", label: "Hướng dẫn" },
 ];
 

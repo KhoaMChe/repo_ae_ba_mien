@@ -11,3 +11,12 @@ web/test-results/
 web/playwright-report/
 .env
 .env.local
+
+# LaTeX
+docs/bao_cao/*.aux
+docs/bao_cao/*.log
+docs/bao_cao/*.fls
+docs/bao_cao/*.fdb_latexmk
+docs/bao_cao/*.out
+docs/bao_cao/*.xdv
+web/tsconfig.tsbuildinfo

@@ -24,6 +24,9 @@ versions:
       - ref: "Luật Lý lịch tư pháp 2009, sửa đổi bởi Luật 107/2025/QH15 (hiệu lực 01/7/2026)"
         needs_verification: true
         note: "Nguồn tham khảo: lsvn.vn, vov.vn, luatvietnam.vn"
+      - ref: "Thông tư 101/2026/TT-BCA ngày 24/6/2026 (trình tự, thủ tục cấp Phiếu LLTP và biểu mẫu LLTP; hiệu lực 01/7/2026; thay Thông tư 13/2011/TT-BTP)"
+        url: "https://bocongan.gov.vn/media/bca-media/library-20260720152714-8ee277a0-427c-4377-afc8-795cfc0da9ca-thong-tu-101.pdf"
+        note: "Nhóm đọc bản PDF gốc ngày 05.12.2026: Phụ lục, Điều 22."
     processing_time: "5 ngày làm việc (trường hợp phải xác minh: không quá 15 ngày)"
     processing_time_note: "[CẦN XÁC MINH với văn bản gốc]"
     fees:
@@ -34,12 +37,12 @@ versions:
         needs_verification: true
     documents:
       - id: DLLTP_TO_KHAI
-        name: "Tờ khai yêu cầu cấp Phiếu LLTP (điền trên VNeID hoặc Cổng DVC)"
+        name: "Tờ khai yêu cầu cấp Phiếu lý lịch tư pháp – Mẫu số 02/2026/LLTP (tự yêu cầu) hoặc 03/2026/LLTP (yêu cầu cho người thân, ủy quyền); nộp trực tuyến thì điền trên VNeID/Cổng DVC"
         kind: nop
         originals: 1
         copies: 0
-        source: {type: van_ban, ref: "Luật Lý lịch tư pháp (sửa đổi 2025)", checked_date: 2026-12-03, needs_verification: true}
-        needs_verification: true
+        note_vi: "Không dùng tờ khai mẫu cũ ký hiệu “…/TT-LLTP” (hết hiệu lực từ 01/7/2026)."
+        source: {type: van_ban, ref: "Mẫu số 02/2026/LLTP, 03/2026/LLTP – Phụ lục Thông tư 101/2026/TT-BCA", url: "https://bocongan.gov.vn/media/bca-media/library-20260720152714-8ee277a0-427c-4377-afc8-795cfc0da9ca-thong-tu-101.pdf", checked_date: 2026-12-05}
       - id: DLLTP_GTTT
         name: "Tài khoản VNeID mức 2 (nộp trực tuyến) hoặc căn cước (nộp trực tiếp)"
         kind: xuat_trinh

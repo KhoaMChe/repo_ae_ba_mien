@@ -7,3 +7,4 @@ matplotlib==3.11.2
 # Tùy chọn – baseline embedding (kéo theo torch, ~1GB model khi chạy lần đầu):
 # sentence-transformers
 # pyvi   # tách từ cho bkai-foundation-models/vietnamese-bi-encoder
+pymupdf==2.2   # đọc PDF văn bản gốc, sinh ảnh kiểm thử đối chiếu giấy tờ
