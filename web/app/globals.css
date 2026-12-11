@@ -50,6 +50,21 @@ a:hover { @apply text-brand-dark; }
   .tag-stop { @apply border-stop bg-stop-soft text-stop-ink; }
   .tag-warn { @apply border-warn bg-warn-soft text-warn-ink; }
   .tag-brand { @apply border-brand bg-brand-soft text-brand-dark; }
+
+  /* Khối thu gọn: chi tiết phụ, mở khi cần (giữ màn hình gọn, một việc mỗi màn hình). */
+  .disclosure { @apply border-t border-line; }
+  .disclosure > summary {
+    @apply flex min-h-tap cursor-pointer list-none items-center justify-between gap-3 px-4 py-3 font-semibold text-brand;
+  }
+  .disclosure > summary::-webkit-details-marker { display: none; }
+  .disclosure > summary::after { content: "+"; @apply text-xl leading-none; }
+  .disclosure[open] > summary::after { content: "–"; }
+  .disclosure > .disclosure-body { @apply px-4 pb-4; }
+
+  .choice {
+    @apply flex min-h-tap w-full items-center justify-between gap-3 rounded border border-line bg-white px-4 py-3
+      text-left text-lg hover:border-brand hover:bg-brand-soft disabled:cursor-wait disabled:opacity-60;
+  }
 }
 
 /* Bảng xếp dọc trên điện thoại: mỗi hàng thành một khối, ô hiện nhãn cột từ data-label. */

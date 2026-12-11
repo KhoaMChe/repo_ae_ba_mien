@@ -21,7 +21,7 @@ const ITEMS: [string, string][] = [
   ],
   [
     "Đối chiếu giấy tờ hoạt động thế nào?",
-    "Ông/Bà chụp tờ khai đã chuẩn bị. Hệ thống kiểm tra ảnh có rõ không, rồi so với mẫu do cơ quan nhà nước ban hành: đúng mẫu chưa, có phải mẫu cũ đã hết hiệu lực không, đọc được đủ các mục in sẵn chưa. Ảnh được xử lý ngay trên điện thoại hoặc máy tính của Ông/Bà, không gửi đi và không lưu lại. Hệ thống không kiểm tra nội dung kê khai và không xác nhận giấy tờ hợp lệ.",
+    "Ông/Bà chọn giấy tờ, chụp đủ các trang (có thể thêm nhiều ảnh) rồi bấm Kiểm tra. Hệ thống so với mẫu do cơ quan nhà nước ban hành: đúng mẫu chưa, có phải mẫu cũ đã hết hiệu lực không, đủ trang chưa; sau đó chỉ ra mục bắt buộc còn bỏ trống, mục sai định dạng (ngày tháng, số giấy tờ, chữ in hoa…) hoặc điền nhầm ô. Ảnh được xử lý ngay trên điện thoại hoặc máy tính của Ông/Bà, không gửi đi và không lưu lại. Hệ thống không xác minh thông tin kê khai đúng sự thật và không xác nhận giấy tờ hợp lệ; chữ viết tay có thể chưa đọc được.",
   ],
   [
     "Người lớn tuổi sử dụng thế nào?",

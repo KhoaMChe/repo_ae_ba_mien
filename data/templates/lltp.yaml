@@ -24,9 +24,11 @@
   pages:
     - page: 1
       image: "/mau/lltp-02-2026-trang-1.png"
+      content_vi: "Kính gửi, mục 1 đến 18"
       markers: ["TỜ KHAI YÊU CẦU CẤP PHIẾU LÝ LỊCH TƯ PHÁP", "CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM", "Kính gửi"]
     - page: 2
       image: "/mau/lltp-02-2026-trang-2.png"
+      content_vi: "Mục 19, lời cam đoan, chữ ký người khai"
       markers: ["Tôi xin cam đoan những lời khai trên là đúng sự thật", "Người khai"]
   fields:
     - {item: 1, label: "Họ và tên", page: 1}
@@ -55,6 +57,43 @@
     - "Mục 12, 13, 14: ghi rõ họ tên đầy đủ; không có thông tin thì ghi “//”."
     - "Mục 18: nhận qua bưu chính thì ghi đủ địa chỉ và nộp phí dịch vụ bưu chính."
     - "Kính gửi: ở cấp bộ ghi “Cục Hồ sơ nghiệp vụ, Bộ Công an”; ở cấp tỉnh ghi “Công an tỉnh …”."
+  # Các ô cần điền – nhãn neo chép nguyên văn từ mẫu; yêu cầu điền lấy từ phần "Ghi chú" in trên mẫu.
+  entries:
+    - {id: kinh_gui, anchor: "Kính gửi", kind: text, hint_vi: "Cấp bộ ghi “Cục Hồ sơ nghiệp vụ, Bộ Công an”; cấp tỉnh ghi “Công an tỉnh …” (chú thích 1 trên mẫu)."}
+    - {id: ho_ten, item: 1, anchor: "Họ và tên", kind: name_upper, hint_vi: "Ghi bằng chữ in hoa, đủ dấu (ghi chú (1))."}
+    - {id: ten_khac, item: 2, anchor: "Tên gọi khác (nếu có)", required: false}
+    - {id: gioi_tinh, item: 3, anchor: "Giới tính", kind: gender}
+    - {id: ngay_sinh, item: 4, anchor: "Ngày, tháng, năm sinh", kind: date}
+    - {id: noi_dk_ks, item: 5, anchor: "Nơi đăng ký khai sinh", kind: address}
+    - {id: quoc_tich, item: 6, anchor: "Quốc tịch"}
+    - {id: dan_toc, item: 7, anchor: "Dân tộc"}
+    - {id: thuong_tru, item: 8, anchor: "Nơi thường trú", kind: address, required: false, group: noi_o, hint_vi: "Mục 8, 9, 10: không xác định được nơi thường trú thì ghi nơi tạm trú; không xác định được cả hai thì ghi nơi ở hiện nay (ghi chú (8), (9), (10))."}
+    - {id: tam_tru, item: 9, anchor: "Nơi tạm trú", kind: address, required: false, group: noi_o}
+    - {id: noi_o, item: 10, anchor: "Nơi ở hiện nay", kind: address, required: false, group: noi_o}
+    - {id: loai_giay_to, item: 11, anchor: "CCCD/ CC/ Chứng nhận căn cước/ Hộ chiếu", need_doc_type: true, hint_vi: "Ghi rõ loại giấy tờ (ghi chú (11))."}
+    - {id: so_giay_to, anchor: "Số", kind: id_number}
+    - {id: ngay_cap, anchor: "Cấp ngày", kind: date, printed: ["tháng", "năm"]}
+    - {id: noi_cap, anchor: "Nơi cấp"}
+    - {id: cha, item: 12, anchor: "Họ tên cha", kind: person_name, allow_slash: true, hint_vi: "Ghi rõ họ tên đầy đủ; không có thông tin thì ghi “//” (ghi chú (12), (13), (14))."}
+    - {id: me, item: 13, anchor: "Họ tên mẹ", kind: person_name, allow_slash: true, hint_vi: "Ghi rõ họ tên đầy đủ; không có thông tin thì ghi “//”."}
+    - {id: vo_chong, item: 14, anchor: "Họ tên vợ/chồng", kind: person_name, allow_slash: true, hint_vi: "Chưa kết hôn hoặc không có thông tin thì ghi “//”."}
+    - {id: dien_thoai, item: 15, anchor: "Số điện thoại", kind: phone, required: false}
+    - {id: email, anchor: "E-mail", kind: email, required: false}
+    - {id: yeu_cau_phieu, item: 16, anchor: "Yêu cầu cấp Phiếu lý lịch tư pháp", kind: choice, hint_vi: "Đánh dấu một ô: Số 1 hoặc Số 2."}
+    - {id: cam_dam_nhiem, item: 17, anchor: "Yêu cầu xác nhận về nội dung cấm đảm nhiệm chức vụ", kind: choice, required: false, hint_vi: "Chỉ đánh dấu Có/Không khi yêu cầu Phiếu số 1."}
+    - {id: nhan_ket_qua, item: 18, anchor: "Hình thức, phương thức nhận kết quả", kind: choice, hint_vi: "Đánh dấu một hình thức; nhận qua bưu chính thì ghi đủ địa chỉ nhận kết quả (ghi chú (18))."}
+    - {id: dia_chi_nhan, anchor: "Địa chỉ nhận kết quả", kind: address, required: false}
+    - {id: so_luong, item: 19, page: 2, anchor: "Số lượng Phiếu lý lịch tư pháp yêu cầu cấp", kind: number, printed: ["phiếu"]}
+  self_check_vi:
+    - "Đã đánh dấu đúng ô ở mục 16 (Phiếu số 1 hoặc số 2), mục 18 (hình thức nhận kết quả)."
+    - "Đã ghi địa điểm, ngày tháng năm khai và ký, ghi rõ họ tên ở mục “Người khai” (trang 2)."
+  portal_links: &lltp_portal
+    - code: "3.000333"
+      name: "Cấp Phiếu Lý lịch tư pháp cho công dân Việt Nam, người nước ngoài đang cư trú tại Việt Nam, người Việt Nam đang cư trú ở nước ngoài"
+      url: "https://vpcp.dichvucong.gov.vn/p/home/dvc-tthc-thu-tuc-hanh-chinh-chi-tiet.html?ma_thu_tuc=3.000333"
+      checked_date: 2026-12-11
+      needs_verification: true
+      note: "Đường dẫn dựng theo mẫu trang chi tiết thủ tục của Cổng (tham số ma_thu_tuc); nhóm cần bấm thử trên trình duyệt."
   exclude_markers: &exclude ["ĐIỆN TỬ TƯƠNG TÁC"]   # tiêu đề Mẫu 04, 05/2026/LLTP (tờ khai điện tử tương tác)
   related_forms: &related   # Danh mục biểu mẫu – Phụ lục TT 101/2026/TT-BCA (trang 17 bản PDF), chép nguyên văn
     - {form_code: "01/2026/LLTP", name: "Lý lịch tư pháp"}
@@ -71,7 +110,8 @@
     - {form_code: "12/2026/LLTP", name: "Phiếu từ chối tiếp nhận hồ sơ"}
     - {form_code: "13/2026/LLTP", name: "Phiếu xin lỗi và đề nghị gia hạn thời gian giải quyết"}
   obsolete_rules: &obsolete
-    - pattern: '/\s*tt\s*-?\s*lltp'
+    # Chịu lỗi OCR: "/" đọc thành "-" hoặc mất, "LLTP" đọc thành "LITP"/"L1TP" (sau khi bỏ dấu, ký tự khác chữ/số → khoảng trắng).
+    - pattern: '(^|[\s/])tt\s*[l1i]{2}\s*tp'
       message_vi: "Đây là tờ khai theo mẫu cũ (ký hiệu “…/TT-LLTP”, ban hành theo Thông tư 13/2011/TT-BTP và các thông tư sửa đổi). Bộ mẫu này hết hiệu lực từ ngày 01/7/2026; Ông/Bà cần dùng mẫu mới ký hiệu “…/2026/LLTP”."
       source:
         type: van_ban
@@ -99,9 +139,11 @@
   pages:
     - page: 1
       image: "/mau/lltp-03-2026-trang-1.png"
+      content_vi: "Kính gửi, mục 1 đến 20"
       markers: ["TỜ KHAI YÊU CẦU CẤP PHIẾU LÝ LỊCH TƯ PHÁP", "CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM", "Kính gửi"]
     - page: 2
       image: "/mau/lltp-03-2026-trang-2.png"
+      content_vi: "Mục 21 đến 25, lời cam đoan, chữ ký người khai"
       markers: ["Tôi xin cam đoan những lời khai trên là đúng sự thật", "Người khai"]
   fields:
     - {item: 1, label: "Họ và tên", page: 1}
@@ -137,6 +179,46 @@
     - "Mục 15, 16, 17: ghi rõ nơi thường trú, tạm trú, nơi ở hiện nay theo thứ tự ưu tiên như mẫu 02."
     - "Mục 19, 20, 21: ghi rõ họ tên đầy đủ; không có thông tin thì ghi “//”."
     - "Mục 24: nhận qua bưu chính thì ghi đủ địa chỉ và nộp phí dịch vụ bưu chính."
+  entries:
+    - {id: kinh_gui, anchor: "Kính gửi", kind: text, hint_vi: "Cấp bộ ghi “Cục Hồ sơ nghiệp vụ, Bộ Công an”; cấp tỉnh ghi “Công an tỉnh …” (chú thích 1 trên mẫu)."}
+    - {id: yc_ho_ten, item: 1, anchor: "Họ và tên", kind: name_upper, hint_vi: "Người yêu cầu – ghi bằng chữ in hoa, đủ dấu (ghi chú (1))."}
+    - {id: yc_ngay_sinh, item: 2, anchor: "Ngày, tháng, năm sinh", kind: date}
+    - {id: yc_loai_giay_to, item: 3, anchor: "CCCD/ CC/ Chứng nhận căn cước/ Hộ chiếu", need_doc_type: true, hint_vi: "Ghi rõ loại giấy tờ (ghi chú (3))."}
+    - {id: yc_so_giay_to, anchor: "Số", kind: id_number}
+    - {id: yc_ngay_cap, anchor: "Cấp ngày", kind: date, printed: ["tháng", "năm"]}
+    - {id: yc_noi_cap, anchor: "Nơi cấp"}
+    - {id: yc_dia_chi, item: 4, anchor: "Địa chỉ liên hệ", kind: address}
+    - {id: yc_dien_thoai, item: 5, anchor: "Số điện thoại", kind: phone, required: false}
+    - {id: yc_email, anchor: "E-mail", kind: email, required: false}
+    - {id: quan_he, item: 6, anchor: "Mối quan hệ với người được cấp Phiếu lý lịch tư pháp", required: false, hint_vi: "Ghi quan hệ (cha, mẹ, vợ, chồng, con, người được giám hộ) nếu yêu cầu cho người thân."}
+    - {id: uy_quyen, item: 7, anchor: "Văn bản ủy quyền ký ngày", kind: date, required: false, printed: ["tháng", "năm"], hint_vi: "Ghi ngày, tháng, năm theo văn bản ủy quyền; không có văn bản ủy quyền thì bỏ trống (ghi chú (7))."}
+    - {id: ho_ten, item: 8, anchor: "Họ và tên", kind: name_upper, hint_vi: "Người được cấp Phiếu – ghi bằng chữ in hoa, đủ dấu (ghi chú (8))."}
+    - {id: ten_khac, item: 9, anchor: "Tên gọi khác (nếu có)", required: false}
+    - {id: gioi_tinh, item: 10, anchor: "Giới tính", kind: gender}
+    - {id: ngay_sinh, item: 11, anchor: "Ngày, tháng, năm sinh", kind: date}
+    - {id: noi_dk_ks, item: 12, anchor: "Nơi đăng ký khai sinh", kind: address}
+    - {id: quoc_tich, item: 13, anchor: "Quốc tịch"}
+    - {id: dan_toc, item: 14, anchor: "Dân tộc"}
+    - {id: thuong_tru, item: 15, anchor: "Nơi thường trú", kind: address, required: false, group: noi_o, hint_vi: "Mục 15, 16, 17: không xác định được nơi thường trú thì ghi nơi tạm trú; không xác định được cả hai thì ghi nơi ở hiện nay."}
+    - {id: tam_tru, item: 16, anchor: "Nơi tạm trú", kind: address, required: false, group: noi_o}
+    - {id: noi_o, item: 17, anchor: "Nơi ở hiện nay", kind: address, required: false, group: noi_o}
+    - {id: loai_giay_to, item: 18, anchor: "CCCD/ CC/ Chứng nhận căn cước/ Hộ chiếu", need_doc_type: true, hint_vi: "Ghi rõ loại giấy tờ (ghi chú (18))."}
+    - {id: so_giay_to, anchor: "Số", kind: id_number}
+    - {id: ngay_cap, anchor: "Cấp ngày", kind: date, printed: ["tháng", "năm"]}
+    - {id: noi_cap, anchor: "Nơi cấp"}
+    - {id: cha, item: 19, anchor: "Họ tên cha", kind: person_name, allow_slash: true, hint_vi: "Ghi rõ họ tên đầy đủ; không có thông tin thì ghi “//” (ghi chú (19), (20), (21))."}
+    - {id: me, item: 20, anchor: "Họ tên mẹ", kind: person_name, allow_slash: true, hint_vi: "Ghi rõ họ tên đầy đủ; không có thông tin thì ghi “//”."}
+    - {id: vo_chong, item: 21, page: 2, anchor: "Họ tên vợ/chồng", kind: person_name, allow_slash: true, hint_vi: "Chưa kết hôn hoặc không có thông tin thì ghi “//”."}
+    - {id: yeu_cau_phieu, item: 22, page: 2, anchor: "Yêu cầu cấp Phiếu lý lịch tư pháp", kind: choice, hint_vi: "Đánh dấu một ô: Số 1 hoặc Số 2."}
+    - {id: cam_dam_nhiem, item: 23, page: 2, anchor: "Yêu cầu xác nhận về nội dung cấm đảm nhiệm chức vụ", kind: choice, required: false, hint_vi: "Chỉ đánh dấu Có/Không khi yêu cầu Phiếu số 1."}
+    - {id: nhan_ket_qua, item: 24, page: 2, anchor: "Hình thức, phương thức nhận kết quả", kind: choice, hint_vi: "Đánh dấu một hình thức; nhận qua bưu chính thì ghi đủ địa chỉ nhận kết quả (ghi chú (24))."}
+    - {id: dia_chi_nhan, page: 2, anchor: "Địa chỉ nhận kết quả", kind: address, required: false}
+    - {id: so_luong, item: 25, page: 2, anchor: "Số lượng Phiếu lý lịch tư pháp yêu cầu cấp", kind: number, printed: ["phiếu"]}
+  self_check_vi:
+    - "Đã đánh dấu đúng ô ở mục 22 (Phiếu số 1 hoặc số 2), mục 24 (hình thức nhận kết quả)."
+    - "Ủy quyền cho người khác làm thủ tục: kèm văn bản ủy quyền (mục 7)."
+    - "Đã ghi địa điểm, ngày tháng năm khai và ký, ghi rõ họ tên ở mục “Người khai” (trang 2)."
+  portal_links: *lltp_portal
   obsolete_rules: *obsolete
   exclude_markers: *exclude
   related_forms: *related

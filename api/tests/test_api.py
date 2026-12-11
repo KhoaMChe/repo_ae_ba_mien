@@ -89,3 +89,23 @@ def test_templates_endpoint():
     assert t["title"] == "TỜ KHAI YÊU CẦU CẤP PHIẾU LÝ LỊCH TƯ PHÁP"
     assert len(t["fields"]) == 19 and t["source"]["ref"]
     assert client.get("/templates/khong-co").status_code == 404
+
+
+def test_templates_five_documents_with_fill_entries_and_portal_links():
+    ts = {t["id"]: t for t in client.get("/templates").json()}
+    assert len(ts) == 5
+    auto = [t for t in ts.values() if t["auto_check"]]
+    assert {t["id"] for t in auto} == {"TPL_LLTP_02_2026", "TPL_LLTP_03_2026", "TPL_GKSK_03_2026"}
+    for t in auto:
+        assert t["entries"], t["id"]
+        assert all(e["page"] in {p["page"] for p in t["pages"]} for e in t["entries"])
+    # Giấy chưa có văn bản gốc: không đối chiếu tự động, bắt buộc có đường dẫn vpcp để tự đối chiếu.
+    for t in ts.values():
+        if not t["auto_check"]:
+            assert not t["fields"] and t["portal_links"]
+        for link in t["portal_links"]:
+            assert link["url"] == (
+                "https://vpcp.dichvucong.gov.vn/p/home/dvc-tthc-thu-tuc-hanh-chinh-chi-tiet.html?ma_thu_tuc=" + link["code"]
+            )
+    assert ts["TPL_LLTP_02_2026"]["portal_links"][0]["code"] == "3.000333"
+    assert ts["TPL_HT_TRICH_LUC"]["portal_links"][0]["code"] == "2.000635"

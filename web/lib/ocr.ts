@@ -6,6 +6,8 @@
  * duyệt lưu đệm). Thư viện được nạp động để không làm chậm các trang khác.
  */
 
+import { removeLeaders } from "./leaders";
+
 export interface PreparedImage {
   canvas: HTMLCanvasElement;
   originalWidth: number;
@@ -48,6 +50,45 @@ export async function recognize(canvas: HTMLCanvasElement, onProgress?: (p: numb
   try {
     const { data } = await worker.recognize(canvas);
     return data.text;
+  } finally {
+    await worker.terminate();
+  }
+}
+
+/** Bản sao ảnh đã xóa dòng chấm dẫn – giúp OCR không đọc chấm thành chữ rác, không nuốt dòng nhãn. */
+export function withoutLeaders(src: HTMLCanvasElement): HTMLCanvasElement {
+  const c = document.createElement("canvas");
+  c.width = src.width;
+  c.height = src.height;
+  const ctx = c.getContext("2d", { willReadFrequently: true })!;
+  ctx.drawImage(src, 0, 0);
+  const img = ctx.getImageData(0, 0, c.width, c.height);
+  removeLeaders(img.data, c.width, c.height);
+  ctx.putImageData(img, 0, 0);
+  return c;
+}
+
+/** Đọc lần lượt nhiều ảnh bằng MỘT bộ nhận dạng (tải dữ liệu ngôn ngữ một lần). */
+export async function recognizeMany(
+  canvases: HTMLCanvasElement[],
+  onProgress?: (index: number, p: number) => void,
+): Promise<string[]> {
+  const { createWorker } = await import("tesseract.js");
+  let current = 0;
+  const worker = await createWorker("vie", 1, {
+    logger: (m: { status: string; progress: number }) => {
+      if (m.status === "recognizing text") onProgress?.(current, m.progress);
+    },
+  });
+  try {
+    const out: string[] = [];
+    for (let i = 0; i < canvases.length; i++) {
+      current = i;
+      onProgress?.(i, 0);
+      const { data } = await worker.recognize(withoutLeaders(canvases[i]!));
+      out.push(data.text);
+    }
+    return out;
   } finally {
     await worker.terminate();
   }

@@ -20,3 +20,4 @@ docs/bao_cao/*.fdb_latexmk
 docs/bao_cao/*.out
 docs/bao_cao/*.xdv
 web/tsconfig.tsbuildinfo
+*.traineddata

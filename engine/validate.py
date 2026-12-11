@@ -157,6 +157,30 @@ def validate(data_dir: Path) -> Report:
                 rep.errors.append(f"Mẫu {t.id}: regex lỗi '{o.pattern}' – {ex}")
             if _re.search(o.pattern, t.form_code.lower()):
                 rep.errors.append(f"Mẫu {t.id}: quy tắc mẫu cũ khớp cả ký hiệu mẫu hiện hành {t.form_code}")
+        entry_ids: set[str] = set()
+        groups: dict[str, int] = {}
+        for e in t.entries:
+            if e.id in entry_ids:
+                rep.errors.append(f"Mẫu {t.id}: ô '{e.id}' trùng id")
+            entry_ids.add(e.id)
+            if e.page not in page_nos:
+                rep.errors.append(f"Mẫu {t.id}: ô '{e.id}' ở trang {e.page} không có trong pages")
+            if e.group:
+                groups[e.group] = groups.get(e.group, 0) + 1
+                if e.required:
+                    rep.errors.append(f"Mẫu {t.id}: ô '{e.id}' thuộc nhóm '{e.group}' thì required phải là false")
+        for g, n in groups.items():
+            if n < 2:
+                rep.errors.append(f"Mẫu {t.id}: nhóm ô '{g}' chỉ có {n} ô")
+        if not t.auto_check and not t.portal_links:
+            rep.errors.append(f"Mẫu {t.id}: chưa đối chiếu tự động thì phải có đường dẫn Cổng để người dùng tự đối chiếu")
+        for link in t.portal_links:
+            if not link.url.startswith("https://vpcp.dichvucong.gov.vn/") or link.code not in link.url:
+                rep.errors.append(f"Mẫu {t.id}: đường dẫn Cổng '{link.url}' không đúng mẫu vpcp / mã {link.code}")
+            owners = [p for p in bundle.procedures.values() if p.official_code == link.code]
+            if t.procedure_codes and not any(p.code in t.procedure_codes for p in owners):
+                rep.errors.append(f"Mẫu {t.id}: mã {link.code} không phải mã thủ tục của {t.procedure_codes}")
+            nv(link.needs_verification, f"Mẫu {t.id} – đường dẫn {link.code}")
         nv(t.needs_verification or t.source.needs_verification, f"Mẫu {t.id}")
 
     tc_ids: set[str] = set()
