@@ -22,9 +22,12 @@ A4 / Gửi cho con cháu. Câu lưu ý bắt buộc cuối mọi kết quả (l�
 - Chạy được không cần LLM (synonyms + BM25 + embedding tùy chọn).
 - Mọi item đầu ra có `source`. Item không có nguồn → test fail.
 - Không lưu dữ liệu cá nhân; không nộp hộ; không scrape trang cần đăng nhập.
-- Ảnh giấy tờ người dùng chụp CHỈ xử lý trên trình duyệt (`web/lib/docCheck.ts`, `web/lib/ocr.ts`), không
-  gửi về API, không lưu. Đối chiếu chỉ là hình thức so với mẫu trong `data/templates/` (nguyên văn văn bản
-  gốc); không kết luận giấy tờ "hợp lệ".
+- Ảnh giấy tờ người dùng chụp CHỈ xử lý trên trình duyệt (`web/lib/docCheck.ts`, `fillCheck.ts`, `docReport.ts`,
+  `ocr.ts`), không gửi về API, không lưu. Một giấy tờ = nhiều ảnh (nhiều trang/mặt), OCR xong mới kết luận.
+  Chỉ kiểm tra HÌNH THỨC so với mẫu trong `data/templates/` (nguyên văn văn bản gốc): đúng mẫu, đủ trang, ô bắt
+  buộc đã điền, đúng định dạng (ngày, số giấy tờ, in hoa…), điền nhầm ô. Yêu cầu điền chỉ lấy từ ghi chú in trên
+  mẫu (`entries`). Không xác minh nội dung đúng sự thật, không kết luận giấy tờ "hợp lệ". Mẫu chưa có văn bản gốc
+  → `auto_check: false`, chỉ hiện đường dẫn vpcp.dichvucong.gov.vn để tự đối chiếu, KHÔNG chép nhãn từ trang thứ cấp.
 
 ## 4. Stack
 `/data` YAML · `/engine` Python ≥3.11 thuần · `/api` FastAPI · `/web` Next.js 14 + TS + Tailwind
@@ -53,3 +56,7 @@ A4 / Gửi cho con cháu. Câu lưu ý bắt buộc cuối mọi kết quả (l�
    trích lục 8.000đ/bản theo TT 281/2016/TT-BTC – đều để `needs_verification` vì có thể đã sửa.
 8. LLTP, CT07: giữ id nội bộ `LLTP`, `CT07`; `official_code` đã điền theo Cổng (03.12.2026): LLTP = 3.000333,
    CT07 = 1.010041. `qr_url` chỉ có cho 2.000815, 2.000884 tại Phường Đông Hòa.
+9. **5 giấy tờ đối chiếu ảnh** (`data/templates/`): Tờ khai LLTP Mẫu 02, 03/2026/LLTP (TT 101/2026/TT-BCA);
+   Giấy khám sức khỏe Mẫu số 03 PL XXIV (TT 25/2026/TT-BYT, số hiệu đọc từ tên tệp – `needs_verification`);
+   Tờ khai cấp bản sao trích lục hộ tịch (TT 04/2024/TT-BTP) và CT01 (TT 116/2026/TT-BCA) CHƯA có văn bản gốc →
+   `auto_check: false`. Đường dẫn vpcp dựng theo `?ma_thu_tuc=<mã>` – nhóm cần bấm thử (`needs_verification`).

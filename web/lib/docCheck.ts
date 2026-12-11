@@ -2,7 +2,8 @@
  * Đối chiếu ảnh giấy tờ với mẫu chính thức – chạy hoàn toàn trên trình duyệt.
  *
  * Phạm vi: đối chiếu HÌNH THỨC (đúng mẫu, đúng phiên bản, đọc được các mục in sẵn, ảnh đạt chất lượng).
- * Không đọc/kiểm tra nội dung người dùng kê khai, không xác nhận giấy tờ hợp lệ.
+ * Phần kiểm tra ô đã điền (bỏ trống, sai định dạng, điền nhầm ô) ở `fillCheck.ts`.
+ * Không xác minh nội dung kê khai đúng sự thật, không xác nhận giấy tờ hợp lệ.
  * Các hàm ở đây là hàm thuần, kiểm thử được bằng văn bản giả lập kết quả OCR.
  */
 
@@ -17,6 +18,37 @@ export interface TemplatePage {
   page: number;
   image: string;
   markers: string[];
+  required: boolean;
+  content_vi: string;
+}
+
+export type EntryKind =
+  | "text" | "name_upper" | "person_name" | "date" | "id_number" | "phone" | "email" | "address" | "number"
+  | "gender" | "choice";
+
+export interface FillEntry {
+  id: string;
+  item: number | null;
+  anchor: string;
+  page: number;
+  kind: EntryKind;
+  required: boolean;
+  allow_slash: boolean;
+  group: string | null;
+  printed: string[];
+  need_doc_type: boolean;
+  min_age: number | null;
+  filled_by: "nguoi_khai" | "co_so";
+  hint_vi: string;
+}
+
+export interface PortalLink {
+  code: string;
+  name: string;
+  url: string;
+  checked_date: string;
+  needs_verification: boolean;
+  note: string | null;
 }
 
 export interface DocTemplate {
@@ -29,8 +61,15 @@ export interface DocTemplate {
   procedure_codes: string[];
   effective_date: string;
   source: { type: string; ref: string; url: string | null; checked_date: string; needs_verification: boolean };
+  auto_check: boolean;
+  code_printed: boolean;
   pages: TemplatePage[];
   fields: TemplateField[];
+  entries: FillEntry[];
+  self_check_vi: string[];
+  portal_links: PortalLink[];
+  note_vi: string | null;
+  needs_verification: boolean;
   obsolete_rules: { pattern: string; message_vi: string; source: { ref: string; url: string | null } }[];
   exclude_markers: string[];
   related_forms: { form_code: string; name: string }[];
@@ -49,6 +88,7 @@ export interface DocTemplate {
 /** Chữ thường, bỏ dấu, đ→d, mọi ký tự không phải chữ/số thành khoảng trắng. */
 export function fold(text: string): string {
   return text
+    .replace(/[⁄∕／]/g, "/") // OCR hay đọc "/" thành dấu gạch phân số "⁄"
     .normalize("NFD")
     .replace(/[\u0300-\u036f]/g, "")
     .replace(/đ/g, "d")
@@ -59,12 +99,12 @@ export function fold(text: string): string {
     .trim();
 }
 
-function tokens(text: string): string[] {
+export function tokens(text: string): string[] {
   return fold(text).replace(/\//g, " ").split(" ").filter(Boolean);
 }
 
 /** Khoảng cách sửa ≤ 1 (chịu lỗi OCR nhẹ) với từ ≥ 4 ký tự; từ ngắn phải khớp đúng. */
-function tokenEq(a: string, b: string): boolean {
+export function tokenEq(a: string, b: string): boolean {
   if (a === b) return true;
   if (a.length < 4 || b.length < 4 || Math.abs(a.length - b.length) > 1) return false;
   let i = 0;
@@ -126,7 +166,7 @@ export function codesClose(a: string, b: string): boolean {
   return true;
 }
 
-const FORM_CODE = /mau so\s*([0-9o]{1,2})\s*\/\s*([0-9]{4})\s*\/\s*(tt\s*-?\s*)?([a-z]+)/;
+const FORM_CODE = /mau so\s*([0-9o]{1,2})\s*[/\s]\s*([0-9]{4})\s*[/\s]\s*(tt\s+)?([a-z]{3,})/;
 
 /** Ký hiệu mẫu in trên giấy, ví dụ "02/2026/LLTP", hoặc null nếu không đọc được. */
 export function detectFormCode(ocrText: string): string | null {
@@ -281,7 +321,9 @@ export function matchTemplate(ocrText: string, expected: DocTemplate, candidates
   const base = {
     expected,
     note_vi:
-      code === null
+      code === null && !expected.code_printed
+        ? null
+        : code === null
         ? `Không đọc được ký hiệu mẫu. Ông/Bà kiểm tra góc trên bên phải tờ khai có ghi “Mẫu số ${expected.form_code}”.`
         : misread
           ? `Ký hiệu mẫu đọc được là “${code}”, gần với ký hiệu hợp lệ; có thể do ảnh chưa rõ. Ông/Bà kiểm tra lại góc trên bên phải tờ khai.`
@@ -383,6 +425,14 @@ export function matchTemplate(ocrText: string, expected: DocTemplate, candidates
     detected: expected,
     message_vi: `Khớp Mẫu số ${expected.form_code}, trang ${mine.page}: đọc được ${mine.found}/${mine.fields.length} mục in sẵn.`,
   };
+}
+
+/** Các trang của mẫu có dấu hiệu nhận dạng trên ảnh (giấy in 2 mặt / A3 có thể chứa nhiều trang). */
+export function pagesOnImage(ocrText: string, t: DocTemplate): number[] {
+  const textTokens = tokens(ocrText);
+  return t.pages
+    .filter((p) => p.markers.reduce((a, m) => a + phraseScore(textTokens, m), 0) / Math.max(p.markers.length, 1) >= PAGE_RECOGNISED)
+    .map((p) => p.page);
 }
 
 // ------------------------------------------------------- chất lượng ảnh ----

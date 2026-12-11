@@ -28,6 +28,8 @@ hơn 12 nghìn thủ tục. Phần checklist của `rq1.py` (tỷ lệ bỏ sót
 
 Kiểm thử độ ổn định tính năng đối chiếu giấy tờ (100 ảnh mô phỏng, OCR thật trên trình duyệt): `make bench-doc`
 → `results/doc_bench_summary*.md`, lịch sử các lần chạy và lỗi đã sửa: **`results/doc_bench_lich_su.md`**.
+Kiểm tra nội dung điền (tờ khai đã điền, nhiều trang, lỗi cài sẵn: bỏ trống, sai định dạng, nhầm ô): `make bench-fill`
+→ **`results/fill_bench_summary.md`**.
 
 Phân tích lỗi: `error_analysis.md` (phần trên tự sinh, phần “Nhận xét của nhóm” viết tay).
 Nguồn, quyền sử dụng, chống rò rỉ: **`data_card.md`** – đọc trước khi trích số liệu.

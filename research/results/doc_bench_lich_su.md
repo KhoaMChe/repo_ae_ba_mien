@@ -20,3 +20,20 @@ Hạn chế còn lại:
   Hướng sửa: tự cắt vùng giấy trước khi OCR.
 - 1 ảnh tốt bị gắn cờ “lóa” nhầm (A12, bộ giữ lại) khi giấy bị chiếu sáng mạnh đều.
 - Ca “mẫu cũ” là giả lập (sửa ký hiệu trên mẫu mới) – chưa có bản gốc mẫu cũ.
+
+## Lần chạy 11.12.2026 – xóa chấm dẫn trước OCR, kiểm tra nội dung điền, nhiều ảnh/giấy tờ
+
+Thay đổi: (1) `web/lib/leaders.ts` xóa dòng chấm dẫn/kẻ ngang trước khi OCR (tesseract đọc chấm dẫn thành chữ rác
+"nnnennen sen nen" và nuốt mất dòng nhãn, vd mục 13 "Họ tên mẹ"); (2) chuẩn hóa "⁄" (gạch phân số) thành "/";
+(3) quy tắc mẫu cũ chịu lỗi OCR "TT-LITP", "03⁄2013-TT-LLTP"; (4) giao diện nhận nhiều ảnh cho một giấy tờ.
+
+| Bộ | Trước | Sau |
+|---|---|---|
+| Bộ chính (50 ảnh) | 50/50 | 50/50 |
+| Bộ giữ lại (50 ảnh) | 49/50 | **50/50** |
+| Báo nhầm “Đúng mẫu” (cả 2 bộ) | 0/44 | 0/44 |
+
+Lỗi phát hiện giữa chừng: lần chạy đầu sau khi thêm bước xóa chấm dẫn, bộ giữ lại có **2 ca mẫu cũ bị báo nhầm
+“Đúng mẫu”** (E01, E03) do OCR đọc "/" thành "⁄" và "LLTP" thành "LITP" → đã sửa (2), (3) và thêm kiểm thử hồi quy.
+
+Bộ mới: kiểm tra nội dung điền – `fill_bench_summary.md` (18/18 ca, 111/111 ô, 0/35 ô lỗi bị cho qua).

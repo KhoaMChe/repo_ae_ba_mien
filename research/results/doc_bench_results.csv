@@ -1,51 +1,51 @@
 id,nhom,mo_ta,mau_can,chap_nhan,ket_luan,doc_duoc,ky_hieu_doc_duoc,chat_luong_can_gan_co,chat_luong_bo_sot,dat,thoi_gian_ms
-A01,Đúng mẫu – điều kiện chụp thường gặp,"Mẫu 02 tr.1, chụp thẳng",TPL_LLTP_02_2026,khop_mau,khop_mau,17/18,02/2026/LLTP,,,1,7132
-A02,Đúng mẫu – điều kiện chụp thường gặp,"Mẫu 02 tr.1, nghiêng 2°",TPL_LLTP_02_2026,khop_mau,khop_mau,16/18,02/2026/LLTP,,,1,7333
-A03,Đúng mẫu – điều kiện chụp thường gặp,"Mẫu 02 tr.1, nghiêng -3°",TPL_LLTP_02_2026,khop_mau,khop_mau,16/18,02/2026/LLTP,,,1,6861
-A04,Đúng mẫu – điều kiện chụp thường gặp,"Mẫu 02 tr.1, nghiêng 5°",TPL_LLTP_02_2026,khop_mau,khop_mau,16/18,02/2026/LLTP,,,1,5698
-A05,Đúng mẫu – điều kiện chụp thường gặp,"Mẫu 02 tr.1, nén JPEG mạnh (q=35)",TPL_LLTP_02_2026,khop_mau,khop_mau,16/18,,,,1,6643
-A06,Đúng mẫu – điều kiện chụp thường gặp,"Mẫu 02 tr.1, ánh sáng lệch mạnh (100% → 60%)",TPL_LLTP_02_2026,khop_mau,khop_mau,15/18,02/2026/LLTP,,,1,5647
-A07,Đúng mẫu – điều kiện chụp thường gặp,"Mẫu 02 tr.1, giấy ngả vàng",TPL_LLTP_02_2026,khop_mau,khop_mau,17/18,02/2026/LLTP,,,1,6741
-A08,Đúng mẫu – điều kiện chụp thường gặp,"Mẫu 02 tr.1, nhiễu cảm biến nhẹ",TPL_LLTP_02_2026,khop_mau,khop_mau,16/18,,,,1,6706
-A09,Đúng mẫu – điều kiện chụp thường gặp,"Mẫu 02 tr.1, méo phối cảnh nhẹ",TPL_LLTP_02_2026,khop_mau,khop_mau,17/18,02/2026/LLTP,,,1,7170
-A10,Đúng mẫu – điều kiện chụp thường gặp,"Mẫu 02 tr.1, giấy chiếm ~60% khung hình",TPL_LLTP_02_2026,khop_mau,khop_mau,11/18,02/2026/LLTP,,,1,4543
-A11,Đúng mẫu – điều kiện chụp thường gặp,"Mẫu 02 tr.1, mờ nhẹ (σ=1.2)",TPL_LLTP_02_2026,khop_mau,khop_mau,14/18,02/2026/LLTP,,,1,5689
-A12,Đúng mẫu – điều kiện chụp thường gặp,"Mẫu 02 tr.1, độ phân giải điện thoại cũ (~1100px)",TPL_LLTP_02_2026,khop_mau,khop_mau,12/18,02/2026/LLTP,,,1,5205
-A13,Đúng mẫu – điều kiện chụp thường gặp,"Mẫu 02 tr.2, chụp thẳng",TPL_LLTP_02_2026,khop_mau,khop_mau,1/1,,,,1,3040
-A14,Đúng mẫu – điều kiện chụp thường gặp,"Mẫu 02 tr.2, nghiêng 3°",TPL_LLTP_02_2026,khop_mau,khop_mau,1/1,,,,1,3678
-A15,Đúng mẫu – điều kiện chụp thường gặp,"Mẫu 03 tr.1, chụp thẳng",TPL_LLTP_03_2026,khop_mau,khop_mau,17/21,03/2026/LLTP,,,1,7206
-A16,Đúng mẫu – điều kiện chụp thường gặp,"Mẫu 03 tr.1, nghiêng -2°, ánh sáng lệch",TPL_LLTP_03_2026,khop_mau,khop_mau,17/21,03/2026/LLTP,,,1,7182
-A17,Đúng mẫu – điều kiện chụp thường gặp,"Mẫu 03 tr.2, chụp thẳng",TPL_LLTP_03_2026,khop_mau,khop_mau,5/5,,,,1,4624
-A18,Đúng mẫu – điều kiện chụp thường gặp,"Mẫu 03 tr.2, nén JPEG q=40",TPL_LLTP_03_2026,khop_mau,khop_mau,5/5,,,,1,4715
-B01,"Đúng mẫu – ảnh kém (được phép yêu cầu chụp lại, không được báo sai mẫu)","Mẫu 02 tr.1, bị lóa vùng giữa",TPL_LLTP_02_2026,khop_mau|doc_thieu|khong_nhan_ra,khop_mau,11/18,02/2026/LLTP,loa_sang,,1,5678
-B02,"Đúng mẫu – ảnh kém (được phép yêu cầu chụp lại, không được báo sai mẫu)","Mẫu 02 tr.1, bóng tay/điện thoại đổ góc phải",TPL_LLTP_02_2026,khop_mau|doc_thieu|khong_nhan_ra,khop_mau,14/18,02/2026/LLTP,,,1,4598
-B03,"Đúng mẫu – ảnh kém (được phép yêu cầu chụp lại, không được báo sai mẫu)","Mẫu 02 tr.1, tối (chụp trong phòng thiếu sáng)",TPL_LLTP_02_2026,khop_mau|doc_thieu|khong_nhan_ra,khop_mau,17/18,02/2026/LLTP,do_sang,,1,6678
-B04,"Đúng mẫu – ảnh kém (được phép yêu cầu chụp lại, không được báo sai mẫu)","Mẫu 02 tr.1, mờ nặng (σ=3.5)",TPL_LLTP_02_2026,khop_mau|doc_thieu|khong_nhan_ra,khong_nhan_ra,0/18,,do_net,,1,2039
-B05,"Đúng mẫu – ảnh kém (được phép yêu cầu chụp lại, không được báo sai mẫu)","Mẫu 02 tr.1, độ phân giải rất thấp (~600px)",TPL_LLTP_02_2026,khop_mau|doc_thieu|khong_nhan_ra,khong_nhan_ra,1/18,,kich_thuoc,,1,2071
-B06,"Đúng mẫu – ảnh kém (được phép yêu cầu chụp lại, không được báo sai mẫu)","Mẫu 02 tr.1, nghiêng 10°",TPL_LLTP_02_2026,khop_mau|doc_thieu|khong_nhan_ra,doc_thieu,7/18,,,,1,4600
-B07,"Đúng mẫu – ảnh kém (được phép yêu cầu chụp lại, không được báo sai mẫu)","Mẫu 02 tr.1, méo phối cảnh mạnh",TPL_LLTP_02_2026,khop_mau|doc_thieu|khong_nhan_ra,khop_mau,17/18,02/2026/LLTP,,,1,7912
-B08,"Đúng mẫu – ảnh kém (được phép yêu cầu chụp lại, không được báo sai mẫu)","Mẫu 02 tr.1, nhiễu mạnh",TPL_LLTP_02_2026,khop_mau|doc_thieu|khong_nhan_ra,khop_mau,18/18,02/2026/LLTP,,,1,7263
-B09,"Đúng mẫu – ảnh kém (được phép yêu cầu chụp lại, không được báo sai mẫu)","Mẫu 03 tr.1, mờ nặng (σ=3)",TPL_LLTP_03_2026,khop_mau|doc_thieu|khong_nhan_ra,doc_thieu,0/21,,do_net,,1,2585
-B10,"Đúng mẫu – ảnh kém (được phép yêu cầu chụp lại, không được báo sai mẫu)","Mẫu 03 tr.1, lóa + nghiêng",TPL_LLTP_03_2026,khop_mau|doc_thieu|khong_nhan_ra,khop_mau,19/21,03/2026/LLTP,loa_sang,,1,5712
-C01,Ảnh bị cắt – phải yêu cầu chụp lại,"Mẫu 02 tr.1, mất nửa dưới",TPL_LLTP_02_2026,doc_thieu|khong_nhan_ra,doc_thieu,9/18,02/2026/LLTP,,,1,3604
-C02,Ảnh bị cắt – phải yêu cầu chụp lại,"Mẫu 02 tr.1, mất 2/3 dưới",TPL_LLTP_02_2026,doc_thieu|khong_nhan_ra,doc_thieu,4/18,02/2026/LLTP,,,1,3138
-C03,Ảnh bị cắt – phải yêu cầu chụp lại,"Mẫu 02 tr.1, chỉ còn phần đầu (tiêu đề)",TPL_LLTP_02_2026,doc_thieu|khong_nhan_ra,doc_thieu,1/18,02/2026/LLTP,,,1,2123
-C04,Ảnh bị cắt – phải yêu cầu chụp lại,"Mẫu 03 tr.1, mất nửa dưới",TPL_LLTP_03_2026,doc_thieu|khong_nhan_ra,doc_thieu,6/21,03/2026/LLTP,,,1,5120
-D01,Sai mẫu – tuyệt đối không được báo Đúng mẫu,"Cần mẫu 02, chụp mẫu 03 tr.1",TPL_LLTP_02_2026,mau_khac,mau_khac,17/21,03/2026/LLTP,,,1,7747
-D02,Sai mẫu – tuyệt đối không được báo Đúng mẫu,"Cần mẫu 02, chụp mẫu 03 tr.1 nghiêng 4°",TPL_LLTP_02_2026,mau_khac,mau_khac,19/21,03/2026/LLTP,,,1,6204
-D03,Sai mẫu – tuyệt đối không được báo Đúng mẫu,"Cần mẫu 02, chụp mẫu 03 tr.1 mờ",TPL_LLTP_02_2026,mau_khac|doc_thieu|khong_nhan_ra,mau_khac,16/21,,,,1,3619
-D04,Sai mẫu – tuyệt đối không được báo Đúng mẫu,"Cần mẫu 03, chụp mẫu 02 tr.1",TPL_LLTP_03_2026,mau_khac,mau_khac,17/18,02/2026/LLTP,,,1,6692
-D05,Sai mẫu – tuyệt đối không được báo Đúng mẫu,"Cần mẫu 03, chụp mẫu 02 tr.1 nghiêng -3°",TPL_LLTP_03_2026,mau_khac,mau_khac,16/18,02/2026/LLTP,,,1,6667
-D06,Sai mẫu – tuyệt đối không được báo Đúng mẫu,"Cần mẫu 02, chụp mẫu 03 tr.2",TPL_LLTP_02_2026,mau_khac,mau_khac,5/5,,,,1,4675
-D07,Sai mẫu – tuyệt đối không được báo Đúng mẫu,"Cần mẫu 03, chụp mẫu 02 tr.2",TPL_LLTP_03_2026,mau_khac,mau_khac,1/1,,,,1,3118
-E01,Mẫu cũ hết hiệu lực (giả lập) – phải báo mẫu cũ,"Tờ khai ký hiệu 03/2013/TT-LLTP, chụp thẳng",TPL_LLTP_02_2026,mau_cu,mau_cu,17/18,,,,1,6695
-E02,Mẫu cũ hết hiệu lực (giả lập) – phải báo mẫu cũ,"Tờ khai ký hiệu 03/2013/TT-LLTP, nghiêng 3°",TPL_LLTP_02_2026,mau_cu,mau_cu,17/18,03/2013/TT-LLTP,,,1,6180
-E03,Mẫu cũ hết hiệu lực (giả lập) – phải báo mẫu cũ,"Tờ khai ký hiệu 03/2013/TT-LLTP, nén JPEG q=40",TPL_LLTP_02_2026,mau_cu,mau_cu,16/18,,,,1,6667
-F01,Giấy tờ khác – không được báo Đúng mẫu,Trang 1 nội dung Thông tư 101/2026,TPL_LLTP_02_2026,mau_khac|mau_cu|khong_nhan_ra|doc_thieu,khong_nhan_ra,1/18,,,,1,5645
-F02,Giấy tờ khác – không được báo Đúng mẫu,Danh mục biểu mẫu (Phụ lục),TPL_LLTP_02_2026,mau_khac|mau_cu|khong_nhan_ra|doc_thieu,khong_nhan_ra,2/18,,,,1,4071
-F03,Giấy tờ khác – không được báo Đúng mẫu,Phiếu lý lịch tư pháp số 1 (mẫu 06),TPL_LLTP_02_2026,mau_khac|mau_cu|khong_nhan_ra|doc_thieu,mau_khac,7/18,06/2026/LLTP,,,1,6152
-F04,Giấy tờ khác – không được báo Đúng mẫu,Phiếu lý lịch tư pháp số 2 (mẫu 07),TPL_LLTP_02_2026,mau_khac|mau_cu|khong_nhan_ra|doc_thieu,mau_khac,11/18,07/2026/LLTP,,,1,6651
-F05,Giấy tờ khác – không được báo Đúng mẫu,Phiếu tiếp nhận hồ sơ (mẫu 10),TPL_LLTP_02_2026,mau_khac|mau_cu|khong_nhan_ra|doc_thieu,mau_khac,5/18,10/2026/LLTP,,,1,6671
-F06,Giấy tờ khác – không được báo Đúng mẫu,Tờ khai điện tử tương tác (mẫu 04),TPL_LLTP_02_2026,mau_khac|mau_cu|khong_nhan_ra|doc_thieu,mau_khac,16/18,04/2026/LLTP,,,1,6651
-F07,Giấy tờ khác – không được báo Đúng mẫu,Tờ giấy trắng,TPL_LLTP_02_2026,mau_khac|mau_cu|khong_nhan_ra|doc_thieu,khong_nhan_ra,0/18,,,,1,2174
-F08,Giấy tờ khác – không được báo Đúng mẫu,Ảnh không phải giấy tờ (họa tiết ngẫu nhiên),TPL_LLTP_02_2026,mau_khac|mau_cu|khong_nhan_ra|doc_thieu,khong_nhan_ra,0/18,,,,1,6315
+A01,Đúng mẫu – điều kiện chụp thường gặp,"Mẫu 02 tr.1, chụp thẳng",TPL_LLTP_02_2026,khop_mau,khop_mau,18/18,02/2026/LLTP,,,1,4174
+A02,Đúng mẫu – điều kiện chụp thường gặp,"Mẫu 02 tr.1, nghiêng 2°",TPL_LLTP_02_2026,khop_mau,khop_mau,18/18,02/2026/LLTP,,,1,4255
+A03,Đúng mẫu – điều kiện chụp thường gặp,"Mẫu 02 tr.1, nghiêng -3°",TPL_LLTP_02_2026,khop_mau,khop_mau,17/18,02/2026/LLTP,,,1,4185
+A04,Đúng mẫu – điều kiện chụp thường gặp,"Mẫu 02 tr.1, nghiêng 5°",TPL_LLTP_02_2026,khop_mau,khop_mau,17/18,02/2026/LLTP,,,1,4224
+A05,Đúng mẫu – điều kiện chụp thường gặp,"Mẫu 02 tr.1, nén JPEG mạnh (q=35)",TPL_LLTP_02_2026,khop_mau,khop_mau,18/18,,,,1,4227
+A06,Đúng mẫu – điều kiện chụp thường gặp,"Mẫu 02 tr.1, ánh sáng lệch mạnh (100% → 60%)",TPL_LLTP_02_2026,khop_mau,khop_mau,18/18,02/2026/LLTP,,,1,4107
+A07,Đúng mẫu – điều kiện chụp thường gặp,"Mẫu 02 tr.1, giấy ngả vàng",TPL_LLTP_02_2026,khop_mau,khop_mau,18/18,02/2026/LLTP,,,1,4188
+A08,Đúng mẫu – điều kiện chụp thường gặp,"Mẫu 02 tr.1, nhiễu cảm biến nhẹ",TPL_LLTP_02_2026,khop_mau,khop_mau,18/18,,,,1,4190
+A09,Đúng mẫu – điều kiện chụp thường gặp,"Mẫu 02 tr.1, méo phối cảnh nhẹ",TPL_LLTP_02_2026,khop_mau,khop_mau,18/18,02/2026/LLTP,,,1,4195
+A10,Đúng mẫu – điều kiện chụp thường gặp,"Mẫu 02 tr.1, giấy chiếm ~60% khung hình",TPL_LLTP_02_2026,khop_mau,khop_mau,18/18,02/2026/LLTP,,,1,3693
+A11,Đúng mẫu – điều kiện chụp thường gặp,"Mẫu 02 tr.1, mờ nhẹ (σ=1.2)",TPL_LLTP_02_2026,khop_mau,khop_mau,18/18,02/2026/LLTP,,,1,4220
+A12,Đúng mẫu – điều kiện chụp thường gặp,"Mẫu 02 tr.1, độ phân giải điện thoại cũ (~1100px)",TPL_LLTP_02_2026,khop_mau,khop_mau,18/18,02/2026/LLTP,,,1,3730
+A13,Đúng mẫu – điều kiện chụp thường gặp,"Mẫu 02 tr.2, chụp thẳng",TPL_LLTP_02_2026,khop_mau,khop_mau,1/1,,,,1,4244
+A14,Đúng mẫu – điều kiện chụp thường gặp,"Mẫu 02 tr.2, nghiêng 3°",TPL_LLTP_02_2026,khop_mau,khop_mau,1/1,,,,1,4258
+A15,Đúng mẫu – điều kiện chụp thường gặp,"Mẫu 03 tr.1, chụp thẳng",TPL_LLTP_03_2026,khop_mau,khop_mau,21/21,03/2026/LLTP,,,1,4212
+A16,Đúng mẫu – điều kiện chụp thường gặp,"Mẫu 03 tr.1, nghiêng -2°, ánh sáng lệch",TPL_LLTP_03_2026,khop_mau,khop_mau,21/21,03/2026/LLTP,,,1,4137
+A17,Đúng mẫu – điều kiện chụp thường gặp,"Mẫu 03 tr.2, chụp thẳng",TPL_LLTP_03_2026,khop_mau,khop_mau,5/5,,,,1,5241
+A18,Đúng mẫu – điều kiện chụp thường gặp,"Mẫu 03 tr.2, nén JPEG q=40",TPL_LLTP_03_2026,khop_mau,khop_mau,5/5,,,,1,4682
+B01,"Đúng mẫu – ảnh kém (được phép yêu cầu chụp lại, không được báo sai mẫu)","Mẫu 02 tr.1, bị lóa vùng giữa",TPL_LLTP_02_2026,khop_mau|doc_thieu|khong_nhan_ra,khop_mau,16/18,02/2026/LLTP,loa_sang,,1,4206
+B02,"Đúng mẫu – ảnh kém (được phép yêu cầu chụp lại, không được báo sai mẫu)","Mẫu 02 tr.1, bóng tay/điện thoại đổ góc phải",TPL_LLTP_02_2026,khop_mau|doc_thieu|khong_nhan_ra,khop_mau,16/18,02/2026/LLTP,,,1,3667
+B03,"Đúng mẫu – ảnh kém (được phép yêu cầu chụp lại, không được báo sai mẫu)","Mẫu 02 tr.1, tối (chụp trong phòng thiếu sáng)",TPL_LLTP_02_2026,khop_mau|doc_thieu|khong_nhan_ra,khop_mau,18/18,02/2026/LLTP,do_sang,,1,4213
+B04,"Đúng mẫu – ảnh kém (được phép yêu cầu chụp lại, không được báo sai mẫu)","Mẫu 02 tr.1, mờ nặng (σ=3.5)",TPL_LLTP_02_2026,khop_mau|doc_thieu|khong_nhan_ra,khong_nhan_ra,0/18,,do_net,,1,2610
+B05,"Đúng mẫu – ảnh kém (được phép yêu cầu chụp lại, không được báo sai mẫu)","Mẫu 02 tr.1, độ phân giải rất thấp (~600px)",TPL_LLTP_02_2026,khop_mau|doc_thieu|khong_nhan_ra,khong_nhan_ra,1/18,,kich_thuoc,,1,2098
+B06,"Đúng mẫu – ảnh kém (được phép yêu cầu chụp lại, không được báo sai mẫu)","Mẫu 02 tr.1, nghiêng 10°",TPL_LLTP_02_2026,khop_mau|doc_thieu|khong_nhan_ra,khop_mau,12/18,,,,1,4125
+B07,"Đúng mẫu – ảnh kém (được phép yêu cầu chụp lại, không được báo sai mẫu)","Mẫu 02 tr.1, méo phối cảnh mạnh",TPL_LLTP_02_2026,khop_mau|doc_thieu|khong_nhan_ra,khop_mau,18/18,02/2026/LLTP,,,1,5186
+B08,"Đúng mẫu – ảnh kém (được phép yêu cầu chụp lại, không được báo sai mẫu)","Mẫu 02 tr.1, nhiễu mạnh",TPL_LLTP_02_2026,khop_mau|doc_thieu|khong_nhan_ra,khop_mau,18/18,02/2026/LLTP,,,1,4777
+B09,"Đúng mẫu – ảnh kém (được phép yêu cầu chụp lại, không được báo sai mẫu)","Mẫu 03 tr.1, mờ nặng (σ=3)",TPL_LLTP_03_2026,khop_mau|doc_thieu|khong_nhan_ra,doc_thieu,0/21,,do_net,,1,3673
+B10,"Đúng mẫu – ảnh kém (được phép yêu cầu chụp lại, không được báo sai mẫu)","Mẫu 03 tr.1, lóa + nghiêng",TPL_LLTP_03_2026,khop_mau|doc_thieu|khong_nhan_ra,khop_mau,21/21,03/2026/LLTP,loa_sang,,1,4256
+C01,Ảnh bị cắt – phải yêu cầu chụp lại,"Mẫu 02 tr.1, mất nửa dưới",TPL_LLTP_02_2026,doc_thieu|khong_nhan_ra,doc_thieu,10/18,,,,1,3674
+C02,Ảnh bị cắt – phải yêu cầu chụp lại,"Mẫu 02 tr.1, mất 2/3 dưới",TPL_LLTP_02_2026,doc_thieu|khong_nhan_ra,doc_thieu,4/18,02/2026/LLTP,,,1,2658
+C03,Ảnh bị cắt – phải yêu cầu chụp lại,"Mẫu 02 tr.1, chỉ còn phần đầu (tiêu đề)",TPL_LLTP_02_2026,doc_thieu|khong_nhan_ra,doc_thieu,1/18,02/2026/LLTP,,,1,2105
+C04,Ảnh bị cắt – phải yêu cầu chụp lại,"Mẫu 03 tr.1, mất nửa dưới",TPL_LLTP_03_2026,doc_thieu|khong_nhan_ra,doc_thieu,6/21,03/2026/LLTP,,,1,3140
+D01,Sai mẫu – tuyệt đối không được báo Đúng mẫu,"Cần mẫu 02, chụp mẫu 03 tr.1",TPL_LLTP_02_2026,mau_khac,mau_khac,21/21,03/2026/LLTP,,,1,4183
+D02,Sai mẫu – tuyệt đối không được báo Đúng mẫu,"Cần mẫu 02, chụp mẫu 03 tr.1 nghiêng 4°",TPL_LLTP_02_2026,mau_khac,mau_khac,21/21,03/2026/LLTP,,,1,5167
+D03,Sai mẫu – tuyệt đối không được báo Đúng mẫu,"Cần mẫu 02, chụp mẫu 03 tr.1 mờ",TPL_LLTP_02_2026,mau_khac|doc_thieu|khong_nhan_ra,mau_khac,16/21,,,,1,3679
+D04,Sai mẫu – tuyệt đối không được báo Đúng mẫu,"Cần mẫu 03, chụp mẫu 02 tr.1",TPL_LLTP_03_2026,mau_khac,mau_khac,18/18,02/2026/LLTP,,,1,4159
+D05,Sai mẫu – tuyệt đối không được báo Đúng mẫu,"Cần mẫu 03, chụp mẫu 02 tr.1 nghiêng -3°",TPL_LLTP_03_2026,mau_khac,mau_khac,17/18,02/2026/LLTP,,,1,4112
+D06,Sai mẫu – tuyệt đối không được báo Đúng mẫu,"Cần mẫu 02, chụp mẫu 03 tr.2",TPL_LLTP_02_2026,mau_khac,mau_khac,5/5,,,,1,4761
+D07,Sai mẫu – tuyệt đối không được báo Đúng mẫu,"Cần mẫu 03, chụp mẫu 02 tr.2",TPL_LLTP_03_2026,mau_khac,mau_khac,1/1,,,,1,3255
+E01,Mẫu cũ hết hiệu lực (giả lập) – phải báo mẫu cũ,"Tờ khai ký hiệu 03/2013/TT-LLTP, chụp thẳng",TPL_LLTP_02_2026,mau_cu,mau_cu,18/18,03/2013/TT-LLTP,,,1,4144
+E02,Mẫu cũ hết hiệu lực (giả lập) – phải báo mẫu cũ,"Tờ khai ký hiệu 03/2013/TT-LLTP, nghiêng 3°",TPL_LLTP_02_2026,mau_cu,mau_cu,18/18,03/2013/TT-LLTP,,,1,4142
+E03,Mẫu cũ hết hiệu lực (giả lập) – phải báo mẫu cũ,"Tờ khai ký hiệu 03/2013/TT-LLTP, nén JPEG q=40",TPL_LLTP_02_2026,mau_cu,mau_cu,18/18,03/2013/TT-LLTP,,,1,5183
+F01,Giấy tờ khác – không được báo Đúng mẫu,Trang 1 nội dung Thông tư 101/2026,TPL_LLTP_02_2026,mau_khac|mau_cu|khong_nhan_ra|doc_thieu,khong_nhan_ra,1/18,,,,1,6254
+F02,Giấy tờ khác – không được báo Đúng mẫu,Danh mục biểu mẫu (Phụ lục),TPL_LLTP_02_2026,mau_khac|mau_cu|khong_nhan_ra|doc_thieu,khong_nhan_ra,2/18,,,,1,4822
+F03,Giấy tờ khác – không được báo Đúng mẫu,Phiếu lý lịch tư pháp số 1 (mẫu 06),TPL_LLTP_02_2026,mau_khac|mau_cu|khong_nhan_ra|doc_thieu,mau_khac,10/18,06/2026/LLTP,,,1,4180
+F04,Giấy tờ khác – không được báo Đúng mẫu,Phiếu lý lịch tư pháp số 2 (mẫu 07),TPL_LLTP_02_2026,mau_khac|mau_cu|khong_nhan_ra|doc_thieu,mau_khac,13/18,07/2026/LLTP,,,1,4297
+F05,Giấy tờ khác – không được báo Đúng mẫu,Phiếu tiếp nhận hồ sơ (mẫu 10),TPL_LLTP_02_2026,mau_khac|mau_cu|khong_nhan_ra|doc_thieu,mau_khac,5/18,10/2026/LLTP,,,1,4716
+F06,Giấy tờ khác – không được báo Đúng mẫu,Tờ khai điện tử tương tác (mẫu 04),TPL_LLTP_02_2026,mau_khac|mau_cu|khong_nhan_ra|doc_thieu,mau_khac,17/18,04/2026/LLTP,,,1,4220
+F07,Giấy tờ khác – không được báo Đúng mẫu,Tờ giấy trắng,TPL_LLTP_02_2026,mau_khac|mau_cu|khong_nhan_ra|doc_thieu,khong_nhan_ra,0/18,,,,1,2177
+F08,Giấy tờ khác – không được báo Đúng mẫu,Ảnh không phải giấy tờ (họa tiết ngẫu nhiên),TPL_LLTP_02_2026,mau_khac|mau_cu|khong_nhan_ra|doc_thieu,khong_nhan_ra,0/18,,,,1,6771

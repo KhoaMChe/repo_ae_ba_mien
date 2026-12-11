@@ -9,7 +9,7 @@ from __future__ import annotations
 from datetime import date
 from typing import Any, Literal
 
-from pydantic import BaseModel, ConfigDict, Field, field_validator
+from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
 # Biểu thức JSON-logic: dict hoặc hằng bool.
 Expr = dict[str, Any] | bool
@@ -311,6 +311,47 @@ class TemplatePage(StrictModel):
     page: int
     image: str = Field(description="Ảnh trang mẫu chính thức (đường dẫn web công khai)")
     markers: list[str] = Field(description="Chuỗi bắt buộc xuất hiện để nhận ra đúng trang này")
+    required: bool = Field(default=True, description="Người dùng phải chụp trang này mới kiểm tra đủ")
+    content_vi: str = Field(default="", description="Trang này có những mục nào – hiển thị khi hướng dẫn chụp")
+
+
+EntryKind = Literal[
+    "text", "name_upper", "person_name", "date", "id_number", "phone", "email", "address", "number", "gender",
+    "choice",
+]
+
+
+class FillEntry(StrictModel):
+    """Một ô người dùng phải/có thể điền – dùng để kiểm tra đã điền chưa, đúng định dạng chưa.
+
+    `anchor` là nhãn in trên mẫu (nguyên văn) đứng ngay trước chỗ điền. Ô đánh dấu (□) không đọc được
+    bằng OCR nên để kind `choice` → chỉ nhắc Ông/Bà tự kiểm tra.
+    """
+
+    id: str
+    item: int | None = None
+    anchor: str
+    page: int = 1
+    kind: EntryKind = "text"
+    required: bool = True
+    allow_slash: bool = Field(default=False, description="Không có thông tin thì ghi “//” (theo ghi chú in trên mẫu)")
+    group: str | None = Field(default=None, description="Nhóm ô: phải điền ít nhất một ô trong nhóm")
+    printed: list[str] = Field(default=[], description="Chữ in sẵn nằm trong vùng điền (vd “tháng”, “năm”)")
+    need_doc_type: bool = Field(default=False, description="Phải ghi rõ loại giấy tờ (CCCD/Hộ chiếu…)")
+    min_age: int | None = None
+    filled_by: Literal["nguoi_khai", "co_so"] = "nguoi_khai"
+    hint_vi: str = ""
+
+
+class PortalLink(StrictModel):
+    """Trang thủ tục trên Cổng Dịch vụ công để người dùng tự đối chiếu."""
+
+    code: str
+    name: str
+    url: str
+    checked_date: date
+    needs_verification: bool = False
+    note: str | None = None
 
 
 class ObsoleteRule(StrictModel):
@@ -350,8 +391,15 @@ class DocTemplate(StrictModel):
     procedure_codes: list[str]
     effective_date: date
     source: Source
-    pages: list[TemplatePage] = Field(min_length=1)
-    fields: list[TemplateField] = Field(min_length=1)
+    auto_check: bool = Field(
+        default=True, description="False: chưa có văn bản gốc để đối chiếu tự động – chỉ hiển thị hướng dẫn, đường dẫn"
+    )
+    code_printed: bool = Field(default=True, description="Ký hiệu “Mẫu số …” có in trên giấy thật hay không")
+    pages: list[TemplatePage] = []
+    fields: list[TemplateField] = []
+    entries: list[FillEntry] = Field(default=[], description="Các ô cần điền – kiểm tra bỏ sót, sai định dạng")
+    self_check_vi: list[str] = Field(default=[], description="Việc OCR không kiểm tra được (chữ ký, dấu, ô đánh dấu)")
+    portal_links: list[PortalLink] = []
     obsolete_rules: list[ObsoleteRule] = []
     exclude_markers: list[str] = Field(
         default=[], description="Cụm từ mà nếu có trên ảnh thì KHÔNG phải mẫu này (vd tiêu đề mẫu gần giống)"
@@ -362,6 +410,13 @@ class DocTemplate(StrictModel):
     fill_notes_vi: list[str] = Field(default=[], description="Ghi chú cách điền in ở cuối mẫu")
     quality: ImageQuality = ImageQuality()
     needs_verification: bool = False
+    note_vi: str | None = None
+
+    @model_validator(mode="after")
+    def _auto_check_needs_pages(self) -> DocTemplate:
+        if self.auto_check and (not self.pages or not self.fields):
+            raise ValueError(f"Mẫu {self.id}: auto_check cần pages và fields")
+        return self
 
 
 # ---------------------------------------------------------- từ điển NLU ----
@@ -411,6 +466,8 @@ ALL_MODELS: list[type[BaseModel]] = [
     DocTemplate,
     TemplatePage,
     TemplateField,
+    FillEntry,
+    PortalLink,
     ObsoleteRule,
     RelatedForm,
     ImageQuality,

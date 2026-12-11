@@ -40,6 +40,8 @@ test.describe("độ ổn định đối chiếu giấy tờ (ảnh mô phỏng)
       const t0 = Date.now();
       await page.goto(`/doi-chieu?mau=${c.template}`);
       await page.getByTestId("doc-input").setInputFiles(path.join(DIR, c.file));
+      await expect(page.getByTestId("doc-run")).toBeEnabled({ timeout: 60_000 });
+      await page.getByTestId("doc-run").click();
       const v = page.getByTestId("doc-verdict");
       await expect(v).toBeVisible({ timeout: 200_000 });
       const verdict = (await v.getAttribute("data-verdict")) ?? "";

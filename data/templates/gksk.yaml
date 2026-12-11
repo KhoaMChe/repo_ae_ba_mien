@@ -1,0 +1,115 @@
+# Giấy khám sức khỏe dùng cho người từ đủ 18 tuổi trở lên – Mẫu số 03 Phụ lục số XXIV Thông tư 32/2023/TT-BYT,
+# được THAY THẾ bởi khoản 4 Điều 2 Thông tư 25/2026/TT-BYT (Điều 2 có hiệu lực từ 01/7/2026, khoản 2 Điều 6).
+# Nội dung chép NGUYÊN VĂN từ tệp phụ lục (PDF có lớp chữ) đăng trên datafiles.chinhphu.vn, nhóm đọc ngày 11.12.2026.
+# Ảnh trang mẫu web/public/mau/gksk-03-2026-trang-*.png xuất từ trang 9–13 của tệp phụ lục.
+# "Trang" ở đây là trang trong phụ lục; giấy thật có thể in 2 mặt/khổ A3 – mỗi ảnh có thể chứa nhiều "trang".
+
+- id: TPL_GKSK_03_2026
+  name: "Giấy khám sức khỏe (người từ đủ 18 tuổi trở lên)"
+  form_code: "03 – Phụ lục XXIV"
+  code_printed: false
+  title: "GIẤY KHÁM SỨC KHỎE VÀ KHÁM SỨC KHỎE ĐỊNH KỲ DÙNG CHO NGƯỜI TỪ ĐỦ 18 TUỔI TRỞ LÊN"
+  when_used_vi: "Dùng khi Ông/Bà từ đủ 18 tuổi trở lên khám sức khỏe để đi học, đi làm hoặc khám sức khỏe định kỳ. Phần hành chính (mục 1–13) và lời cam đoan do Ông/Bà tự điền; phần khám và kết luận do cơ sở khám bệnh, chữa bệnh ghi."
+  applies_to_docs: []
+  procedure_codes: []
+  effective_date: 2026-07-01
+  quality: {min_short_side_px: 900, min_sharpness: 300, max_glare_ratio: 0.02, min_brightness: 70, max_brightness: 245}
+  source:
+    type: van_ban
+    ref: "Mẫu số 03 Phụ lục số XXIV ban hành kèm theo Thông tư 25/2026/TT-BYT của Bộ Y tế (thay thế mẫu tại Thông tư 32/2023/TT-BYT)"
+    url: "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/7/25-byt-kem.pdf"
+    checked_date: 2026-12-11
+    needs_verification: true
+    note: "Bản PDF đăng tải để trống số và ngày ở dòng “Ban hành kèm theo Thông tư số …/2026/TT-BYT”; số hiệu 25/2026 đọc từ tên tệp trên Cổng TTĐT Chính phủ (25-byt.signed.pdf). Nhóm cần đối chiếu Công báo."
+  note_vi: "Hồ sơ khám sức khỏe đã tiếp nhận và đã khám nhưng chưa trả kết quả trước ngày Thông tư 25/2026/TT-BYT có hiệu lực thì tiếp tục theo Thông tư 32/2023/TT-BYT (Điều 5 Thông tư 25/2026/TT-BYT). Thời hạn sử dụng giấy do nơi tiếp nhận quy định – Ông/Bà hỏi nơi nộp."
+  pages:
+    - page: 1
+      image: "/mau/gksk-03-2026-trang-1.png"
+      content_vi: "Thông tin hành chính (mục 1–13), tiền sử bệnh"
+      markers: ["GIẤY KHÁM SỨC KHỎE VÀ KHÁM SỨC KHỎE ĐỊNH KỲ DÙNG CHO NGƯỜI TỪ ĐỦ 18 TUỔI TRỞ LÊN", "TIỀN SỬ BỆNH CỦA ĐỐI TƯỢNG KHÁM SỨC KHỎE"]
+    - page: 2
+      image: "/mau/gksk-03-2026-trang-2.png"
+      content_vi: "Câu hỏi khác, lời cam đoan và chữ ký người đề nghị khám, khám thể lực"
+      markers: ["Tôi xin cam đoan những điều khai trên đây hoàn toàn đúng với sự thật", "Người đề nghị khám sức khỏe", "KHÁM THỂ LỰC"]
+    - page: 3
+      image: "/mau/gksk-03-2026-trang-3.png"
+      content_vi: "Khám lâm sàng (nội khoa, ngoại khoa, da liễu, sản phụ khoa, mắt)"
+      required: false
+      markers: ["KHÁM LÂM SÀNG", "Kết quả khám thị lực"]
+    - page: 4
+      image: "/mau/gksk-03-2026-trang-4.png"
+      content_vi: "Tai – mũi – họng, răng – hàm – mặt, khám cận lâm sàng"
+      required: false
+      markers: ["Kết quả khám thính lực", "KHÁM CẬN LÂM SÀNG"]
+    - page: 5
+      image: "/mau/gksk-03-2026-trang-5.png"
+      content_vi: "Kết luận, chữ ký và dấu của người kết luận"
+      markers: ["KẾT LUẬN", "Phân loại sức khỏe (theo quy định của Bộ Y tế)", "NGƯỜI KẾT LUẬN"]
+  fields:
+    - {item: 1, label: "Họ và tên (viết chữ in hoa)", page: 1}
+    - {item: 2, label: "Giới tính", page: 1}
+    - {item: 3, label: "Ngày tháng năm sinh", page: 1}
+    - {item: 4, label: "Số CCCD/Hộ chiếu/Mã định danh", page: 1}
+    - {item: 5, label: "Cấp ngày", page: 1}
+    - {item: 6, label: "Dân tộc", page: 1}
+    - {item: 7, label: "Đối tượng", page: 1, unique: true}
+    - {item: 8, label: "Nguồn chi trả", page: 1, unique: true}
+    - {item: 9, label: "Nhóm máu", page: 1, unique: true}
+    - {item: 10, label: "Nơi ở hiện tại", page: 1}
+    - {item: 11, label: "Nghề nghiệp", page: 1}
+    - {item: 12, label: "Nơi làm việc, học tập", page: 1}
+    - {item: 13, label: "Lý do khám sức khỏe", page: 1}
+    - {item: 1, label: "Tiền sử gia đình", page: 1}
+    - {item: 2, label: "Tiền sử bản thân", page: 1}
+    - {item: null, label: "Câu hỏi khác (nếu có)", page: 2}
+    - {item: null, label: "Tiền sử thai sản (Đối với phụ nữ)", page: 2}
+    - {item: null, label: "Chiều cao", page: 2}
+    - {item: null, label: "Cân nặng", page: 2}
+    - {item: null, label: "Chỉ số BMI", page: 2}
+    - {item: null, label: "Phân loại thể lực", page: 2}
+    - {item: null, label: "Nội khoa", page: 3}
+    - {item: null, label: "Ngoại khoa", page: 3}
+    - {item: null, label: "Da liễu", page: 3}
+    - {item: null, label: "Sản phụ khoa", page: 3}
+    - {item: null, label: "Các bệnh về mắt (nếu có)", page: 3}
+    - {item: null, label: "Tai - Mũi - Họng", page: 4}
+    - {item: null, label: "Răng - Hàm - Mặt", page: 4}
+    - {item: null, label: "Xét nghiệm máu", page: 4}
+    - {item: null, label: "Xét nghiệm nước tiểu", page: 4}
+    - {item: null, label: "Chẩn đoán hình ảnh", page: 4}
+    - {item: null, label: "Cận lâm sàng thực hiện theo chỉ định của bác sỹ", page: 5}
+    - {item: null, label: "Tình trạng sức khỏe; mắc các bệnh, tật (nếu có)", page: 5}
+    - {item: null, label: "Phân loại sức khỏe (theo quy định của Bộ Y tế)", page: 5}
+  entries:
+    - {id: ho_ten, item: 1, anchor: "Họ và tên (viết chữ in hoa)", kind: name_upper, hint_vi: "Ghi bằng chữ in hoa (in trên mẫu)."}
+    - {id: gioi_tinh, item: 2, anchor: "Giới tính", kind: choice, hint_vi: "Đánh dấu ô Nam hoặc Nữ."}
+    - {id: ngay_sinh, item: 3, anchor: "Ngày tháng năm sinh", kind: date, min_age: 18, printed: ["Tuổi"], hint_vi: "Ghi ngày/tháng/năm sinh và tuổi. Mẫu này dùng cho người từ đủ 18 tuổi trở lên."}
+    - {id: so_giay_to, item: 4, anchor: "Số CCCD/Hộ chiếu/Mã định danh", kind: id_number}
+    - {id: ngay_cap, item: 5, anchor: "Cấp ngày", kind: date}
+    - {id: noi_cap, anchor: "Nơi cấp"}
+    - {id: dan_toc, item: 6, anchor: "Dân tộc"}
+    - {id: doi_tuong, item: 7, anchor: "Đối tượng", required: false}
+    - {id: nguon_chi_tra, item: 8, anchor: "Nguồn chi trả", required: false}
+    - {id: nhom_mau, item: 9, anchor: "Nhóm máu", required: false, printed: ["nếu có"]}
+    - {id: noi_o, item: 10, anchor: "Nơi ở hiện tại", kind: address, printed: ["Tỉnh/ thành", "phường/ xã", "số nhà/ thôn/ xóm"], hint_vi: "Ghi đủ tỉnh/thành, phường/xã, số nhà/thôn/xóm (in trên mẫu)."}
+    - {id: nghe_nghiep, item: 11, anchor: "Nghề nghiệp"}
+    - {id: noi_lam_viec, item: 12, anchor: "Nơi làm việc, học tập", required: false}
+    - {id: ly_do, item: 13, anchor: "Lý do khám sức khỏe", hint_vi: "Ví dụ: đi làm, đi học, khám định kỳ."}
+    - {id: tinh_trang, page: 5, anchor: "Tình trạng sức khỏe; mắc các bệnh, tật (nếu có)", filled_by: co_so, hint_vi: "Do người kết luận của cơ sở khám ghi."}
+    - {id: phan_loai, page: 5, anchor: "Phân loại sức khỏe (theo quy định của Bộ Y tế)", filled_by: co_so, hint_vi: "Do người kết luận của cơ sở khám ghi."}
+  fill_notes_vi:
+    - "Mục 1: viết chữ in hoa."
+    - "Mục 10: ghi tỉnh/thành, phường/xã, số nhà/thôn/xóm."
+    - "Tiền sử bệnh: đánh dấu Có/Không cho từng bệnh, tật; nếu “có” thì ghi cụ thể tên bệnh."
+    - "Cuối phần tiền sử: ghi ngày khai, ký và ghi rõ họ, tên ở mục “Người đề nghị khám sức khỏe”."
+  self_check_vi:
+    - "Đã đánh dấu giới tính (mục 2) và đánh dấu Có/Không đủ các dòng tiền sử bệnh."
+    - "Đã ký và ghi rõ họ, tên ở mục “Người đề nghị khám sức khỏe”."
+    - "Có số giấy (Số: …/GKSK-…) và tên cơ sở khám ở góc trên bên trái."
+    - "Mục “Người kết luận” có chữ ký, họ tên và dấu của cơ sở khám."
+  exclude_markers: ["ĐỦ 06 TUỔI ĐẾN DƯỚI 18 TUỔI", "DÙNG CHO TRẺ EM DƯỚI 06 TUỔI"]
+  related_forms:
+    - {form_code: "01 – Phụ lục XXIV", name: "Giấy khám sức khỏe và khám sức khoẻ định kỳ dùng cho trẻ em dưới 06 tuổi"}
+    - {form_code: "02 – Phụ lục XXIV", name: "Giấy khám sức khỏe và khám sức khoẻ định kỳ dùng cho người từ đủ 06 tuổi đến dưới 18 tuổi"}
+    - {form_code: "04 – Phụ lục XXIV", name: "Giấy khám sức khỏe tâm thần (không áp dụng cho hình thức khám sức khoẻ định kỳ)"}
+  portal_links: []

@@ -1,0 +1,57 @@
+# Giấy tờ thường gặp nhưng nhóm CHƯA tải được văn bản gốc chứa biểu mẫu (11.12.2026):
+# - Tờ khai cấp bản sao trích lục hộ tịch: mẫu ban hành kèm Thông tư 04/2024/TT-BTP – các nguồn chính thức
+#   (vbpl.moj.gov.vn, cổng tỉnh) lỗi kết nối/chứng chỉ khi tải.
+# - Tờ khai thay đổi thông tin cư trú (CT01): mẫu ban hành kèm Thông tư 116/2026/TT-BCA – chưa tìm thấy tệp
+#   trên datafiles.chinhphu.vn / bocongan.gov.vn.
+# Vì vậy auto_check: false – KHÔNG chép nhãn từ trang thứ cấp, không đối chiếu ảnh tự động. Trang chỉ hiển thị
+# đường dẫn Cổng để Ông/Bà tự đối chiếu. Khi có văn bản gốc: thêm pages/fields/entries và bật auto_check.
+
+- id: TPL_HT_TRICH_LUC
+  name: "Tờ khai cấp bản sao trích lục hộ tịch (xin lại giấy khai sinh)"
+  form_code: "Tờ khai cấp bản sao trích lục hộ tịch"
+  title: "TỜ KHAI CẤP BẢN SAO TRÍCH LỤC HỘ TỊCH"
+  when_used_vi: "Dùng khi Ông/Bà xin bản sao trích lục khai sinh (thường gọi là “xin lại giấy khai sinh”) và các trích lục hộ tịch khác."
+  applies_to_docs: [D635_TO_KHAI]
+  procedure_codes: ["2.000635"]
+  effective_date: 2024-06-06
+  auto_check: false
+  needs_verification: true
+  source:
+    type: van_ban
+    ref: "Mẫu Tờ khai cấp bản sao trích lục hộ tịch – Phụ lục Thông tư 04/2024/TT-BTP"
+    checked_date: 2026-12-11
+    needs_verification: true
+    note: "Nhóm chưa tải được văn bản gốc; chưa đối chiếu tự động."
+  note_vi: "Chưa đối chiếu ảnh tự động được vì nhóm chưa có văn bản gốc chứa mẫu. Ông/Bà dùng tờ khai lấy tại nơi nộp, hoặc khai trực tuyến trên Cổng Dịch vụ công."
+  portal_links:
+    - code: "2.000635"
+      name: "Cấp bản sao Trích lục hộ tịch, bản sao Giấy khai sinh"
+      url: "https://vpcp.dichvucong.gov.vn/p/home/dvc-tthc-thu-tuc-hanh-chinh-chi-tiet.html?ma_thu_tuc=2.000635"
+      checked_date: 2026-12-11
+      needs_verification: true
+      note: "Đường dẫn dựng theo mẫu trang chi tiết thủ tục của Cổng (tham số ma_thu_tuc); nhóm cần bấm thử trên trình duyệt."
+
+- id: TPL_CT01
+  name: "Tờ khai thay đổi thông tin cư trú (Mẫu CT01) – dùng khi xin xác nhận thông tin cư trú"
+  form_code: "CT01"
+  title: "TỜ KHAI THAY ĐỔI THÔNG TIN CƯ TRÚ"
+  when_used_vi: "Dùng khi Ông/Bà đề nghị xác nhận thông tin về cư trú (CT07) tại Công an cấp xã; nộp trên VNeID/Cổng Dịch vụ công thì khai trực tuyến."
+  applies_to_docs: [DCT07_TO_KHAI]
+  procedure_codes: [CT07]
+  effective_date: 2026-07-01
+  auto_check: false
+  needs_verification: true
+  source:
+    type: van_ban
+    ref: "Mẫu CT01 – Thông tư 116/2026/TT-BCA"
+    checked_date: 2026-12-11
+    needs_verification: true
+    note: "Nhóm chưa tải được văn bản gốc; chưa đối chiếu tự động."
+  note_vi: "Chưa đối chiếu ảnh tự động được vì nhóm chưa có văn bản gốc chứa mẫu. Ông/Bà nên khai trực tuyến trên VNeID hoặc Cổng Dịch vụ công."
+  portal_links:
+    - code: "1.010041"
+      name: "Xác nhận thông tin về cư trú"
+      url: "https://vpcp.dichvucong.gov.vn/p/home/dvc-tthc-thu-tuc-hanh-chinh-chi-tiet.html?ma_thu_tuc=1.010041"
+      checked_date: 2026-12-11
+      needs_verification: true
+      note: "Đường dẫn dựng theo mẫu trang chi tiết thủ tục của Cổng (tham số ma_thu_tuc); nhóm cần bấm thử trên trình duyệt."

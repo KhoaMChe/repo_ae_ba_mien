@@ -24,7 +24,7 @@ function Flow() {
   const [answers, setAnswers] = useState<Answers>({});
   const [history, setHistory] = useState<HistoryEntry[]>([]);
   const [current, setCurrent] = useState<HistoryEntry | null>(null);
-  const [choice, setChoice] = useState<string | null>(null);
+  const [picked, setPicked] = useState<string | null>(null);
   const [purposes, setPurposes] = useState<PurposeInfo[] | null>(null);
   const [error, setError] = useState(false);
   const [busy, setBusy] = useState(true);
@@ -35,14 +35,15 @@ function Flow() {
       try {
         const res = await api.plan(pid, ans, asked);
         if (res.type === "plan") {
+          // Giữ trạng thái bận cho tới khi sang trang kế hoạch – tránh bấm thêm lần nữa.
           router.push(`/ke-hoach/${res.plan_id}`);
           return;
         }
         setCurrent({ question: res.question, progress: res.progress });
-        setChoice(null);
+        setPicked(null);
+        setBusy(false);
       } catch {
         setError(true);
-      } finally {
         setBusy(false);
       }
     },
@@ -93,9 +94,11 @@ function Flow() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  const submit = () => {
-    if (!current || !purposeId || !choice) return;
-    const next = { ...answers, [current.question.slot]: choice };
+  /** Bấm một đáp án là sang câu tiếp theo ngay – không cần nút "Tiếp tục". */
+  const answer = (value: string) => {
+    if (!current || !purposeId || busy) return;
+    setPicked(value);
+    const next = { ...answers, [current.question.slot]: value };
     const asked = [...history.map((h) => h.question.id), current.question.id];
     setHistory([...history, current]);
     setAnswers(next);
@@ -114,7 +117,13 @@ function Flow() {
     setAnswers(next);
     setHistory(history.slice(0, -1));
     setCurrent(prev);
-    setChoice(typeof prevChoice === "string" ? prevChoice : null);
+    setPicked(typeof prevChoice === "string" ? prevChoice : null);
+  };
+
+  const retry = () => {
+    setError(false);
+    if (purposeId) void advance(purposeId, answers, history.map((h) => h.question.id));
+    else router.refresh();
   };
 
   const crumbs = [{ label: "Tra cứu theo nhu cầu" }];
@@ -126,7 +135,10 @@ function Flow() {
         <Notice tone="stop" title="Không kết nối được máy chủ">
           Vui lòng kiểm tra kết nối mạng và thử lại.
         </Notice>
-        <div className="mt-4">
+        <div className="mt-4 grid gap-3 sm:grid-cols-2">
+          <button type="button" className="btn btn-primary" onClick={retry}>
+            Thử lại
+          </button>
           <BackButton onClick={() => router.push("/")} label="Về trang chủ" />
         </div>
       </div>
@@ -173,7 +185,7 @@ function Flow() {
     );
   }
 
-  if (busy || !current) {
+  if (!current) {
     return (
       <p role="status" className="py-10 text-center text-lg">
         Đang xử lý…
@@ -182,67 +194,72 @@ function Flow() {
   }
 
   const { question, progress } = current;
-  const options = [...question.options, UNKNOWN];
-  const speakText = `${question.text_vi} ${question.help_vi ?? ""} Các lựa chọn: ${options
+  const speakText = `${question.text_vi} ${question.help_vi ?? ""} Các lựa chọn: ${[...question.options, UNKNOWN]
     .map((o) => o.label_vi)
     .join(", ")}.`;
+  const last = history[history.length - 1];
+  const lastAnswer = last ? answers[last.question.slot] : undefined;
+  const lastLabel = last?.question.options.find((o) => o.value === lastAnswer)?.label_vi ?? (lastAnswer === "unknown" ? UNKNOWN.label_vi : null);
 
   return (
     <div>
       <Breadcrumb items={crumbs} />
-      {purposeName && (
-        <div className="mb-4">
-          <Notice tone="brand">
-            Nhu cầu được xác định: <strong>{purposeName}</strong>
-          </Notice>
-        </div>
-      )}
-      <form
-        className="panel"
-        onSubmit={(e) => {
-          e.preventDefault();
-          submit();
-        }}
-      >
+      <section className="panel" aria-busy={busy}>
         <div className="panel-body">
+          {purposeName && (
+            <p className="mb-3 text-ink2">
+              Nhu cầu: <strong className="text-ink">{purposeName}</strong>
+            </p>
+          )}
           <StepIndicator step={progress.step} total={progress.total} label="Câu hỏi" />
-          <fieldset>
-            <legend className="mb-2 text-xl font-bold leading-snug">{question.text_vi}</legend>
-            {question.help_vi && <p className="mb-4 text-ink2">{question.help_vi}</p>}
-            <div className="grid gap-2">
-              {options.map((o) => (
-                <label
-                  key={o.value}
-                  className={`flex min-h-tap cursor-pointer items-center gap-3 rounded border px-4 py-3 text-lg ${
-                    choice === o.value ? "border-brand bg-brand-soft font-semibold" : "border-line bg-white"
-                  }`}
-                >
-                  <input
-                    type="radio"
-                    name="answer"
-                    value={o.value}
-                    checked={choice === o.value}
-                    onChange={() => setChoice(o.value)}
-                    className="h-6 w-6 shrink-0 accent-brand"
-                  />
-                  {o.label_vi}
-                </label>
-              ))}
-            </div>
-          </fieldset>
-          {choice === "unknown" && (
-            <p className="mt-3 text-ink2">
-              Hệ thống sẽ chọn phương án chuẩn bị đầy đủ hơn và ghi chú để Ông/Bà hỏi lại nơi tiếp nhận.
+          <h1 id="cau-hoi" className="mb-2 text-xl font-bold leading-snug">
+            {question.text_vi}
+          </h1>
+          {question.help_vi && <p className="mb-4 text-ink2">{question.help_vi}</p>}
+          <div role="group" aria-labelledby="cau-hoi" className="grid gap-2">
+            {question.options.map((o) => (
+              <button
+                key={o.value}
+                type="button"
+                className={`choice ${picked === o.value ? "border-brand bg-brand-soft font-semibold" : ""}`}
+                disabled={busy}
+                data-testid={`opt-${o.value}`}
+                onClick={() => answer(o.value)}
+              >
+                <span>{o.label_vi}</span>
+                <span aria-hidden="true" className="text-xl text-brand">
+                  ›
+                </span>
+              </button>
+            ))}
+            <button
+              type="button"
+              className={`choice border-dashed text-ink2 ${picked === UNKNOWN.value ? "border-brand bg-brand-soft" : ""}`}
+              disabled={busy}
+              data-testid="opt-unknown"
+              onClick={() => answer(UNKNOWN.value)}
+            >
+              <span>
+                <span className="block">{UNKNOWN.label_vi}</span>
+                <span className="block text-base">Hệ thống chọn phương án chuẩn bị đầy đủ hơn và ghi chú để hỏi lại nơi nộp.</span>
+              </span>
+            </button>
+          </div>
+          {busy && (
+            <p role="status" className="mt-3 text-ink2">
+              Đang chuyển sang bước tiếp theo…
             </p>
           )}
         </div>
-        <div className="grid gap-3 border-t border-line px-4 py-4 sm:grid-cols-2">
-          <button type="submit" className="btn btn-primary sm:order-2" disabled={!choice}>
-            Tiếp tục
-          </button>
-          <BackButton onClick={back} />
+        <div className="flex flex-wrap items-center gap-3 border-t border-line px-4 py-3">
+          <BackButton onClick={back} label={last ? "Quay lại câu trước" : "Quay lại"} />
+          {last && lastLabel && (
+            <span className="text-ink2">
+              Câu trước: <strong className="text-ink">{lastLabel}</strong>
+            </span>
+          )}
         </div>
-      </form>
+      </section>
       <div className="mt-4">
         <SpeakButton text={speakText} />
       </div>
@@ -250,10 +267,16 @@ function Flow() {
   );
 }
 
+/** Đổi ?q / ?purpose trên cùng trang (vd. bấm một nhu cầu trong danh sách) → dựng lại luồng từ đầu. */
+function KeyedFlow() {
+  const params = useSearchParams();
+  return <Flow key={params.toString()} />;
+}
+
 export default function TroLyPage() {
   return (
     <Suspense fallback={<p className="py-10 text-center">Đang tải…</p>}>
-      <Flow />
+      <KeyedFlow />
     </Suspense>
   );
 }

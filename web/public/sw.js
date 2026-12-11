@@ -1,10 +1,12 @@
-// Service worker tối giản: network-first cho trang & API kế hoạch, cache-first cho tài nguyên tĩnh.
+// Service worker tối giản: network-first cho trang & API, cache-first CHỈ cho tài nguyên tĩnh có băm tên
+// (/_next/static/* của bản build – đổi nội dung là đổi tên tệp, nên không bao giờ cũ).
 // Mở lại được kế hoạch/phiếu đã xem khi mất mạng (ví dụ ngồi chờ ở UBND sóng yếu).
-const CACHE = "tro-ly-v1";
-const STATIC = ["/", "/manifest.webmanifest", "/icon.svg", "/samples/chup-dung.svg", "/samples/chup-sai.svg"];
+// Đổi CACHE khi sửa tệp này → bộ nhớ đệm cũ bị xóa ở bước activate.
+const CACHE = "tro-ly-v2";
+const PRECACHE = ["/", "/manifest.webmanifest", "/icon.svg"];
 
 self.addEventListener("install", (e) => {
-  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(STATIC)));
+  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(PRECACHE)));
   self.skipWaiting();
 });
 
@@ -23,11 +25,11 @@ self.addEventListener("fetch", (e) => {
   // Không cache trang quản trị.
   if (url.pathname.startsWith("/admin") || url.pathname.startsWith("/backend/admin")) return;
 
-  const isStatic = url.pathname.startsWith("/_next/static") || STATIC.includes(url.pathname);
-  if (isStatic) {
+  if (url.pathname.startsWith("/_next/static/")) {
     e.respondWith(caches.match(req).then((hit) => hit || fetch(req).then((res) => put(req, res))));
     return;
   }
+  // Trang, API, ảnh mẫu: luôn lấy bản mới; chỉ dùng bản đã lưu khi mất mạng.
   e.respondWith(
     fetch(req)
       .then((res) => put(req, res))
